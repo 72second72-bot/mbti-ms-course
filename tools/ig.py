@@ -19,8 +19,8 @@ def _call(path,params,tries=4):
             raise
 def _get(path,params):
     with urllib.request.urlopen(f"{API}/{path}?{urllib.parse.urlencode({**params,'access_token':TOK})}",timeout=60) as r: return json.load(r)
-def _wait(cid):
-    for _ in range(40):
+def _wait(cid,tries=40):
+    for _ in range(tries):
         s=_get(cid,{"fields":"status_code"}).get("status_code")
         if s=="FINISHED": return
         if s=="ERROR": raise RuntimeError("이미지 처리 실패 "+cid)
@@ -62,3 +62,10 @@ def report(what,status,title="",media_id="",error=""):
         req=urllib.request.Request(f"{url}/rest/v1/rpc/log_event",data=body,headers={"Content-Type":"application/json","apikey":key,"Content-Profile":"mbti"})
         urllib.request.urlopen(req,timeout=15).read()
     except Exception as e: print("관리자 기록 실패(게시와 무관):",e)
+
+def publish_reel(video_url,caption,cover_url=None,share_to_feed=True):
+    """릴스 게시 (세로 mp4). 영상 처리에 몇 분 걸릴 수 있어 넉넉히 기다림"""
+    p={"media_type":"REELS","video_url":video_url,"caption":caption,"share_to_feed":"true" if share_to_feed else "false"}
+    if cover_url: p["cover_url"]=cover_url
+    c=_call(f"{UID}/media",p)["id"]; _wait(c,tries=90)
+    return _call(f"{UID}/media_publish",{"creation_id":c})["id"]

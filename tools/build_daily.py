@@ -318,4 +318,7 @@ def build(d):
 if __name__=="__main__":
     d=date.fromisoformat(sys.argv[1]) if len(sys.argv)>1 else (datetime.now(timezone.utc)+timedelta(hours=9)).date()
     build(d)
+    try:   # 릴스 영상도 같이 (ffmpeg 없으면 건너뜀)
+        import build_reel; build_reel.build(d)
+    except Exception as e: print("릴스 만들기 건너뜀:",e)
     import build_pages; build_pages.sitemap()

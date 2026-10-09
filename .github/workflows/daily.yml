@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install pillow==10.4.0
+      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)   # 릴스 영상용
       - run: python tools/build_daily.py
       - name: 커밋·푸시
         run: |

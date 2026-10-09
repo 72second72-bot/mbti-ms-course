@@ -1,0 +1,22 @@
+# 매일 한국 시간 저녁 7시쯤 오늘의 릴스(today/reel.mp4, 00시에 build_daily가 만듦) 게시. 이미 올렸으면 건너뜀
+name: 인스타 릴스 올리기
+on:
+  schedule:
+    - cron: "0 10 * * *"   # 한국 19:00
+    - cron: "0 11 * * *"   # 20:00 (빠질 때 대비)
+    - cron: "30 12 * * *"  # 21:30
+  workflow_dispatch: {}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install pillow==10.4.0
+      - name: 릴스 게시
+        env:
+          PYTHONUNBUFFERED: "1"
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python tools/post_reel.py
