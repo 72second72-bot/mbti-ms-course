@@ -1,0 +1,45 @@
+# MBTI 석사과정 프로젝트
+
+## 개요
+무료 MBTI 성격유형 검사 사이트 + 인스타그램 자동 게시. 'MBTI를 연구하는 가상의 대학원'이라는 콘셉트(논문·세미나·학위·도장).
+내팔내본(72second72-bot/HMS-saju)과 같은 구조로 2026-10-09에 만들어 이 저장소로 옮김.
+
+- 운영자: 황민수 (개발 비전공. 설명은 쉬운 한국어로, 사람이 할 일은 클릭 단위로 안내)
+- 이름: **MBTI 석사과정** (띄어쓰기 있음, 해시태그는 #MBTI석사과정)
+- 인스타: @mbti_ms.course (크리에이터 계정)
+- 사이트: https://mbti-ms-course.vercel.app (main에 push하면 Vercel 자동 배포)
+- 글꼴: Pretendard 하나만 (사이트·이미지 모두)
+
+## 확정된 결정
+- 빌드 도구 없는 정적 사이트 (ES 모듈). 입력·답은 서버에 저장하지 않음, 마지막 결과 유형·테마만 localStorage
+- 디자인: 논문 종이(#F6F3EA) + 검은 잉크(#191917) + 노란 형광펜(mark) + 빨간 도장. 그라데이션·이모지·둥근 카드는 쓰지 않음 (AI 티 난다는 운영자 의견, 2026-10-09)
+- 말투: 검사=자격시험, 결과=유형 연구 No.xx 논문 표지(번호 매긴 목차·표 1), 게임=실습, 오늘의 MBTI=오늘의 세미나, 맞히기 결과=학위 판정, 밸런스=토론 주제
+- 공식 MBTI 아님 + 상표 고지 문구는 사이트 아래에 유지
+- 이름·주소를 바꿀 때: js/common.js SITE, tools/site.json, tools/head.html, 각 html의 주소
+
+## 파일 구조
+```
+index.html test.html match.html guess.html balance.html privacy.html
+types/XXXX.html   16유형 풀이 = 검사 결과 페이지(#p=E%-S%-T%-J%면 성향 막대 + 심사 통과 도장)  ← tools/build_pages.py가 생성
+today/            오늘의 MBTI 페이지·인스타 이미지(p1~p6.jpg, story1~2.jpg)·post.json ← tools/build_daily.py가 매일 생성
+og.png, og/XXXX.png  링크 미리보기 ← tools/og_make.py
+css/style.css     스타일 (라이트/다크)
+js/common.js      공통(사이트 설정, 메뉴, 바닥글·테마, 데이터 읽기, 공유)
+js/test.js        검사 (60문항 / ?quick=1이면 축마다 앞 5문항)
+js/typepage.js    결과 막대·공유
+js/match.js       궁합 점수(52~98): S/N 같음 +9, 다름 -4 등 + best/worst ±12~13 + 해시 흔들기
+js/guess.js       대사 맞히기 10문제, js/balance.js 밸런스 16문제
+data/             문장 원본 JSON (types, questions, balance, quiz, match, insta_topics 60개)
+tools/            생성기 (common.py, build_pages.py, build_daily.py, og_make.py, post_daily.py, ig.py, fonts/)
+.github/workflows/daily.yml      매일 한국 00:05 build_daily → 커밋(작성자 황민수) → 배포
+.github/workflows/instagram.yml  매일 한국 08:00 post_daily (Secrets IG_USER_ID·IG_ACCESS_TOKEN 없으면 건너뜀)
+```
+- 인스타 순서: 월~토 주제 60개 차례(tools/site.json start=2026-10-12 기준), 일요일 유형 탐구 16유형 차례
+- 문장을 고치면 build_pages.py / og_make.py 다시 실행 후 커밋
+
+## 로컬에서 보기
+`python -m http.server 5173` → http://localhost:5173 (주소가 / 기준이라 저장소 맨 위에서 실행)
+
+## 작업 원칙
+- 비밀키는 코드에 넣지 않음 (GitHub Secrets)
+- 데이터·이미지 생성기를 고친 뒤에는 실제로 실행해 이미지를 눈으로 확인

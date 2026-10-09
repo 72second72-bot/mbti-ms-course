@@ -1,0 +1,59 @@
+// ===== 모든 페이지 공통: 사이트 이름, 위쪽 메뉴, 아래쪽 안내·테마, 데이터 읽기 =====
+// 사이트 이름·주소를 바꾸려면 여기 SITE와 tools/site.json 두 곳만 고치면 됨
+export const SITE={name:"MBTI 석사과정",url:"https://mbti-ms-course.vercel.app",insta:"mbti_ms.course",mail:""};
+
+export const TYPES=["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
+export const GROUPS={NT:"분석가형",NF:"외교관형",SJ:"관리자형",SP:"탐험가형"};
+export const AXES=[["E","I","외향","내향"],["S","N","감각","직관"],["T","F","사고","감정"],["J","P","판단","인식"]];
+export function group(t){return t[1]==="N"?(t[2]==="T"?"NT":"NF"):(t[3]==="J"?"SJ":"SP")}
+
+const cache={};
+export async function data(name){
+  if(!cache[name]) cache[name]=fetch(`/data/${name}.json`).then(r=>r.json());
+  return cache[name];
+}
+export const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a};
+
+// 내 유형 기억 (이 브라우저에만 저장)
+export function myType(){try{return localStorage.getItem("myType")||"";}catch(e){return ""}}
+export function setMyType(t){try{localStorage.setItem("myType",t);}catch(e){}}
+
+const MENU=[["/","홈"],["/test.html","검사"],["/types/","16유형"],["/match.html","궁합"],["/guess.html","맞히기"],["/balance.html","밸런스"],["/today/","오늘의 MBTI"]];
+export function chrome(){
+  const path=location.pathname.replace(/index\.html$/,"");
+  const top=document.createElement("header"); top.className="top";
+  top.innerHTML=`<div class="wrap"><a class="logo" href="/">${SITE.name}<small>M.S. in Personality</small></a><nav class="menu">${
+    MENU.map(([h,t])=>`<a href="${h}"${(h==="/"?path==="/":path.startsWith(h.replace(/\.html$/,"")))?' aria-current="page"':""}>${t}</a>`).join("")}</nav></div>`;
+  document.body.prepend(top);
+  const f=document.createElement("footer");
+  f.innerHTML=`<div class="wrap">
+    <div>${SITE.name}은 재미로 보는 성격 유형 검사 사이트예요. 공식 MBTI® 검사가 아니며, 결과는 참고용입니다. MBTI는 The Myers-Briggs Company의 등록상표입니다.</div>
+    <div style="margin-top:6px">입력한 답은 서버로 보내지 않아요. <a href="/privacy.html">개인정보처리방침</a> · 인스타그램 <a href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener">@${SITE.insta}</a></div>
+    <div class="theme-seg" role="radiogroup" aria-label="화면 테마">${[["light","밝게"],["dark","어둡게"],["system","시스템"]].map(([v,t])=>`<label><input type="radio" name="theme" value="${v}"><span>${t}</span></label>`).join("")}</div>
+  </div>`;
+  document.body.append(f);
+  let saved; try{saved=localStorage.getItem("theme");}catch(e){}
+  const cur=saved==="dark"||saved==="system"?saved:"light";
+  f.querySelector(`input[value=${cur}]`).checked=true;
+  f.querySelectorAll("input[name=theme]").forEach(r=>r.onchange=()=>{
+    if(r.value==="system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",r.value);
+    try{localStorage.setItem("theme",r.value);}catch(e){}
+  });
+}
+
+export function toast(msg){
+  let t=document.querySelector(".toast"); if(!t){t=document.createElement("div");t.className="toast";document.body.append(t);}
+  t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),1800);
+}
+// 공유: 휴대폰이면 공유 창, 아니면 링크 복사
+export async function share(title,text,url){
+  if(navigator.share){try{await navigator.share({title,text,url});return;}catch(e){if(e.name==="AbortError")return;}}
+  copy(url);
+}
+export async function copy(url){
+  try{await navigator.clipboard.writeText(url);toast("링크를 복사했어요");}
+  catch(e){prompt("아래 링크를 복사하세요",url);}
+}
+
+chrome();

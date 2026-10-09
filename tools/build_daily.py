@@ -1,0 +1,280 @@
+# -*- coding: utf-8 -*-
+"""
+오늘의 MBTI 생성기 (매일 GitHub Actions가 한국 시간 00시 직후 실행 → 커밋 → Vercel 자동 배포)
+  python tools/build_daily.py             # 오늘(한국 시간)
+  python tools/build_daily.py 2026-10-12  # 특정 날짜
+만드는 것
+  today/index.html, today/YYYY-MM-DD.html   오늘의 MBTI 웹 페이지 (검색용 + 보관)
+  today/p1.jpg ~ p6.jpg                     인스타 게시물(넘겨 보기) 1080×1350
+  today/story1.jpg, story2.jpg              인스타 스토리 1080×1920 (오늘 주제 요약 / 오늘의 밸런스 게임)
+  today/post.json                           인스타 게시용 캡션·이미지 목록 (tools/post_daily.py가 읽음)
+순서: 월~토 = data/insta_topics.json 주제 60개를 차례로, 일요일 = 유형 탐구(16유형 차례로)
+"""
+import os, sys, json, io
+from datetime import datetime, timedelta, date, timezone
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from common import *
+from PIL import Image, ImageDraw, ImageFont
+T=load("types"); TOP=load("insta_topics"); BAL=load("balance")
+F={w:os.path.join(FONTS,f"Pretendard-{w}.ttf") for w in ("Regular","Bold","ExtraBold")}
+font=lambda w,s:ImageFont.truetype(F[w],s)
+W,H,SH=1080,1350,1920
+WEEK="월화수목금토일"
+START=date.fromisoformat(SITE["start"])
+
+def plan(d):
+    """그날 올릴 내용: ('topic', 번호) 또는 ('type', 유형)"""
+    n=(d-START).days
+    if d.weekday()==6: return "type",TYPES[(n//7)%16]
+    k=n-(n+START.weekday()+1)//7      # 일요일 뺀 날 수 (대략, 순환이라 어긋나도 문제 없음)
+    return "topic",k%len(TOP)
+
+# ---------- 그리기 도구 (논문 종이 + 검은 잉크 + 형광펜) ----------
+PAPER=(246,243,234); CARD=(255,254,249); INK=(25,25,23); SUB=(98,93,81); LINE=(214,207,190); MARK=(255,228,90); STAMP=(200,56,43)
+GC={"NT":(90,73,194),"NF":(29,130,87),"SJ":(38,89,194),"SP":(184,111,6)}
+def wrap(dr,text,f,maxw):
+    """띄어쓰기 기준 줄바꿈 (한 단어가 너무 길면 글자 단위)"""
+    lines=[]; cur=""
+    for word in text.split(" "):
+        t=(cur+" "+word).strip()
+        if dr.textlength(t,font=f)<=maxw: cur=t; continue
+        if cur: lines.append(cur)
+        cur=""
+        for ch in word:
+            if dr.textlength(cur+ch,font=f)>maxw: lines.append(cur); cur=ch
+            else: cur+=ch
+    if cur: lines.append(cur)
+    return lines
+def para(dr,xy,text,f,maxw,fill,gap=1.45,align="left",mark=False):
+    x,y=xy
+    for ln in wrap(dr,text,f,maxw):
+        tw=dr.textlength(ln,font=f)
+        lx=x+(maxw-tw)/2 if align=="center" else x
+        if mark: dr.rectangle((lx-6,y+f.size*0.62,lx+tw+6,y+f.size*1.18),fill=MARK)
+        dr.text((lx,y),ln,font=f,fill=fill); y+=int(f.size*gap)
+    return y
+def center(dr,y,text,f,fill,w=W):
+    dr.text(((w-dr.textlength(text,font=f))/2,y),text,font=f,fill=fill)
+def right(dr,x,y,text,f,fill): dr.text((x-dr.textlength(text,font=f),y),text,font=f,fill=fill)
+def stamp(im,cx,cy,r,lines,size=34,angle=-14):
+    """빨간 도장 (원 + 글자, 살짝 기울임)"""
+    s=Image.new("RGBA",(r*2+20,r*2+20),(0,0,0,0)); d=ImageDraw.Draw(s)
+    d.ellipse((10,10,r*2+10,r*2+10),outline=STAMP+(230,),width=7)
+    d.ellipse((24,24,r*2-4,r*2-4),outline=STAMP+(230,),width=2)
+    f=font("ExtraBold",size); h=len(lines)*size*1.15; y=r+10-h/2
+    for ln in lines: d.text((r+10-d.textlength(ln,font=f)/2,y),ln,font=f,fill=STAMP+(235,)); y+=size*1.15
+    s=s.rotate(-angle,resample=Image.BICUBIC,expand=False)
+    im.paste(s,(int(cx-r-10),int(cy-r-10)),s)
+def frame(w,h,left,rightt,page=""):
+    """머리글(사이트 이름·호수) + 굵은 줄 + 바닥글(계정·쪽수)"""
+    im=Image.new("RGB",(w,h),PAPER); dr=ImageDraw.Draw(im)
+    dr.text((60,52),SITE["name"],font=font("ExtraBold",32),fill=INK)
+    right(dr,w-60,58,rightt,font("Bold",26),SUB)
+    dr.rectangle((60,112,w-60,116),fill=INK)
+    dr.rectangle((60,h-112,w-60,h-110),fill=INK)
+    dr.text((60,h-90),"@"+SITE["insta"],font=font("Bold",28),fill=SUB)
+    if page: right(dr,w-60,h-90,page,font("Bold",28),SUB)
+    return im,dr
+
+def cover(title,sub,head,no):
+    im,dr=frame(W,H,SITE["name"],head)
+    dr.text((60,190),f"SEMINAR No.{no}",font=font("Bold",30),fill=SUB)
+    # 마지막 줄에 한두 글자만 남지 않도록 글자 크기를 조금씩 줄여 봄
+    size=next((z for z in (100,92,84,76) if len(wrap(dr,title,font("ExtraBold",z),W-120)[-1].replace(" ",""))>2),76)
+    y=para(dr,(60,250),title,font("ExtraBold",size),W-120,INK,gap=1.22,mark=True)
+    y=para(dr,(60,y+24),sub,font("Bold",42),W-120,SUB)
+    topic=title.replace("MBTI별 ","").strip()
+    box=(60,y+70,W-60,y+290)
+    dr.rectangle(box,fill=CARD,outline=INK,width=3)
+    dr.text((100,y+100),"초록 ABSTRACT",font=font("ExtraBold",28),fill=INK)
+    para(dr,(100,y+150),f"본 연구는 16가지 유형이 보이는 '{topic}'을(를) 관찰·기록하였다. 결과는 넘겨서 확인할 수 있다.",font("Regular",34),W-200,INK,gap=1.5)
+    stamp(im,W-210,H-300,110,["16유형","전수조사"],34)
+    dr.text((60,H-200),"넘겨서 결과 보기  →",font=font("ExtraBold",40),fill=INK)
+    return im
+
+def group_page(title,g,lines,no,head):
+    im,dr=frame(W,H,SITE["name"],head,f"— {no} —"); gc=GC[g]
+    dr.rectangle((60,168,84,192),fill=gc)
+    dr.text((100,156),f"표 {no-1}. {GROUPS[g]}({g})의 반응",font=font("ExtraBold",40),fill=INK)
+    dr.text((60,214),title,font=font("Bold",28),fill=SUB)
+    y=280; dr.rectangle((60,y,W-60,y+4),fill=INK); y+=4
+    rowh=212
+    for k,t in enumerate([x for x in TYPES if group(x)==g]):
+        short,detail=lines[t]
+        dr.text((60,y+30),t,font=font("ExtraBold",46),fill=gc)
+        para(dr,(60,y+92),T[t]["nick"],font("Bold",24),200,SUB,gap=1.3)
+        yy=para(dr,(290,y+28),short,font("ExtraBold",44),W-350,INK,gap=1.28)
+        para(dr,(290,yy+8),detail,font("Regular",30),W-350,SUB,gap=1.42)
+        y+=rowh
+        dr.rectangle((60,y,W-60,y+(4 if k==3 else 1)),fill=INK if k==3 else LINE)
+    dr.text((60,y+18),"* 개인차가 있어요. 재미로 봐 주세요.",font=font("Regular",26),fill=SUB)
+    return im
+
+def cta(q1="너는 어떤 유형이야?",q2="댓글로 제출해 줘",head="",page="— 6 —"):
+    im,dr=frame(W,H,SITE["name"],head,page)
+    dr.text((60,190),"결론 CONCLUSION",font=font("Bold",30),fill=SUB)
+    y=para(dr,(60,250),q1,font("ExtraBold",92),W-120,INK,gap=1.25)
+    y=para(dr,(60,y),q2,font("ExtraBold",92),W-120,INK,gap=1.25,mark=True)
+    box=(60,y+70,W-60,y+390)
+    dr.rectangle(box,fill=CARD,outline=INK,width=3)
+    dr.text((100,y+105),"내 유형이 궁금하다면",font=font("Bold",36),fill=SUB)
+    dr.text((100,y+165),"무료 MBTI 자격시험 60문항",font=font("ExtraBold",56),fill=INK)
+    dr.text((100,y+250),"프로필 링크에서 바로 응시 →",font=font("Bold",36),fill=INK)
+    dr.text((60,H-260),"저장해 두고 친구 태그하기",font=font("ExtraBold",40),fill=INK)
+    dr.text((60,H-200),"매일 아침 8시, 새 세미나가 열려요",font=font("Regular",32),fill=SUB)
+    stamp(im,W-200,H-270,100,["심사","대기중"],36)
+    return im
+
+def story_lines(title,lines,head):
+    im,dr=frame(W,SH,SITE["name"],head)
+    dr.text((60,170),"오늘의 세미나 요약",font=font("Bold",32),fill=SUB)
+    y=para(dr,(60,220),title,font("ExtraBold",72),W-120,INK,gap=1.22,mark=True)
+    y=max(y+20,400); dr.rectangle((60,y,W-60,y+4),fill=INK); y+=4
+    rh=(SH-200-y-40)//16
+    for k,t in enumerate(TYPES):
+        dr.text((70,y+(rh-36)//2-4),t,font=font("ExtraBold",36),fill=GC[group(t)])
+        dr.text((240,y+(rh-36)//2-4),lines[t][0],font=font("Bold",36),fill=INK)
+        y+=rh; dr.rectangle((60,y,W-60,y+(4 if k==15 else 1)),fill=INK if k==15 else LINE)
+    dr.text((60,y+18),"자세한 풀이는 게시물에서",font=font("Bold",28),fill=SUB)
+    return im
+
+def story_balance(q,no,head):
+    im,dr=frame(W,SH,SITE["name"],head)
+    dr.text((60,190),f"오늘의 토론 주제 No.{no}",font=font("Bold",34),fill=SUB)
+    y=para(dr,(60,250),"둘 중 하나만",font("ExtraBold",96),W-120,INK,gap=1.2)
+    para(dr,(60,y),"고른다면?",font("ExtraBold",96),W-120,INK,gap=1.2,mark=True)
+    for k,(txt,lab) in enumerate(((q["a"],"A"),(q["b"],"B"))):
+        y0=640+k*520
+        dr.rectangle((60,y0,W-60,y0+440),fill=CARD,outline=INK,width=4)
+        dr.rectangle((60,y0,170,y0+110),fill=INK)
+        dr.text((115-dr.textlength(lab,font=font("ExtraBold",64))/2,y0+14),lab,font=font("ExtraBold",64),fill=CARD)
+        lines=wrap(dr,txt,font("ExtraBold",62),W-240)
+        yy=y0+250-len(lines)*42
+        for ln in lines: center(dr,yy,ln,font("ExtraBold",62),INK); yy+=84
+    dr.text((60,SH-300),"답장으로 A / B 를 제출해 주세요",font=font("ExtraBold",46),fill=INK)
+    dr.text((60,SH-230),"고른 쪽으로 성향이 보여요",font=font("Regular",34),fill=SUB)
+    return im
+
+def type_pages(t,head):
+    d=T[t]; g=group(t); gc=GC[g]; out=[]; no=TYPES.index(t)+1
+    im,dr=frame(W,H,SITE["name"],head)
+    dr.rectangle((60,170,W-60,H-170),outline=INK,width=3); dr.rectangle((76,186,W-76,H-186),outline=INK,width=1)
+    center(dr,250,f"유형 연구 No.{no:02d}",font("Bold",32),SUB)
+    dr.rectangle((W//2-40,316,W//2+40,324),fill=gc)
+    center(dr,380,t,font("ExtraBold",220),INK)
+    f=font("ExtraBold",68); tw=dr.textlength(d["nick"],font=f)
+    dr.rectangle(((W-tw)/2-8,690+42,(W+tw)/2+8,690+80),fill=MARK); center(dr,690,d["nick"],f,INK)
+    para(dr,(130,810),d["one"],font("Regular",40),W-260,SUB,align="center",gap=1.5)
+    center(dr,H-290,"넘겨서 연구 결과 보기  →",font("ExtraBold",36),INK)
+    stamp(im,W-220,330,90,["이번 주","연구 대상"],28)
+    out.append(im)
+    def listpage(head2,items,no,quote=False):
+        im,dr=frame(W,H,SITE["name"],head,f"— {no} —")
+        dr.text((60,160),f"{no-1}. {t}{head2}",font=font("ExtraBold",56),fill=INK)
+        y=270; dr.rectangle((60,y,W-60,y+4),fill=INK); y+=4
+        for k,x in enumerate(items):
+            dr.text((60,y+40),f"[{k+1}]",font=font("Bold",34),fill=SUB)
+            lines=wrap(dr,("“"+x+"”") if quote else x,font("Bold",42),W-260)[:2]
+            yy=y+75-len(lines)*29+4
+            for ln in lines: dr.text((160,yy),ln,font=font("Bold",42),fill=INK); yy+=58
+            y+=150; dr.rectangle((60,y,W-60,y+1),fill=LINE)
+        return im
+    out.append(listpage(" 관찰 기록",d["facts"][:6],2))
+    out.append(listpage("가 자주 하는 말",d["says"][:5],3,True))
+    im,dr=frame(W,H,SITE["name"],head,"— 4 —")
+    dr.text((60,160),f"3. {t}가 연애할 때",font=font("ExtraBold",56),fill=INK)
+    y=para(dr,(60,270),d["love"],font("Regular",40),W-120,INK,gap=1.65)
+    dr.rectangle((60,y+30,W-60,y+34),fill=INK)
+    dr.text((60,y+60),"잘 맞는 유형",font=font("Bold",34),fill=SUB)
+    for k,x in enumerate(d["best"]):
+        bx=60+k*490
+        dr.rectangle((bx,y+120,bx+470,y+270),fill=CARD,outline=INK,width=3)
+        dr.text((bx+30,y+138),x,font=font("ExtraBold",56),fill=GC[group(x)])
+        dr.text((bx+30,y+210),T[x]["nick"],font=font("Bold",30),fill=SUB)
+    out.append(im)
+    c=cta(f"주변에 {t} 있으면","태그해 줘!",head,"— 5 —"); out.append(c)
+    return out
+
+# ---------- 웹 페이지 ----------
+def web(d,kind,val,bal,balno):
+    ds=f"{d.month}월 {d.day}일 {WEEK[d.weekday()]}요일"
+    if kind=="topic":
+        tp=TOP[val]; title=tp["title"]; desc=tp["sub"]
+        rows="".join(f'<tr class="g-{group(t)}"><td class="ty">{t}</td><td><b>{esc(tp["lines"][t][0])}</b><span>{esc(tp["lines"][t][1])}</span></td></tr>' for t in TYPES)
+        main=f'<p class="muted">{esc(tp["sub"])}</p><p class="caption">표 1. 16유형의 {esc(tp["title"].replace("MBTI별 ",""))}</p><table class="tbl"><tr><th>유형</th><th>관찰된 반응</th></tr>{rows}</table>'
+    else:
+        x=T[val]; title=f"이번 주 유형 탐구: {val} {x['nick']}"; desc=x["one"]
+        main=f'''<p>{esc(x["summary"])}</p><p class="caption">관찰 기록</p><ol class="refs">{"".join(f"<li>{esc(f)}</li>" for f in x["facts"])}</ol>
+        <p style="margin-top:18px"><a class="btn sm" href="/types/{val}.html">{val} 연구 자료 전체 보기</a></p>'''
+    body=f'''<body>
+<main class="wrap" style="max-width:680px">
+  <div class="eyebrow" style="margin-top:34px">오늘의 세미나 · {ds}</div>
+  <h1 style="margin:6px 0 10px">{esc(title)}</h1>
+  {main}
+  <h2>오늘의 토론 주제 No.{balno}</h2>
+  <div class="bal" style="margin:10px 0"><button disabled><b>A</b>{esc(bal["a"])}</button><div class="or">VS</div><button disabled><b>B</b>{esc(bal["b"])}</button></div>
+  <p class="muted small">더 해 보고 싶다면 <a href="/balance.html">밸런스 게임 16문제</a>로!</p>
+  <div class="share"><a class="btn sm" href="/test.html">내 유형 검사</a><a class="btn sm ghost" href="/match.html">궁합 보기</a></div>
+  <p class="muted small">매일 아침 새 이야기가 올라와요. 인스타그램 <a href="https://www.instagram.com/{SITE["insta"]}/">@{SITE["insta"]}</a></p>
+</main>'''
+    return page(f'{title} - 오늘의 MBTI {ds} | {SITE["name"]}',f'{ds} 오늘의 MBTI: {title}. {desc}',"today/index.html",body), title
+
+def caption(d,kind,val):
+    tags="#MBTI #엠비티아이 #성격유형 #MBTI검사 #MBTI공감 #"+SITE["name"].replace(" ","")
+    if kind=="topic":
+        tp=TOP[val]
+        body="\n".join(f"{t} {tp['lines'][t][0]}" for t in TYPES)
+        return f"""📅 오늘의 MBTI | {tp['title']}
+{tp['sub']}
+
+{body}
+
+💬 너는 어떤 유형이야? 댓글로 알려 줘!
+👯 찰떡같이 맞는 친구 태그하기
+🧩 내 유형 무료 검사는 프로필 링크에서
+
+{tags}"""
+    x=T[val]
+    return f"""🔍 이번 주 유형 탐구 | {val} {x['nick']}
+{x['one']}
+
+✅ {val} 공감 포인트
+"""+"\n".join("· "+f for f in x["facts"])+f"""
+
+💞 잘 맞는 유형: {' · '.join(x['best'])}
+👉 주변 {val}를 태그해 주세요!
+🧩 내 유형 무료 검사는 프로필 링크에서
+
+{tags} #{val}"""
+
+def build(d):
+    kind,val=plan(d)
+    balno=(d-START).days%len(BAL); bal=BAL[balno]
+    no=max(1,(d-START).days+1)
+    head=f"오늘의 세미나 · {d.year}.{d.month:02d}.{d.day:02d}"
+    if kind=="topic":
+        tp=TOP[val]
+        imgs=[cover(tp["title"],tp["sub"],head,no)]
+        imgs+=[group_page(tp["title"],g,tp["lines"],k+2,head) for k,g in enumerate(GROUPS)]
+        imgs.append(cta(head=head)); story=story_lines(tp["title"],tp["lines"],head)
+    else:
+        imgs=type_pages(val,head)
+        story=Image.new("RGB",(W,SH),PAPER); story.paste(imgs[0],(0,(SH-H)//2))
+    os.makedirs(os.path.join(ROOT,"today"),exist_ok=True)
+    for f in os.listdir(os.path.join(ROOT,"today")):
+        if f.endswith(".jpg"): os.remove(os.path.join(ROOT,"today",f))
+    names=[]
+    for k,im in enumerate(imgs,1):
+        im.convert("RGB").save(os.path.join(ROOT,"today",f"p{k}.jpg"),quality=90); names.append(f"p{k}.jpg")
+    story.save(os.path.join(ROOT,"today","story1.jpg"),quality=90)
+    story_balance(bal,balno+1,head).save(os.path.join(ROOT,"today","story2.jpg"),quality=90)
+    html,title=web(d,kind,val,bal,balno+1)
+    write("today/index.html",html)
+    write(f"today/{d.isoformat()}.html",html.replace(f'{SITE["url"]}/today/"',f'{SITE["url"]}/today/{d.isoformat()}.html"'))
+    write("today/post.json",json.dumps({"date":d.isoformat(),"title":title,"images":names,"stories":["story1.jpg","story2.jpg"],"caption":caption(d,kind,val)},ensure_ascii=False,indent=1))
+    print(d,kind,val,title)
+
+if __name__=="__main__":
+    d=date.fromisoformat(sys.argv[1]) if len(sys.argv)>1 else (datetime.now(timezone.utc)+timedelta(hours=9)).date()
+    build(d)
+    import build_pages; build_pages.sitemap()

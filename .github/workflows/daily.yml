@@ -1,0 +1,26 @@
+# 매일 한국 시간 00시 5분쯤 '오늘의 MBTI' 페이지·인스타 이미지를 만들어 커밋 → Vercel 자동 배포
+name: 오늘의 MBTI 만들기
+on:
+  schedule:
+    - cron: "5 15 * * *"   # 한국 00:05 (GitHub 예약은 늦거나 빠질 수 있어 여러 번, 이미 만들었으면 바뀐 게 없어 그냥 끝남)
+    - cron: "5 18 * * *"   # 03:05
+    - cron: "5 21 * * *"   # 06:05
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install pillow==10.4.0
+      - run: python tools/build_daily.py
+      - name: 커밋·푸시
+        run: |
+          git config user.name "황민수"
+          git config user.email "72second72@gmail.com"
+          git add today sitemap.xml
+          git diff --cached --quiet || git commit -m "오늘의 MBTI $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase && git push

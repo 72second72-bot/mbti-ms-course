@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#191917">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MBTI 석사과정">
+<meta property="og:image" content="https://mbti-ms-course.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme");}catch(e){}
+if(t==="system")document.documentElement.removeAttribute("data-theme");
+else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
+<title>MBTI 궁합 테스트 - 16유형 궁합 점수 | MBTI 석사과정</title>
+<meta name="description" content="두 사람의 MBTI를 고르면 궁합 점수와 잘 맞는 점, 부딪히는 점, 잘 지내는 법을 알려 드려요. 연인·친구·동료 모두!">
+<meta property="og:title" content="MBTI 궁합 테스트 | MBTI 석사과정">
+<meta property="og:description" content="우리 둘 MBTI 궁합은 몇 점? 16유형 궁합 점수와 잘 지내는 법">
+<meta property="og:url" content="https://mbti-ms-course.vercel.app/match.html">
+<link rel="canonical" href="https://mbti-ms-course.vercel.app/match.html">
+</head>
+<body>
+<main class="wrap" style="max-width:680px">
+  <div class="eyebrow" style="margin-top:34px">실습 01</div>
+  <h1 style="margin-top:4px">MBTI 궁합</h1>
+  <p class="muted">두 사람의 유형을 골라 보세요. 글자를 하나씩 눌러 바꿀 수 있어요.</p>
+  <div class="grid2">
+    <div class="card"><b>나</b><div class="pick" id="p0" style="margin-top:8px"></div></div>
+    <div class="card"><b>상대</b><div class="pick" id="p1" style="margin-top:8px"></div></div>
+  </div>
+  <div id="out"></div>
+</main>
+<script type="module" src="/js/match.js"></script>
+</body>
+</html>

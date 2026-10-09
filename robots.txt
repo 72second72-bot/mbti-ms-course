@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mbti-ms-course.vercel.app/sitemap.xml
