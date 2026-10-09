@@ -11,8 +11,8 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from build_daily import font, center, para, stamp, wrap, frame, icon, art, tags, HL, PAPER, CARD, INK, SUB, LINE, W, H, SH
 from PIL import Image, ImageDraw, ImageFilter
-OUT=os.path.join(ROOT,"share","update1"); os.makedirs(OUT,exist_ok=True)
-save=lambda im,n: im.convert("RGB").save(os.path.join(OUT,n),quality=90) or f"share/update1/{n}"
+OUT=os.path.join(ROOT,"share","kickoff"); os.makedirs(OUT,exist_ok=True)   # 폴더 이름이 바뀌어야 배포 전 옛 그림을 잘못 올리지 않음
+save=lambda im,n: im.convert("RGB").save(os.path.join(OUT,n),quality=90) or f"share/kickoff/{n}"
 HEAD="첫 학기 개강"
 def hl(dr,x,y,text,f,c):
     w=dr.textlength(text,font=f); dr.rectangle((x-8,y+f.size*0.6,x+w+8,y+f.size*1.16),fill=c); dr.text((x,y),text,font=f,fill=INK); return w
