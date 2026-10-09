@@ -14,7 +14,7 @@ def _call(path,params,tries=4):
             body=e.read().decode()[:500]; print("오류:",body)
             try: err=json.loads(body).get("error",{})
             except Exception: err={}
-            if k<tries-1 and (err.get("is_transient") or err.get("code") in (1,2,4,-1)):
+            if k<tries-1 and (err.get("is_transient") or err.get("code") in (1,2,4,-1,9007)):   # 9007 = 아직 이미지 처리 중
                 time.sleep(20*(k+1)); print("다시 시도",k+2); continue
             raise
 def _get(path,params):
