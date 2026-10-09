@@ -38,11 +38,15 @@ export async function drawCard(d,story=false){
   wrapText(x,d.one||"",bw-140).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,by+440+i*52));
   if(d.bars){
     let y=by+580;
-    d.bars.forEach(([l,r,p])=>{
+    const AXC=["#FFE45A","#A6E8CC","#FFB8CC","#AFD6FF"];   // 축별 형광펜 색 (사이트와 같음)
+    d.bars.forEach(([l,r,p],k)=>{
       x.font=F(700,30); x.fillStyle=C.ink; x.textAlign="left"; x.fillText(`${l} ${p}%`,bx+60,y);
       x.textAlign="right"; x.fillText(`${100-p}% ${r}`,bx+bw-60,y);
-      x.fillStyle=C.line; x.fillRect(bx+60,y+16,bw-120,16); x.fillStyle=C.ink;
-      const w=(bw-120)*(p>=50?p:100-p)/100; x.fillRect(p>=50?bx+60:bx+bw-60-w,y+16,w,16); y+=78;
+      x.fillStyle=C.card; x.fillRect(bx+60,y+16,bw-120,20);
+      const w=(bw-120)*(p>=50?p:100-p)/100, x0=p>=50?bx+60:bx+bw-60-w;
+      x.fillStyle=AXC[k]; x.fillRect(x0,y+16,w,20);
+      x.strokeStyle=C.ink; x.lineWidth=2.5; x.strokeRect(bx+60,y+16,bw-120,20);
+      x.beginPath(); x.moveTo(p>=50?x0+w:x0,y+16); x.lineTo(p>=50?x0+w:x0,y+36); x.stroke(); y+=78;
     });
   }
   if(d.stamp) stamp(x,W-180,by+130,82,d.stamp);

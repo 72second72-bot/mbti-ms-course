@@ -25,7 +25,7 @@ function grade(s){return s>=90?"95":s>=80?"85":s>=70?"75":s>=60?"65":"55"}
 function drawPick(k){
   const el=document.getElementById("p"+k), t=pick[k];
   // 위 줄 E S T J, 아래 줄 I N F P (세로로 한 쌍)
-  el.innerHTML=[0,1].map(r=>AXES.map((ax,i)=>{const c=ax[r];return `<button data-i="${i}" data-c="${c}" class="${t[i]===c?"on":""}">${c}</button>`}).join("")).join("")
+  el.innerHTML=[0,1].map(r=>AXES.map((ax,i)=>{const c=ax[r];return `<button data-i="${i}" data-c="${c}" class="hl-${"ympb"[i]} ${t[i]===c?"on":""}">${c}</button>`}).join("")).join("")
 ;
   el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     const arr=pick[k].split(""); arr[+b.dataset.i]=b.dataset.c; pick[k]=arr.join(""); drawPick(k); show();

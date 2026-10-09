@@ -198,7 +198,7 @@ mark.c,.cover .nk mark{background:linear-gradient(transparent 52%,var(--hl,var(-
 .game .bub{margin-top:2px}
 .hero{display:grid;grid-template-columns:1fr 240px;gap:10px;align-items:center}
 .hero .art{width:100%;height:auto}
-@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .art{width:200px;order:-1;margin:0 0 -6px -6px}}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .art{width:250px;order:-1;margin:0 0 -4px -8px}}
 .art .f-y{fill:var(--hl-y)} .art .f-p{fill:var(--hl-p)} .art .f-m{fill:var(--hl-m)} .art .f-b{fill:var(--hl-b)} .art .f-v{fill:var(--hl-v)} .art .f-o{fill:var(--hl-o)}
 .art .s{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .art .k{fill:var(--paper);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
@@ -211,3 +211,19 @@ h2 .n{display:inline-block;min-width:1.5em;padding:0 .3em;margin-right:6px;text-
 .sharehead .bub{width:34px;height:34px}.sharehead .bub .ic{width:20px;height:20px}
 .sharehead{align-items:center}
 .eyebrow .ic{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+
+/* 축별 형광펜 색: E/I 노랑 · S/N 민트 · T/F 분홍 · J/P 하늘 */
+.pick button.on{background:var(--hl);border-color:var(--ink);color:var(--ink)}
+.bar .track{height:14px;background:var(--paper);border:1.5px solid var(--ink);border-radius:3px;overflow:hidden}
+.bar .track i{background:var(--hl)}
+.bar .track i:not(.r){border-right:1.5px solid var(--ink)} .bar .track i.r{border-left:1.5px solid var(--ink)}
+.art .lf{fill:none;stroke:#2E8B6E;stroke-width:3;stroke-linecap:round}
+.art .lv{fill:var(--hl-m);stroke:#2E8B6E;stroke-width:2}
+.art .scroll{fill:#FFF8E7;stroke:var(--ink);stroke-width:2.2}
+.art .s2{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.art .capk{fill:#2B2D42;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.art .shine{fill:none;stroke:rgba(255,255,255,.28);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.art .cord{fill:none;stroke:#F2C230;stroke-width:4;stroke-linecap:round}
+.art .btn-y{fill:#F2C230;stroke:var(--ink);stroke-width:2}
+.art .tl{fill:none;stroke:#B98A0E;stroke-width:1.5;stroke-linecap:round}
+.art .spk{stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}

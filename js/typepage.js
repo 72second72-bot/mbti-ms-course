@@ -12,7 +12,7 @@ if(m){
   box.innerHTML=`<div class="card" style="margin-top:22px">
     <p class="caption">표 1. ${mineNow?"나의 성향 비율 (심사 결과)":"공유받은 결과의 성향 비율"}</p>
     <div class="bars">${AXES.map(([a,b,an,bn],k)=>{const p=pct[k],w=p>=50;return `
-      <div class="bar"><div class="lbl"><span class="${w?"w":""}">${an} ${a} ${p}%</span><span class="${w?"":"w"}">${100-p}% ${b} ${bn}</span></div>
+      <div class="bar hl-${"ympb"[k]}"><div class="lbl"><span class="${w?"w":""}">${an} ${a} ${p}%</span><span class="${w?"":"w"}">${100-p}% ${b} ${bn}</span></div>
       <div class="track"><i style="width:${w?p:100-p}%" class="${w?"":"r"}"></i></div></div>`}).join("")}</div>
     ${edge(pct)}</div>`;
 }
