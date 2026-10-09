@@ -1,4 +1,4 @@
-# MBTI 석사과정 (MBTI 놀이터) — 운영 안내
+# MBTI 석사과정 — 운영 안내
 
 내팔내본과 같은 방식으로 만든 **MBTI 검사 사이트 + 인스타그램 자동 게시** 묶음입니다.
 저장소: https://github.com/72second72-bot/mbti-ms-course (main에 push하면 Vercel 자동 배포)
