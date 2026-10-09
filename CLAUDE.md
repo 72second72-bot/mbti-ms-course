@@ -33,7 +33,10 @@ js/typepage.js    결과 막대·공유, 45~55%인 축은 '경계형 판정' + �
 - 2026-10-10 J/P 문항 6개 교체: 누구나 동의할 P 문항(마감 직전 집중 등)과 정리 습관 위주 J 문항 → 약속·결정 방식 위주 (ENFJ가 ENFP로 나온 운영자 피드백)
 - 2026-10-10 60문항 전면 개정: 꼭·반드시·~해야 같은 강조/의무 표현 제거, 축이 섞이는 문항 정리(S/N=정보를 받아들이는 방식(구체·사실 vs 의미·가능성)만, 레시피·설명서·단골집처럼 성실성·익숙함 선호를 묻던 S 문항과 새 골목·생각 튐 같은 새로움 추구 N 문항 교체 / J/P=정리 습관이 아니라 결정·계획 방식 / T/F=누구나 동의할 공감 문항 제외). 축마다 15문항, 앞뒤 글자 7~8개씩, 빠른 검사용 앞 5문항은 양쪽 번갈아
 - 개선 후보: OEJTS처럼 양 끝에 두 문장을 놓는 양극 문항(A ←→ B) 형식이 '그렇다' 쏠림에 더 강함
-js/match.js       궁합 점수(52~98): S/N 같음 +9, 다름 -4 등 + best/worst ±12~13 + 해시 흔들기
+js/match.js       궁합 점수(52~98): S/N 같음 +9, 다름 -4 등 + best/worst ±12~13 + 해시 흔들기 (tools/viz.py score()와 똑같이 유지)
+                  2026-10-10 보강: 관계 선택(연인/친구/동료, #A-B-friend), 커플 이름·첫인상·잘 맞는 점·부딪히는 점·활동·싸움 TOP3·하면 좋은 말(data/match_plus.json groups 10조합=기질 NT/NF/SJ/SP 쌍), 케미 6축 레이더(chem(): 글자 규칙 계산, 설명 match_plus radar), 16유형 궁합 지도·16×16 궁합표
+16유형 페이지      2026-10-10 보강(tools/build_pages.py sections()): 목차 칩, 능력치 레이더(types_plus stats 6축), 인지 기능 순서(viz.functions + match_plus functions), 연애 상세 4·일 상세 4·일상 스타일 4(돈·공부·SNS·여행) 카드, 하면 좋은/피할 말, 반전 매력, 하루 시간표, 궁합 지도. 문장 data/types_plus.json
+js/charts.js, tools/viz.py  레이더 SVG(사이트 JS·정적 생성 Python 같은 모양), 궁합 히트맵 색 h1~h5
 js/guess.js       상황 퀴즈 10문제 (data/situations.json 64개: 상황+반응+글자별 해설 letters+헷갈리는 오답 decoys), 2026-10-10 대사 맞히기에서 교체
 js/dayquest.js    석사과정 하루 생존기: 12장면 선택 → 유형+생존 칭호+가짜 논문 제목 (data/dayquest.json)
 js/speed.js       스피드 감별: 검사 문항을 보고 5초 안에 글자 고르기 15문제 (questions.json 재사용)
