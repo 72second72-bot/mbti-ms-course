@@ -18,7 +18,7 @@ def call(method, path, body=None):
     except urllib.error.HTTPError as e: print("오류", e.code, e.read().decode()[:800]); sys.exit(1)
 def sql(q): return call("POST", "/database/query", {"query": q})
 if not TOK: sys.exit("Secrets에 SUPABASE_ACCESS_TOKEN이 없어요")
-if len(PW) < 12: sys.exit("Secrets의 MBTI_ADMIN_PW가 없거나 12자보다 짧아요")
+if len(PW) < 8: sys.exit("Secrets의 MBTI_ADMIN_PW가 없거나 8자보다 짧아요")
 dry = "--dry" in sys.argv
 print("프로젝트:", REF, "(시험 모드: 읽기만)" if dry else "")
 names = [r["nspname"] for r in sql("select nspname from pg_namespace where nspname not like 'pg\\_%' and nspname <> 'information_schema' order by 1")]
