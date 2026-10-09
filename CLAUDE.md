@@ -50,6 +50,7 @@ tools/            생성기 (common.py, build_pages.py, build_daily.py, og_make.
 tools/build_reel.py  매일 릴스(1080×1920, 약 25초, 무음 AAC): 주제 표지 → 4그룹 화면에서 유형이 한 줄씩 등장 → 마무리 (일요일은 유형 공감 포인트 6개). build_daily.py가 00시에 today/reel.mp4·reel_cover.jpg로 같이 만듦 (ffmpeg)
 .github/workflows/reel.yml       매일 한국 19:00 tools/post_reel.py → ig.publish_reel (media_type=REELS, share_to_feed). 음악은 저작권 때문에 없음
 .github/workflows/reply.yml      2시간마다 댓글 자동 답글 (tools/reply_comments.py: 유형 적으면 연구 자료 링크, 두 유형이면 궁합 링크)
+.github/workflows/check.yml      수동 '인스타 게시물 점검'(읽기 전용, tools/ig_check.py): 최근 20개 게시물 목록 + 첫 학기 게시물 이미지가 새 그림인지 비교 (2026-10-09 확인: 6장 모두 새 그림, 2학기 게시물은 없음)
 .github/workflows/intro.yml      고정 게시물 '개강 안내' 3장 1회 게시 (수동, share/intro/ ← tools/brand.py)
 brand/            프로필 사진·하이라이트 표지·소개글.txt (API로 못 바꿔서 운영자가 앱에서 직접, 배포 제외)
 ```
