@@ -43,16 +43,16 @@ function show(){
     <div class="vs"><a href="/types/${a}.html">${a}</a><span>×</span><a href="/types/${b}.html">${b}</a></div>
     <div class="muted" style="text-align:center">${esc(T[a].nick)} × ${esc(T[b].nick)}</div>
     <div class="score"><div><b>${s}</b><small>점</small></div>${s>=85?'<div class="stamp">찰떡<br>인증</div>':""}</div>
-    <div class="card" style="text-align:center"><p class="caption" style="margin-bottom:4px">공동 연구 적합도 판정</p><h3 style="margin:0 0 6px"><mark>${esc(g.title)}</mark></h3><p style="margin:0">${esc(g.text)}</p></div>
-    <h2>1. 네 가지 성향 비교</h2>${ax}
-    <h2>2. ${a}의 연애·관계 스타일</h2><p>${esc(T[a].love)}</p>
-    <h2>3. ${b}의 연애·관계 스타일</h2><p>${esc(T[b].love)}</p>
+    <div class="card" style="text-align:center"><p class="caption" style="margin-bottom:4px">공동 연구 적합도 판정</p><h3 style="margin:0 0 6px"><mark class="c hl-p">${esc(g.title)}</mark></h3><p style="margin:0">${esc(g.text)}</p></div>
+    <h2><span class="n hl-y">1</span>네 가지 성향 비교</h2>${ax}
+    <h2><span class="n hl-p">2</span>${a}의 연애·관계 스타일</h2><p>${esc(T[a].love)}</p>
+    <h2><span class="n hl-m">3</span>${b}의 연애·관계 스타일</h2><p>${esc(T[b].love)}</p>
     <div id="sharebox"></div>
-    <h2>부록. ${a}와(과) 잘 맞는 유형 순위</h2>
+    <h2><span class="n hl-o">부록</span>${a}와(과) 잘 맞는 유형 순위</h2>
     <div class="chips">${TYPES.filter(t=>t!==a).map(t=>[t,score(a,t)]).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([t,v],i)=>`<a class="chip" href="#${a}-${t}">${i+1}위 ${t} ${v}점</a>`).join("")}</div>`;
   shareBox(document.getElementById("sharebox"),{title:"MBTI 궁합",text:`${a} × ${b} 궁합은 ${s}점! 우리 궁합도 볼래? 👉`,url,name:`MBTI_${a}_${b}`,
-    card:{eyebrow:"공동 연구 적합도",big:`${a} × ${b}`,nick:`${s}점 · ${g.title}`,one:g.text,stamp:s>=85?["찰떡","인증"]:null,foot:"우리 둘 궁합 심사 결과 💞"},
-    extra:[["✍️","내 유형 검사","/test.html"],["📚",`${a} 자료`,`/types/${a}.html`]]});
+    card:{hl:"#FFB8CC",eyebrow:"공동 연구 적합도",big:`${a} × ${b}`,nick:`${s}점 · ${g.title}`,one:g.text,stamp:s>=85?["찰떡","인증"]:null,foot:"우리 둘 궁합 심사 결과"},
+    extra:[["clipboard","내 유형 검사","/test.html","o"],["book",`${a} 자료`,`/types/${a}.html`,"p"]]});
 }
 window.addEventListener("hashchange",()=>{const m=location.hash.match(/([EI][SN][TF][JP])-([EI][SN][TF][JP])/);if(m){pick=[m[1],m[2]];drawPick(0);drawPick(1);show();scrollTo({top:0,behavior:"smooth"});}});
 drawPick(0);drawPick(1);show();

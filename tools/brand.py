@@ -9,7 +9,7 @@ API로는 프로필 사진·소개·하이라이트를 바꿀 수 없어서 bran
 import os, sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
-from build_daily import font, center, para, stamp, frame, wrap, PAPER, CARD, INK, SUB, MARK, LINE, GC, W, H
+from build_daily import font, center, para, stamp, frame, wrap, icon, art, HL, PAPER, CARD, INK, SUB, MARK, LINE, GC, W, H
 from PIL import Image, ImageDraw
 os.makedirs(os.path.join(ROOT,"brand"),exist_ok=True); os.makedirs(os.path.join(ROOT,"share","intro"),exist_ok=True)
 def hl(dr,x,y,text,f):
@@ -17,16 +17,18 @@ def hl(dr,x,y,text,f):
 
 def profile():
     S=1080; im=Image.new("RGB",(S,S),PAPER); dr=ImageDraw.Draw(im)
-    f=font("ExtraBold",250); center(dr,250,"MBTI",f,INK,S)
-    f2=font("ExtraBold",130); w=dr.textlength("석사과정",font=f2); hl(dr,(S-w)/2,585,"석사과정",f2)
-    dr.rectangle((300,532,780,540),fill=INK)
+    art(im,(S-560)//2,150,560)                       # 학사모·학위증·책 일러스트 (사이트 첫 화면과 같은 그림)
+    center(dr,600,"MBTI",font("ExtraBold",170),INK,S)
+    f2=font("ExtraBold",104); w=dr.textlength("석사과정",font=f2)
+    dr.rectangle(((S-w)/2-10,800+58,(S+w)/2+10,800+112),fill=HL["p"]); center(dr,800,"석사과정",f2,INK,S)
     im.save(os.path.join(ROOT,"brand","profile.png"))
 
-def highlight(name,word,sub):
+def highlight(name,word,sub,ic,c):
     im=Image.new("RGB",(1080,1920),PAPER); dr=ImageDraw.Draw(im)
-    dr.ellipse((190,610,890,1310),fill=CARD,outline=INK,width=8)
-    f=font("ExtraBold",150 if len(word)<=2 else 120); center(dr,960-f.size*0.62,word,f,INK,1080)
-    center(dr,1110,sub,font("Bold",44),SUB,1080)
+    dr.ellipse((190,610,890,1310),fill=HL[c],outline=INK,width=8)
+    icon(im,ic,540,860,180)
+    f=font("ExtraBold",110 if len(word)<=3 else 92); center(dr,1020,word,f,INK,1080)
+    center(dr,1160,sub,font("Bold",44),INK,1080)
     im.save(os.path.join(ROOT,"brand",f"highlight_{name}.png"))
 
 def intro():
@@ -70,5 +72,6 @@ def intro():
 
 if __name__=="__main__":
     profile()
-    for n,w,s in [("seminar","세미나","오늘의 MBTI"),("types","유형연구","16유형"),("debate","토론","밸런스 게임"),("test","검사","무료 MBTI"),("notice","공지","개강 안내")]: highlight(n,w,s)
+    for n,w,s,i,c in [("notice","공지","개강 안내","cap","y"),("test","검사","무료 MBTI","clipboard","p"),("seminar","세미나","오늘의 MBTI","calendar","m"),
+                      ("types","유형연구","16유형","book","b"),("debate","토론","밸런스 게임","balance","v")]: highlight(n,w,s,i,c)
     intro(); print("brand/ 6장 + share/intro/ 3장 완료")

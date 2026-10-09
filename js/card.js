@@ -1,6 +1,6 @@
 // ===== 결과 이미지 만들기 (캔버스) + 공유 박스 =====
 // 논문 종이 스타일 카드: 게시물용 1080×1350 / 스토리용 1080×1920
-import {SITE,share,copy,toast} from "/js/common.js";
+import {SITE,share,copy,toast,bub} from "/js/common.js";
 const C={paper:"#F6F3EA",card:"#FFFEF9",ink:"#191917",sub:"#625D51",line:"#DCD6C6",mark:"#FFE45A",stamp:"#C8382B"};
 const F=(w,s)=>`${w} ${s}px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif`;
 
@@ -15,9 +15,9 @@ function stamp(x,cx,cy,r,lines){
   x.font=F(800,r*0.36); x.textAlign="center"; x.textBaseline="middle";
   lines.forEach((l,i)=>x.fillText(l,0,(i-(lines.length-1)/2)*r*0.42)); x.restore();
 }
-function marked(x,text,cx,y,size){
+function marked(x,text,cx,y,size,hl){
   x.font=F(800,size); const w=x.measureText(text).width;
-  x.fillStyle=C.mark; x.fillRect(cx-w/2-8,y+size*0.55,w+16,size*0.5);
+  x.fillStyle=hl||C.mark; x.fillRect(cx-w/2-8,y+size*0.55,w+16,size*0.5);
   x.fillStyle=C.ink; x.textAlign="center"; x.fillText(text,cx,y+size*0.9);
 }
 // d = {eyebrow, big, nick, one, bars:[[왼쪽글,오른쪽글,왼쪽%]], stamp:["심사","통과"], foot}
@@ -33,7 +33,7 @@ export async function drawCard(d,story=false){
   const bx=60,by=top+110,bw=W-120;
   x.fillStyle=C.card; x.fillRect(bx,by,bw,bh); x.strokeStyle=C.ink; x.lineWidth=3; x.strokeRect(bx,by,bw,bh); x.lineWidth=1.5; x.strokeRect(bx+14,by+14,bw-28,bh-28);
   x.textAlign="center"; x.fillStyle=C.ink; x.font=F(900,d.big.length>6?120:190); x.fillText(d.big,W/2,by+(d.big.length>6?230:260));
-  if(d.nick) marked(x,d.nick,W/2,by+300,62);
+  if(d.nick) marked(x,d.nick,W/2,by+300,62,d.hl);
   x.fillStyle=C.sub; x.font=F(400,36); x.textAlign="center";
   wrapText(x,d.one||"",bw-140).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,by+440+i*52));
   if(d.bars){
@@ -62,16 +62,16 @@ async function saveBlob(blob,name){
 }
 // 공유 박스: el 안에 그려 넣음. o={title,text,url,card(카드 데이터),name(파일명),extra:[[아이콘,글,링크]]}
 export function shareBox(el,o){
-  const items=[["📤","공유하기","s"],["🔗","링크 복사","c"],["🖼️","이미지 저장","i"],["📱","스토리용 저장","st"],...(o.extra||[])];
+  const items=[["share","공유하기","s","p"],["link","링크 복사","c","b"],["image","이미지 저장","i","m"],["phone","스토리용 저장","st","v"],...(o.extra||[])];
   el.innerHTML=`<div class="sharebox">
-    <div class="sharehead"><b>📮 결과 제출함</b><span>친구에게 자랑하고 같이 심사받기</span></div>
-    <div class="sharegrid">${items.map(([ic,t,k])=>k.startsWith("/")||k.startsWith("#")
-      ?`<a class="sbtn" href="${k}"><span class="ic">${ic}</span>${t}</a>`
-      :`<button class="sbtn" data-k="${k}"><span class="ic">${ic}</span>${t}</button>`).join("")}</div></div>`;
+    <div class="sharehead">${bub("mail","y")}<b>결과 제출함</b><span>친구에게 자랑하고 같이 심사받기</span></div>
+    <div class="sharegrid">${items.map(([icn,t,k,c])=>k.startsWith("/")||k.startsWith("#")
+      ?`<a class="sbtn" href="${k}">${bub(icn,c)}${t}</a>`
+      :`<button class="sbtn" data-k="${k}">${bub(icn,c)}${t}</button>`).join("")}</div></div>`;
   const on=(k,f)=>{const b=el.querySelector(`[data-k="${k}"]`); if(b) b.onclick=f;};
   on("s",()=>share(o.title,o.text,o.url));
   on("c",()=>copy(o.url));
-  const img=story=>async e=>{const b=e.currentTarget; b.disabled=true; const t=b.innerHTML; b.innerHTML=`<span class="ic">⏳</span>만드는 중`;
+  const img=story=>async e=>{const b=e.currentTarget; b.disabled=true; const t=b.innerHTML; b.innerHTML=`${bub("pencil","y")}만드는 중…`;
     try{await saveBlob(await drawCard(o.card,story),`${o.name}${story?"_story":""}.png`);}finally{b.disabled=false;b.innerHTML=t;}};
   on("i",img(false)); on("st",img(true));
 }

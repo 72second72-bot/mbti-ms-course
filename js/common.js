@@ -12,6 +12,9 @@ export async function data(name){
   if(!cache[name]) cache[name]=fetch(`/data/${name}.json`).then(r=>r.json());
   return cache[name];
 }
+// 선 아이콘 (img/i/*.svg, 글자색을 따라감) / 형광펜 동그라미 안 아이콘
+export const ic=n=>`<i class="ic" style="--i:url(/img/i/${n}.svg)" aria-hidden="true"></i>`;
+export const bub=(n,c="y")=>`<span class="bub hl-${c}">${ic(n)}</span>`;
 export const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a};
 
@@ -23,7 +26,7 @@ const MENU=[["/","홈"],["/test.html","검사"],["/types/","16유형"],["/match.
 export function chrome(){
   const path=location.pathname.replace(/index\.html$/,"");
   const top=document.createElement("header"); top.className="top";
-  top.innerHTML=`<div class="wrap"><a class="logo" href="/">${SITE.name}<small>M.S. in Personality</small></a><nav class="menu">${
+  top.innerHTML=`<div class="wrap"><a class="logo" href="/">${ic("cap")}${SITE.name}<small>M.S. in Personality</small></a><nav class="menu">${
     MENU.map(([h,t])=>`<a href="${h}"${(h==="/"?path==="/":path.startsWith(h.replace(/\.html$/,"")))?' aria-current="page"':""}>${t}</a>`).join("")}</nav></div>`;
   document.body.prepend(top);
   const f=document.createElement("footer");

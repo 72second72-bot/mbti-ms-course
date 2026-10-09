@@ -31,6 +31,18 @@ def plan(d):
 
 # ---------- 그리기 도구 (논문 종이 + 검은 잉크 + 형광펜) ----------
 PAPER=(246,243,234); CARD=(255,254,249); INK=(25,25,23); SUB=(98,93,81); LINE=(214,207,190); MARK=(255,228,90); STAMP=(200,56,43)
+HL={"y":(255,228,90),"p":(255,184,204),"m":(166,232,204),"b":(175,214,255),"v":(211,194,255),"o":(255,203,148)}   # 형광펜 6색 (사이트와 같음)
+GHL={"NT":HL["v"],"NF":HL["m"],"SJ":HL["b"],"SP":HL["o"]}
+_ic={}
+def icon(im,name,cx,cy,size,bubble=None):
+    """선 아이콘(tools/data/icons, 사이트 img/i를 그림으로 바꾼 것)을 붙임. bubble=형광펜 색이면 동그라미 위에"""
+    if bubble:
+        ImageDraw.Draw(im).ellipse((cx-size*0.95,cy-size*0.95,cx+size*0.95,cy+size*0.95),fill=bubble)
+    k=(name,size)
+    if k not in _ic: _ic[k]=Image.open(os.path.join(TOOLS,"data","icons",name+".png")).convert("RGBA").resize((int(size*1.1),int(size*1.1)),Image.LANCZOS)
+    ic=_ic[k]; im.paste(ic,(int(cx-ic.width/2),int(cy-ic.height/2)),ic)
+def art(im,x,y,w):
+    a=Image.open(os.path.join(TOOLS,"data","art.png")).convert("RGBA"); a=a.resize((w,int(a.height*w/a.width)),Image.LANCZOS); im.paste(a,(x,y),a)
 GC={"NT":(90,73,194),"NF":(29,130,87),"SJ":(38,89,194),"SP":(184,111,6)}
 def wrap(dr,text,f,maxw):
     """띄어쓰기 기준 줄바꿈 (한 단어가 너무 길면 글자 단위)"""
@@ -46,11 +58,12 @@ def wrap(dr,text,f,maxw):
     if cur: lines.append(cur)
     return lines
 def para(dr,xy,text,f,maxw,fill,gap=1.45,align="left",mark=False):
+    mc=mark if isinstance(mark,tuple) else MARK
     x,y=xy
     for ln in wrap(dr,text,f,maxw):
         tw=dr.textlength(ln,font=f)
         lx=x+(maxw-tw)/2 if align=="center" else x
-        if mark: dr.rectangle((lx-6,y+f.size*0.62,lx+tw+6,y+f.size*1.18),fill=MARK)
+        if mark: dr.rectangle((lx-6,y+f.size*0.62,lx+tw+6,y+f.size*1.18),fill=mc)
         dr.text((lx,y),ln,font=f,fill=fill); y+=int(f.size*gap)
     return y
 def center(dr,y,text,f,fill,w=W):
@@ -68,7 +81,7 @@ def stamp(im,cx,cy,r,lines,size=34,angle=-14):
 def frame(w,h,left,rightt,page=""):
     """머리글(사이트 이름·호수) + 굵은 줄 + 바닥글(계정·쪽수)"""
     im=Image.new("RGB",(w,h),PAPER); dr=ImageDraw.Draw(im)
-    dr.text((60,52),SITE["name"],font=font("ExtraBold",32),fill=INK)
+    icon(im,"cap",80,72,34); dr.text((108,52),SITE["name"],font=font("ExtraBold",32),fill=INK)
     right(dr,w-60,58,rightt,font("Bold",26),SUB)
     dr.rectangle((60,112,w-60,116),fill=INK)
     dr.rectangle((60,h-112,w-60,h-110),fill=INK)
@@ -81,21 +94,25 @@ def cover(title,sub,head,no,label=None):
     dr.text((60,190),label or f"SEMINAR No.{no}",font=font("Bold",30),fill=SUB)
     # 마지막 줄에 한두 글자만 남지 않도록 글자 크기를 조금씩 줄여 봄
     size=next((z for z in (100,92,84,76) if len(wrap(dr,title,font("ExtraBold",z),W-120)[-1].replace(" ",""))>2),76)
-    y=para(dr,(60,250),title,font("ExtraBold",size),W-120,INK,gap=1.22,mark=True)
+    hc=list(HL.values())[no%6]
+    y=para(dr,(60,250),title,font("ExtraBold",size),W-120,INK,gap=1.22,mark=hc)
     y=para(dr,(60,y+24),sub,font("Bold",42),W-120,SUB)
     topic=title.replace("MBTI별 ","").strip()
     box=(60,y+70,W-60,y+290)
     dr.rectangle(box,fill=CARD,outline=INK,width=3)
-    dr.text((100,y+100),"초록 ABSTRACT",font=font("ExtraBold",28),fill=INK)
+    icon(im,"book",120,y+118,30,HL["m"]); dr.text((160,y+100),"초록 ABSTRACT",font=font("ExtraBold",28),fill=INK)
     para(dr,(100,y+150),f"본 연구는 16가지 유형이 보이는 '{topic}'을(를) 관찰·기록하였다. 결과는 넘겨서 확인할 수 있다.",font("Regular",34),W-200,INK,gap=1.5)
+    art(im,40,H-520,360)
     stamp(im,W-210,H-300,110,["16유형","전수조사"],34)
-    dr.text((60,H-200),"넘겨서 결과 보기  →",font=font("ExtraBold",40),fill=INK)
+    dr.text((60,H-190),"넘겨서 결과 보기  →",font=font("ExtraBold",40),fill=INK)
     return im
 
 def group_page(title,g,lines,no,head):
     im,dr=frame(W,H,SITE["name"],head,f"— {no} —"); gc=GC[g]
-    dr.rectangle((60,168,84,192),fill=gc)
-    dr.text((100,156),f"표 {no-1}. {GROUPS[g]}({g})의 반응",font=font("ExtraBold",40),fill=INK)
+    t0=f"표 {no-1}. {GROUPS[g]}({g})의 반응"; f0=font("ExtraBold",40)
+    dr.rectangle((54,156+24,66+dr.textlength(t0,font=f0),156+46),fill=GHL[g])
+    dr.text((60,156),t0,font=f0,fill=INK)
+    icon(im,{"NT":"search","NF":"heart","SJ":"clipboard","SP":"spark"}[g],W-100,180,34,GHL[g])
     dr.text((60,214),title,font=font("Bold",28),fill=SUB)
     y=280; dr.rectangle((60,y,W-60,y+4),fill=INK); y+=4
     rowh=212
@@ -114,21 +131,23 @@ def cta(q1="너는 어떤 유형이야?",q2="댓글로 제출해 줘",head="",pa
     im,dr=frame(W,H,SITE["name"],head,page)
     dr.text((60,190),"결론 CONCLUSION",font=font("Bold",30),fill=SUB)
     y=para(dr,(60,250),q1,font("ExtraBold",92),W-120,INK,gap=1.25)
-    y=para(dr,(60,y),q2,font("ExtraBold",92),W-120,INK,gap=1.25,mark=True)
+    y=para(dr,(60,y),q2,font("ExtraBold",92),W-120,INK,gap=1.25,mark=HL["p"])
     box=(60,y+70,W-60,y+390)
     dr.rectangle(box,fill=CARD,outline=INK,width=3)
+    icon(im,"clipboard",W-150,y+150,44,HL["y"])
     dr.text((100,y+105),"내 유형이 궁금하다면",font=font("Bold",36),fill=SUB)
     dr.text((100,y+165),"무료 MBTI 자격시험 60문항",font=font("ExtraBold",56),fill=INK)
     dr.text((100,y+250),"프로필 링크에서 바로 응시 →",font=font("Bold",36),fill=INK)
-    dr.text((60,H-260),"저장해 두고 친구 태그하기",font=font("ExtraBold",40),fill=INK)
-    dr.text((60,H-200),"매일 아침 8시, 새 세미나가 열려요",font=font("Regular",32),fill=SUB)
+    icon(im,"bell",86,H-238,26,HL["b"])
+    dr.text((130,H-260),"저장해 두고 친구 태그하기",font=font("ExtraBold",40),fill=INK)
+    dr.text((130,H-200),"매일 아침 8시, 새 세미나가 열려요",font=font("Regular",32),fill=SUB)
     stamp(im,W-200,H-270,100,["심사","대기중"],36)
     return im
 
 def story_lines(title,lines,head):
     im,dr=frame(W,SH,SITE["name"],head)
     dr.text((60,170),"오늘의 세미나 요약",font=font("Bold",32),fill=SUB)
-    y=para(dr,(60,220),title,font("ExtraBold",72),W-120,INK,gap=1.22,mark=True)
+    y=para(dr,(60,220),title,font("ExtraBold",72),W-120,INK,gap=1.22,mark=HL["m"])
     y=max(y+20,400); dr.rectangle((60,y,W-60,y+4),fill=INK); y+=4
     rh=(SH-200-y-40)//16
     for k,t in enumerate(TYPES):
@@ -142,17 +161,19 @@ def story_balance(q,no,head):
     im,dr=frame(W,SH,SITE["name"],head)
     dr.text((60,190),f"오늘의 토론 주제 No.{no}",font=font("Bold",34),fill=SUB)
     y=para(dr,(60,250),"둘 중 하나만",font("ExtraBold",96),W-120,INK,gap=1.2)
-    para(dr,(60,y),"고른다면?",font("ExtraBold",96),W-120,INK,gap=1.2,mark=True)
+    para(dr,(60,y),"고른다면?",font("ExtraBold",96),W-120,INK,gap=1.2,mark=HL["p"])
+    icon(im,"balance",W-170,330,70,HL["m"])
     for k,(txt,lab) in enumerate(((q["a"],"A"),(q["b"],"B"))):
         y0=640+k*520
         dr.rectangle((60,y0,W-60,y0+440),fill=CARD,outline=INK,width=4)
-        dr.rectangle((60,y0,170,y0+110),fill=INK)
-        dr.text((115-dr.textlength(lab,font=font("ExtraBold",64))/2,y0+14),lab,font=font("ExtraBold",64),fill=CARD)
+        dr.rectangle((60,y0,170,y0+110),fill=HL["y"] if k==0 else HL["p"]); dr.rectangle((60,y0,170,y0+110),outline=INK,width=4)
+        dr.text((115-dr.textlength(lab,font=font("ExtraBold",64))/2,y0+14),lab,font=font("ExtraBold",64),fill=INK)
         lines=wrap(dr,txt,font("ExtraBold",62),W-240)
         yy=y0+250-len(lines)*42
         for ln in lines: center(dr,yy,ln,font("ExtraBold",62),INK); yy+=84
-    dr.text((60,SH-300),"답장으로 A / B 를 제출해 주세요",font=font("ExtraBold",46),fill=INK)
-    dr.text((60,SH-230),"고른 쪽으로 성향이 보여요",font=font("Regular",34),fill=SUB)
+    icon(im,"chat",96,SH-272,32,HL["b"])
+    dr.text((150,SH-300),"답장으로 A / B 를 제출해 주세요",font=font("ExtraBold",46),fill=INK)
+    dr.text((150,SH-230),"고른 쪽으로 성향이 보여요",font=font("Regular",34),fill=SUB)
     return im
 
 def type_pages(t,head):
@@ -163,14 +184,16 @@ def type_pages(t,head):
     dr.rectangle((W//2-40,316,W//2+40,324),fill=gc)
     center(dr,380,t,font("ExtraBold",220),INK)
     f=font("ExtraBold",68); tw=dr.textlength(d["nick"],font=f)
-    dr.rectangle(((W-tw)/2-8,690+42,(W+tw)/2+8,690+80),fill=MARK); center(dr,690,d["nick"],f,INK)
+    dr.rectangle(((W-tw)/2-8,690+42,(W+tw)/2+8,690+80),fill=GHL[g]); center(dr,690,d["nick"],f,INK)
     para(dr,(130,810),d["one"],font("Regular",40),W-260,SUB,align="center",gap=1.5)
     center(dr,H-290,"넘겨서 연구 결과 보기  →",font("ExtraBold",36),INK)
     stamp(im,W-220,330,90,["이번 주","연구 대상"],28)
     out.append(im)
     def listpage(head2,items,no,quote=False):
         im,dr=frame(W,H,SITE["name"],head,f"— {no} —")
-        dr.text((60,160),f"{no-1}. {t}{head2}",font=font("ExtraBold",56),fill=INK)
+        hc=[HL["y"],HL["p"],HL["m"]][no%3]; dr.rectangle((60,160,124,232),fill=hc)
+        center(dr,164,str(no-1),font("ExtraBold",52),INK,184)
+        dr.text((146,160),f"{t}{head2}",font=font("ExtraBold",56),fill=INK)
         y=270; dr.rectangle((60,y,W-60,y+4),fill=INK); y+=4
         for k,x in enumerate(items):
             dr.text((60,y+40),f"[{k+1}]",font=font("Bold",34),fill=SUB)
@@ -182,7 +205,8 @@ def type_pages(t,head):
     out.append(listpage(" 관찰 기록",d["facts"][:6],2))
     out.append(listpage("가 자주 하는 말",d["says"][:5],3,True))
     im,dr=frame(W,H,SITE["name"],head,"— 4 —")
-    dr.text((60,160),f"3. {t}가 연애할 때",font=font("ExtraBold",56),fill=INK)
+    dr.rectangle((60,160,124,232),fill=HL["p"]); center(dr,164,"3",font("ExtraBold",52),INK,184)
+    dr.text((146,160),f"{t}가 연애할 때",font=font("ExtraBold",56),fill=INK); icon(im,"heart",W-100,196,34,HL["p"])
     y=para(dr,(60,270),d["love"],font("Regular",40),W-120,INK,gap=1.65)
     dr.rectangle((60,y+30,W-60,y+34),fill=INK)
     dr.text((60,y+60),"잘 맞는 유형",font=font("Bold",34),fill=SUB)
@@ -211,7 +235,7 @@ def web(d,kind,val,bal,balno):
   <div class="eyebrow" style="margin-top:34px">오늘의 세미나 · {ds}</div>
   <h1 style="margin:6px 0 10px">{esc(title)}</h1>
   {main}
-  <h2>오늘의 토론 주제 No.{balno}</h2>
+  <h2><span class="n hl-p">토론</span>오늘의 토론 주제 No.{balno}</h2>
   <div class="bal" style="margin:10px 0"><button disabled><b>A</b>{esc(bal["a"])}</button><div class="or">VS</div><button disabled><b>B</b>{esc(bal["b"])}</button></div>
   <p class="muted small">더 해 보고 싶다면 <a href="/balance.html">밸런스 게임 16문제</a>로!</p>
   <div class="share"><a class="btn sm" href="/test.html">내 유형 검사</a><a class="btn sm ghost" href="/match.html">궁합 보기</a></div>

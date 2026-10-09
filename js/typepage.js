@@ -32,9 +32,9 @@ const full=url+(m?location.hash:"");
 const pct=m?m.slice(1,5).map(Number):null;
 shareBox(document.getElementById("share"),{
   title:`나는 ${type} ${nick}`, text:`내 MBTI는 ${type} ${nick}! 너는 뭐야? 무료 검사 👉`, url:full, name:`MBTI_${type}`,
-  card:{eyebrow:document.querySelector(".cover .eyebrow")?.textContent.replace(SITE.name,"").trim(), big:type, nick,
+  card:{hl:{NT:"#D3C2FF",NF:"#A6E8CC",SJ:"#AFD6FF",SP:"#FFCB94"}[document.querySelector("main").className.match(/g-(\w\w)/)[1]],eyebrow:document.querySelector(".cover .eyebrow")?.textContent.replace(SITE.name,"").trim(), big:type, nick,
     one:document.querySelector(".cover .one")?.textContent||"",
     bars:pct?AXES.map(([a,b,an,bn],k)=>[`${an} ${a}`,`${b} ${bn}`,pct[k]]):null,
-    stamp:pct?["심사","통과"]:null, foot:pct?"나의 MBTI 심사 결과 📄":"너는 어떤 유형이야?"},
-  extra:[["💞","궁합 보기",`/match.html#${type}-${myType()&&myType()!==type?myType():"ENFP"}`],["🔁",m?"다시 검사":"나도 검사","/test.html"]]
+    stamp:pct?["심사","통과"]:null, foot:pct?"나의 MBTI 심사 결과":"너는 어떤 유형이야?"},
+  extra:[["heart","궁합 보기",`/match.html#${type}-${myType()&&myType()!==type?myType():"ENFP"}`,"p"],["refresh",m?"다시 검사":"나도 검사","/test.html","o"]]
 });

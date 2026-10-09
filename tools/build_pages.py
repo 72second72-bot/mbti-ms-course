@@ -22,35 +22,35 @@ def type_page(t):
     <div class="eyebrow">{SITE["name"]} 유형 연구 No.{no:02d}</div>
     <div class="gbar"></div>
     <div class="ty">{t}</div>
-    <div class="nk"><mark>{esc(d["nick"])}</mark></div>
+    <div class="nk"><mark class="c">{esc(d["nick"])}</mark></div>
     <div class="one">{esc(d["one"])}</div>
     <div class="chips" style="justify-content:center;margin-top:16px">{"".join(f'<span class="chip">{esc(k)}</span>' for k in d["keywords"])}</div>
     <div class="meta">분류: {GROUPS[g]} ({g}) · 키워드 {len(d["keywords"])}개 · 관찰 기록 {len(d["facts"])}건</div>
   </section>
   <div id="mine"></div>
   <div class="no-print" id="share"></div>
-  <h2>1. 개요</h2>
+  <h2><span class="n hl-y">1</span>개요</h2>
   <p>{esc(d["summary"])}</p>
-  <h2>2. 강점과 한계</h2>
+  <h2><span class="n hl-p">2</span>강점과 한계</h2>
   <div class="grid2">
     <div class="card"><p class="caption">강점</p><ul class="dots">{lis(d["strengths"])}</ul></div>
     <div class="card"><p class="caption">한계 (귀엽게 봐 주세요)</p><ul class="dots">{lis(d["weaknesses"])}</ul></div>
   </div>
-  <h2>3. 관찰 기록: {t} 공감 포인트</h2>
+  <h2><span class="n hl-m">3</span>관찰 기록: {t} 공감 포인트</h2>
   <ol class="refs">{lis(d["facts"])}</ol>
-  <h2>4. 발화 기록: {t}가 자주 하는 말</h2>
+  <h2><span class="n hl-b">4</span>발화 기록: {t}가 자주 하는 말</h2>
   <ol class="refs">{lis("“"+x+"”" for x in d["says"])}</ol>
-  <h2>5. 연애할 때</h2><p>{esc(d["love"])}</p>
-  <h2>6. 일·학교에서</h2><p>{esc(d["work"])}</p>
-  <h2>7. 친구 사이에서</h2><p>{esc(d["friend"])}</p>
-  <h2>8. 스트레스 반응</h2><p>{esc(d["stress"])}</p>
-  <h2>9. 제언</h2><p>{esc(d["tips"])}</p>
-  <h2>10. 어울리는 직업</h2>
+  <h2><span class="n hl-v">5</span>연애할 때</h2><p>{esc(d["love"])}</p>
+  <h2><span class="n hl-o">6</span>일·학교에서</h2><p>{esc(d["work"])}</p>
+  <h2><span class="n hl-y">7</span>친구 사이에서</h2><p>{esc(d["friend"])}</p>
+  <h2><span class="n hl-p">8</span>스트레스 반응</h2><p>{esc(d["stress"])}</p>
+  <h2><span class="n hl-m">9</span>제언</h2><p>{esc(d["tips"])}</p>
+  <h2><span class="n hl-b">10</span>어울리는 직업</h2>
   <div class="chips">{"".join(f'<span class="chip">{esc(j)}</span>' for j in d["jobs"])}</div>
-  <h2>11. 궁합</h2>
+  <h2><span class="n hl-v">11</span>궁합</h2>
   <p class="caption">잘 맞는 유형</p><div class="pairs" style="margin-bottom:16px">{pair(d["best"])}</div>
   <p class="caption">삐걱대기 쉬운 유형</p><div class="pairs">{pair(d["worst"])}</div>
-  <h2>부록. 다른 유형 연구 자료</h2>
+  <h2><span class="n hl-o">부록</span>다른 유형 연구 자료</h2>
   <div class="grid4">{others}</div>
 </main>'''
     return page(f'{t} {d["nick"]} - 성격·연애·궁합·직업 | {SITE["name"]}',
@@ -63,10 +63,10 @@ def index_page():
         for g,n in GROUPS.items())
     body=f'''<body>
 <main class="wrap">
-  <h1>16가지 MBTI 유형 연구 자료</h1>
+  <h1>16가지 MBTI 유형 <mark class="c hl-m">연구 자료</mark></h1>
   <p class="muted">유형을 누르면 성격·연애·일·궁합 풀이를 볼 수 있어요. 내 유형을 모른다면 <a href="/test.html">무료 검사</a>부터!</p>
   {blocks}
-  <h2>네 글자의 뜻 (기초 이론)</h2>
+  <h2><span class="n hl-p">기초</span>네 글자의 뜻</h2>
   <div class="card"><b>E 외향 / I 내향</b> — 에너지를 사람에게서 얻나, 혼자 있을 때 얻나<br>
   <b>S 감각 / N 직관</b> — 지금 눈앞의 사실을 보나, 숨은 의미와 가능성을 보나<br>
   <b>T 사고 / F 감정</b> — 결정할 때 논리가 먼저인가, 사람 마음이 먼저인가<br>
