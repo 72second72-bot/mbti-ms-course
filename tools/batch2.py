@@ -57,7 +57,8 @@ def panorama():
     dr.rectangle((x,y+40,x+880,y+250),fill=CARD,outline=INK,width=4)
     dr.text((x+40,y+70),"전부 무료 · 가입 없음",font=font("Bold",34),fill=SUB)
     hl(dr,x+40,y+125,"프로필 링크에서 입학 →",font("ExtraBold",58),HL["y"])
-    paths=[save(im.crop((k*W,0,(k+1)*W,H)),f"pin_{k+1}.jpg") for k in range(3)]
+    pre="pin3_" if "--pins" in sys.argv else "pin_"
+    paths=[save(im.crop((k*W,0,(k+1)*W,H)),f"{pre}{k+1}.jpg") for k in range(3)]
     im.resize((PW//3,H//3)).save(os.path.join(ROOT,"brand","_pin2_preview.png"))
     return paths,im
 
@@ -66,6 +67,23 @@ def topic_post(i,no):
     imgs=[cover(tp["title"],tp["sub"],HEAD,no,label)]+[group_page(tp["title"],g,tp["lines"],k+2,HEAD) for k,g in enumerate(GROUPS)]+[cta(head=HEAD)]
     return [save(im,f"t{no}_{k+1}.jpg") for k,im in enumerate(imgs)]
 
+if __name__=="__main__" and "--pins" in sys.argv:
+    # 고정 3장만 새 학사모 그림으로 다시 (2026-10-10). 캡션 첫 줄이 이전과 달라야 '이미 올림'으로 건너뛰지 않음
+    pins,_=panorama()
+    caps=[("📌 커리큘럼 안내 | MBTI 석사과정 📚","커리큘럼"),("📌 실제 화면 미리보기 | 검사·궁합·게임 📱","실제화면"),("📌 MBTI 석사과정 🎓 MBTI 과몰입러를 위한 가상의 대학원","MBTI석사과정")]
+    body=["""⚖️ 토론: 밸런스 게임 A vs B
+🕵️ 퀴즈: 대사 보고 MBTI 맞히기
+💞 궁합: 우리 둘 공동 연구 적합도
+📝 자격시험: 무료 MBTI 검사 60문항
+📅 세미나: 매일 아침 8시 유형별 반응
+👇 전부 무료! 프로필 링크에서 입학하세요""","""검사를 마치면 내 유형이 논문 표지처럼 나오고, 성향 비율·궁합·게임까지 바로 즐길 수 있어요.
+👇 프로필 링크에서 무료로""","""등록금 0원 · 가입 없음 · 졸업 시험 없음
+💬 댓글에 내 유형을 남기면 연구 자료 링크로 답장해 드려요
+팔로우하면 매일 아침 세미나 자동 수강 📅"""]
+    posts=[{"images":[pins[n-1]],"caption":f"{caps[k][0]}\n{body[k]}\n\n{tags(caps[k][1],'pin3_'+str(n))}"} for k,n in enumerate([3,2,1])]
+    json.dump({"_설명":"고정 3장 다시 올리기 (새 학사모 그림)","posts":posts,"stories":[]},
+        io.open(os.path.join(TOOLS,"data","insta_batch.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=1)
+    print("고정 3장 준비"); sys.exit(0)
 if __name__=="__main__":
     posts=[]
     for no,i in zip(range(7,11),range(56,60)):
