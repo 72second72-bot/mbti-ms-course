@@ -1,0 +1,16 @@
+# 고정 게시물 '개강 안내'를 한 번 올림 (수동 실행 전용, 이미 올렸으면 건너뜀). 올린 뒤 앱에서 '프로필에 고정' 눌러 주기
+name: 인스타 개강 안내 올리기
+on:
+  workflow_dispatch: {}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: 개강 안내 게시
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python tools/post_intro.py

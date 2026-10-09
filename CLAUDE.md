@@ -6,7 +6,7 @@
 
 - 운영자: 황민수 (개발 비전공. 설명은 쉬운 한국어로, 사람이 할 일은 클릭 단위로 안내)
 - 이름: **MBTI 석사과정** (띄어쓰기 있음, 해시태그는 #MBTI석사과정)
-- 인스타: @mbti_ms.course (크리에이터 계정)
+- 인스타: @mbti_ms.course (크리에이터 계정, 페이스북 페이지 'MBTI 석사과정' ID 1324058114131437, Meta 앱은 내팔내본 앱 공유). Secrets IG_USER_ID·IG_ACCESS_TOKEN 등록 2026-10-09
 - 사이트: https://mbti-ms-course.vercel.app (main에 push하면 Vercel 자동 배포)
 - 글꼴: Pretendard 하나만 (사이트·이미지 모두)
 
@@ -33,6 +33,9 @@ data/             문장 원본 JSON (types, questions, balance, quiz, match, in
 tools/            생성기 (common.py, build_pages.py, build_daily.py, og_make.py, post_daily.py, ig.py, fonts/)
 .github/workflows/daily.yml      매일 한국 00:05 build_daily → 커밋(작성자 황민수) → 배포
 .github/workflows/instagram.yml  매일 한국 08:00 post_daily (Secrets IG_USER_ID·IG_ACCESS_TOKEN 없으면 건너뜀)
+.github/workflows/reply.yml      2시간마다 댓글 자동 답글 (tools/reply_comments.py: 유형 적으면 연구 자료 링크, 두 유형이면 궁합 링크)
+.github/workflows/intro.yml      고정 게시물 '개강 안내' 3장 1회 게시 (수동, share/intro/ ← tools/brand.py)
+brand/            프로필 사진·하이라이트 표지·소개글.txt (API로 못 바꿔서 운영자가 앱에서 직접, 배포 제외)
 ```
 - 인스타 순서: 월~토 주제 60개 차례(tools/site.json start=2026-10-12 기준), 일요일 유형 탐구 16유형 차례
 - 문장을 고치면 build_pages.py / og_make.py 다시 실행 후 커밋
