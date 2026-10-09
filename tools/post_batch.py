@@ -16,9 +16,11 @@ done=[c.split("\n")[0] for c in ig.recent_captions(40)]
 new=0
 for i,p in enumerate(B["posts"],1):
     if p["caption"].split("\n")[0] in done: print(i,"이미 올림, 건너뜀"); continue
-    print(i,"게시", ig.publish([url(u) for u in p["images"]],p["caption"])); new+=1
+    head=p["caption"].split("\n")[0]
+    try: mid=ig.publish([url(u) for u in p["images"]],p["caption"]); print(i,"게시",mid); ig.report("batch","ok",head,mid); new+=1
+    except Exception as e: ig.report("batch","fail",head,error=e); raise
     time.sleep(10)   # 순서가 뒤섞이지 않게 잠깐 쉼
 if new==0 and "--story" not in sys.argv: print("새로 올린 게시물이 없어 스토리도 건너뜀"); sys.exit(0)
 for s in B.get("stories",[]):
-    try: print("스토리", ig.publish([url(s)],story=True)); time.sleep(5)
-    except Exception as e: print("스토리 실패:",e)
+    try: mid=ig.publish([url(s)],story=True); print("스토리",mid); ig.report("story","ok",s,mid); time.sleep(5)
+    except Exception as e: print("스토리 실패:",e); ig.report("story","fail",s,error=e)

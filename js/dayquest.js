@@ -1,5 +1,5 @@
 // ===== 석사과정 하루 생존기: 12장면 선택 → 고른 글자로 유형 + 생존 칭호 + 가짜 논문 제목 =====
-import {data,esc,share,SITE,AXES,bub,ic,group} from "/js/common.js";
+import {data,esc,share,SITE,AXES,bub,ic,group,log} from "/js/common.js";
 const D=await data("dayquest"), T=await data("types"), app=document.getElementById("app");
 const HLC=["y","p","m","b","v","o"];
 let k,cnt;
@@ -18,6 +18,7 @@ function draw(){
 }
 function end(){
   const type=AXES.map(([a,b])=>(cnt[a]||0)>=(cnt[b]||0)?a:b).join(""), r=D.results[type], g=group(type);
+  log("game",{game:"dayquest",type,result:r.title});
   app.innerHTML=`<div class="cover g-${g}" style="margin-top:20px"><div class="stamp">생존<br>완료</div>
     <div class="eyebrow">오늘의 생존 결과</div><div class="gbar"></div>
     <div class="ty">${type}</div><div class="nk"><mark class="c">${esc(r.title)}</mark></div>

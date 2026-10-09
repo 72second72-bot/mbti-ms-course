@@ -50,3 +50,15 @@ def recent_captions(limit=12):
     """최근 게시물 캡션 (이미 올린 건 다시 안 올리려고 확인용)"""
     try: return [m.get("caption","") for m in _get(f"{UID}/media",{"fields":"caption,timestamp","limit":limit}).get("data",[])]
     except Exception as e: print("최근 게시물 확인 실패:",e); return []
+
+def report(what,status,title="",media_id="",error=""):
+    """게시 결과를 관리자 페이지(Supabase mbti.events, kind=insta)에 남김. 실패해도 게시에는 영향 없음
+    what: post / story / batch / intro,  status: ok / fail / skip"""
+    try:
+        site=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"site.json"),encoding="utf-8"))
+        url,key=site.get("supabase_url"),site.get("supabase_key")
+        if not url or not key: return
+        body=json.dumps({"p":{"kind":"insta","detail":{"what":what,"status":status,"title":str(title)[:80],"id":str(media_id)[:40],"error":str(error)[:200]}}}).encode()
+        req=urllib.request.Request(f"{url}/rest/v1/rpc/log_event",data=body,headers={"Content-Type":"application/json","apikey":key,"Content-Profile":"mbti"})
+        urllib.request.urlopen(req,timeout=15).read()
+    except Exception as e: print("관리자 기록 실패(게시와 무관):",e)

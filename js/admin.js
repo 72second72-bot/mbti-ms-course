@@ -1,0 +1,119 @@
+// ===== 관리자 통계 (manage.html): Supabase mbti.get_stats / get_records / purge_before + 인스타 현황 =====
+import {rpc} from "/js/stats.js";
+import {esc,TYPES,GROUPS,group,bub,ic} from "/js/common.js";
+const $=s=>document.querySelector(s), dash=$("#dash");
+let pw=""; try{pw=sessionStorage.getItem("mbti_admin")||"";}catch(e){}
+let period="7d";
+const PERIODS=[["today","오늘"],["7d","7일"],["30d","한 달"],["365d","1년"],["all","전체"]];
+const GAME={guess:"상황 퀴즈",dayquest:"하루 생존기",speed:"스피드 감별",balance:"밸런스 게임",match:"궁합"};
+const KIND={visit:"방문",test:"검사",game:"게임",share:"공유"};
+const TARGET={share:"공유하기",copy:"링크 복사",image:"이미지 저장",story:"스토리 저장"};
+const GC={NT:"var(--nt)",NF:"var(--nf)",SJ:"var(--sj)",SP:"var(--sp)"};
+const n=x=>(x||0).toLocaleString("ko-KR");
+const kst=t=>new Date(t).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+
+async function call(fn,body){
+  const r=await rpc(fn,body); const j=await r.json().catch(()=>null);
+  if(!r.ok) throw new Error(j?.message||("오류 "+r.status)); return j;
+}
+$("#login").onsubmit=async e=>{
+  e.preventDefault(); pw=$("#pw").value; $("#lmsg").textContent="확인 중…";
+  try{ await load(); try{sessionStorage.setItem("mbti_admin",pw);}catch(e){} }catch(err){ $("#lmsg").textContent=/비밀번호/.test(err.message)?"비밀번호가 맞지 않아요.":"연결 실패: "+err.message; }
+};
+if(pw) load().catch(()=>{});
+
+async function load(){
+  const S=await call("get_stats",{pw,period});
+  $("#login").hidden=true; dash.hidden=false;
+  let P=null; try{P=await (await fetch("/today/post.json?"+Date.now())).json();}catch(e){}
+  render(S,P);
+}
+
+// 막대그래프 (한 계열, 막대마다 마우스를 올리면 값)
+function bars(rows,{h=150,label=r=>r.t,color="var(--ink)"}={}){
+  if(!rows.length) return `<p class="muted small">기록이 아직 없어요.</p>`;
+  const max=Math.max(1,...rows.map(r=>r.v)), W=Math.max(rows.length*14,300), bw=W/rows.length;
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${h+22}" preserveAspectRatio="none" style="width:100%;height:${h+22}px">
+    <line x1="0" y1="${h}" x2="${W}" y2="${h}" stroke="var(--line)"/>
+    ${rows.map((r,i)=>{const bh=r.v/max*(h-14); return `<g><rect class="hit" x="${i*bw}" y="0" width="${bw}" height="${h}" fill="transparent"><title>${esc(label(r))}: ${n(r.v)}</title></rect>
+      <rect x="${i*bw+1}" y="${h-bh}" width="${Math.max(bw-2,1)}" height="${bh}" rx="${Math.min(4,bw/3)}" fill="${color}" pointer-events="none"/></g>`}).join("")}
+  </svg><div class="axis"><span>${esc(label(rows[0]))}</span><span>최대 ${n(max)}</span><span>${esc(label(rows[rows.length-1]))}</span></div></div>`;
+}
+const hbars=(obj,names={},colorOf=()=>"var(--ink)")=>{
+  const rows=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]); if(!rows.length) return `<p class="muted small">기록이 아직 없어요.</p>`;
+  const max=Math.max(...rows.map(r=>r[1])), tot=rows.reduce((s,r)=>s+r[1],0);
+  return `<table class="hb">${rows.map(([k,v])=>`<tr><th>${esc(names[k]||k)}</th><td><i style="width:${v/max*100}%;background:${colorOf(k)}"></i></td><td class="num">${n(v)} <span class="muted">${Math.round(v/tot*100)}%</span></td></tr>`).join("")}</table>`;
+};
+
+function render(S,P){
+  const T=S.totals, unitLab=S.unit==="hour"?r=>r.t.slice(11)+"시":S.unit==="month"?r=>r.t.slice(0,7):r=>r.t.slice(5,10).replace("-","/");
+  const ser=k=>S.series.map(r=>({t:r.t,v:r[k]}));
+  const rate=T.visit?Math.round(T.test/T.visit*100):0;
+  const types=TYPES.map(t=>[t,S.types[t]||0]); const tmax=Math.max(1,...types.map(x=>x[1])), ttot=types.reduce((s,x)=>s+x[1],0);
+  dash.innerHTML=`
+  <div class="tabs">${PERIODS.map(([k,l])=>`<button data-p="${k}" class="${k===period?"on":""}">${l}</button>`).join("")}
+    <span class="muted small" style="margin-left:auto">${S.from} ~ ${S.to} · 전체 기록 ${n(S.all.rows)}줄</span></div>
+  <div class="kpis">
+    <div class="kpi hl-y">${bub("search","y")}<span>방문</span><b>${n(T.visit)}</b><small>처음 온 기기 ${n(T.new_visit)}</small></div>
+    <div class="kpi hl-p">${bub("clipboard","p")}<span>자격시험 완료</span><b>${n(T.test)}</b><small>빠른 검사 ${n(T.quick)} · 방문 대비 ${rate}%</small></div>
+    <div class="kpi hl-m">${bub("balance","m")}<span>게임 플레이</span><b>${n(T.game)}</b><small>${Object.entries(S.games).map(([g,v])=>`${GAME[g]||g} ${n(v.plays)}`).join(" · ")||"아직 없음"}</small></div>
+    <div class="kpi hl-b">${bub("share","b")}<span>공유</span><b>${n(T.share)}</b><small>${Object.entries(S.targets).map(([k,v])=>`${TARGET[k]||k} ${n(v)}`).join(" · ")||"아직 없음"}</small></div>
+  </div>
+
+  <h2><span class="n hl-y">1</span>방문 추이</h2>${bars(ser("visit"),{label:unitLab})}
+  <h2><span class="n hl-p">2</span>자격시험 완료 추이</h2>${bars(ser("test"),{label:unitLab,color:"var(--stamp)",h:110})}
+
+  <h2><span class="n hl-m">3</span>결과 유형 분포 <span class="muted small">(자격시험 ${n(ttot)}건)</span></h2>
+  <div class="tgrid">${types.map(([t,v])=>`<div class="tcell g-${group(t)}" title="${t}: ${v}건"><b>${t}</b><div class="tb"><i style="height:${v/tmax*100}%"></i></div><span class="num">${n(v)}</span><small>${ttot?Math.round(v/ttot*100):0}%</small></div>`).join("")}</div>
+  <p class="muted small">색: ${Object.entries(GROUPS).map(([g,l])=>`<span class="dot" style="background:${GC[g]}"></span>${l}`).join(" ")}</p>
+  ${S.axes&&S.axes[0]!=null?`<div class="card" style="margin-top:10px"><p class="caption" style="margin:0 0 8px">평균 성향 비율 (앞 글자 %)</p>${["E/I","S/N","T/F","J/P"].map((l,k)=>`<div class="bar hl-${"ympb"[k]}"><div class="lbl"><span>${l.split("/")[0]} ${S.axes[k]}%</span><span>${100-S.axes[k]}% ${l.split("/")[1]}</span></div><div class="track"><i style="width:${S.axes[k]}%"></i></div></div>`).join("")}</div>`:""}
+
+  <h2><span class="n hl-b">4</span>게임</h2>
+  <table class="tbl"><tr><th>게임</th><th>플레이</th><th>평균 점수</th></tr>${Object.entries(GAME).map(([g,l])=>{const v=S.games[g]||{};return `<tr><td>${l}</td><td class="num">${n(v.plays)}</td><td class="num">${g==="dayquest"||g==="balance"?"-":v.avg??"-"}</td></tr>`}).join("")}</table>
+
+  <h2><span class="n hl-v">5</span>어디서 왔나</h2>
+  <div class="grid2"><div class="card"><p class="caption">유입 경로</p>${hbars(S.src,{direct:"직접·북마크",instagram:"인스타그램",kakao:"카카오톡",naver:"네이버",google:"구글",other:"기타"})}</div>
+  <div class="card"><p class="caption">기기 · 브라우저</p>${hbars(S.device,{mobile:"휴대폰",pc:"PC"})}<div style="height:10px"></div>${hbars(S.browser)}</div></div>
+  <div class="card" style="margin-top:12px"><p class="caption">많이 본 페이지</p>${hbars(Object.fromEntries((S.pages||[]).map(p=>[p.page||"?",p.n])))}</div>
+
+  <h2><span class="n hl-o">6</span>인스타그램</h2>
+  ${P?`<div class="card"><p class="caption" style="margin:0">오늘 (${esc(P.date)}) 게시 예정·게시된 세미나</p><h3 style="margin:4px 0 10px">${esc(P.title)}</h3>
+    <div class="thumbs">${[...P.images,...P.stories].map(f=>`<a href="/today/${f}" target="_blank"><img src="/today/${f}?${P.date}" loading="lazy" alt="${f}"></a>`).join("")}</div>
+    ${P.balance?`<p class="small" style="margin:10px 0 0">토론 주제 No.${P.balance.no+1}: A ${esc(P.balance.a)} / B ${esc(P.balance.b)}</p>`:""}
+    <details style="margin-top:10px"><summary class="small">캡션 보기</summary><pre class="cap">${esc(P.caption)}</pre></details></div>
+    ${P.schedule?`<table class="tbl" style="margin-top:12px"><tr><th>날짜</th><th>앞으로 7일 주제</th></tr>${P.schedule.map(s=>`<tr><td class="num">${s.date.slice(5).replace("-","/")} (${s.week})</td><td>${esc(s.title)}</td></tr>`).join("")}</table>`:""}`:`<p class="muted small">오늘 게시물 정보를 불러오지 못했어요.</p>`}
+  <p class="caption" style="margin-top:16px">최근 게시 기록 <span class="muted">(매일 08시 게시물·스토리, 여러 개 올리기)</span></p>
+  ${S.insta.length?`<table class="tbl"><tr><th>시각</th><th>종류</th><th>결과</th><th>내용</th></tr>${S.insta.map(x=>{const d=x.d||{};return `<tr><td class="num">${kst(x.at)}</td><td>${{post:"게시물",story:"스토리",batch:"여러 개",intro:"개강 안내"}[d.what]||esc(d.what||"")}</td>
+    <td>${d.status==="ok"?`<span class="ok">성공</span>`:`<span class="bad">실패</span>`}</td><td>${esc(d.title||"")}${d.error?`<br><span class="bad small">${esc(d.error)}</span>`:""}</td></tr>`}).join("")}</table>`:`<p class="muted small">아직 기록이 없어요. 다음 자동 게시부터 쌓여요.</p>`}
+  <p class="muted small">실패가 보이면 GitHub 저장소 → Actions에서 해당 작업을 열어 빨간 X를 확인하거나, Claude에게 알려 주세요.</p>
+
+  <h2><span class="n hl-y">7</span>최근 기록</h2>
+  <div style="overflow-x:auto"><table class="tbl small"><tr><th>시각</th><th>종류</th><th>페이지</th><th>내용</th><th>기기</th><th>유입</th></tr>
+  ${S.recent.map(r=>`<tr><td class="num">${kst(r.created_at)}</td><td>${KIND[r.kind]||r.kind}</td><td>${esc(r.page||"")}</td>
+    <td>${r.kind==="test"?`<b>${r.type}</b> ${r.pct?r.pct.join("·"):""}${r.quick?" (빠른)":""}`:r.kind==="game"?`${GAME[r.game]||r.game} ${r.type||""} ${r.score??""} ${esc(r.result||"")}`:r.kind==="share"?TARGET[r.target]||"":""}</td>
+    <td>${r.device==="mobile"?"휴대폰":r.device==="pc"?"PC":""}</td><td>${esc(r.src||"")}</td></tr>`).join("")}</table></div>
+
+  <h2><span class="n hl-p">8</span>백업 · 정리</h2>
+  <div class="card"><p class="caption" style="margin:0 0 8px">기간을 골라 CSV(엑셀용)로 내려받기</p>
+    <input type="date" id="d1" value="${S.from}"> ~ <input type="date" id="d2" value="${S.to}"> <button class="btn sm" id="csv">${ic("share")} CSV 내려받기</button>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    <p class="caption" style="margin:0 0 8px">이 날짜 이전 기록 지우기 <span class="bad">(되돌릴 수 없어요. 먼저 CSV로 백업하세요)</span></p>
+    <input type="date" id="d3"> <button class="btn sm ghost" id="purge">정리하기</button> <span class="small" id="pmsg"></span></div>
+  <p style="margin-top:24px"><button class="linkbtn" id="logout">로그아웃</button></p>`;
+
+  dash.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{period=b.dataset.p; load();});
+  $("#logout").onclick=()=>{try{sessionStorage.removeItem("mbti_admin");}catch(e){} location.reload();};
+  $("#csv").onclick=async()=>{
+    const rows=await call("get_records",{pw,d_from:$("#d1").value,d_to:$("#d2").value});
+    if(!rows.length) return alert("그 기간에 기록이 없어요.");
+    const cols=["created_at","kind","page","type","pct","quick","game","score","result","target","device","os","browser","screen","src","referrer","revisit","via_share","detail"];
+    const cell=v=>{if(v==null)return""; if(typeof v==="object")v=JSON.stringify(v); v=String(v); return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;};
+    const csv="﻿"+[cols.join(","),...rows.map(r=>cols.map(c=>cell(c==="created_at"?new Date(r[c]).toLocaleString("sv-SE",{timeZone:"Asia/Seoul"}):r[c])).join(","))].join("\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=`mbti_기록_${$("#d1").value}_${$("#d2").value}.csv`; a.click();
+  };
+  $("#purge").onclick=async()=>{
+    const d=$("#d3").value; if(!d) return alert("날짜를 골라 주세요.");
+    if(!confirm(`${d} 이전 기록을 모두 지울까요? 되돌릴 수 없어요.`)) return;
+    const k=await call("purge_before",{pw,d}); $("#pmsg").textContent=`${n(k)}줄을 지웠어요.`; load();
+  };
+}

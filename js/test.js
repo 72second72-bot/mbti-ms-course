@@ -1,5 +1,5 @@
 // ===== 성격유형 검사: 한 문항씩 7단계로 답하면 네 축 비율을 계산해 유형 페이지로 이동 =====
-import {data,esc,setMyType,AXES,bub,ic} from "/js/common.js";
+import {data,esc,setMyType,AXES,bub,ic,log} from "/js/common.js";
 const quick=new URLSearchParams(location.search).has("quick");
 const ALL=await data("questions");
 // 빠른 검사: 축마다 앞에서 5문항씩 (늘 같은 문항이라 결과가 일정함)
@@ -82,6 +82,7 @@ function finish(){
   });
   const type=AXES.map(([a,b],k)=>pct[k]>=50?a:b).join("");
   setMyType(type);
+  log("test",{type,pct,quick});
   try{sessionStorage.removeItem(KEY);}catch(e){}
   app.innerHTML=`<div class="breaktime hl-p"><div class="stamp">채점 중</div><h2 style="border:0;margin:18px 0 6px">답안지 제출 완료</h2><p class="muted">교수님이 채점하고 계세요…</p></div>`;
   setTimeout(()=>location.href=`/types/${type}.html#p=${pct.join("-")}`,900);

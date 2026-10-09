@@ -308,7 +308,11 @@ def build(d):
     html,title=web(d,kind,val,bal,balno+1)
     write("today/index.html",html)
     write(f"today/{d.isoformat()}.html",html.replace(f'{SITE["url"]}/today/"',f'{SITE["url"]}/today/{d.isoformat()}.html"'))
-    write("today/post.json",json.dumps({"date":d.isoformat(),"title":title,"images":names,"stories":["story1.jpg","story2.jpg"],"caption":caption(d,kind,val)},ensure_ascii=False,indent=1))
+    def plan_title(x):
+        k,v=plan(x); return TOP[v]["title"] if k=="topic" else f"이번 주 유형 탐구: {v} {T[v]['nick']}"
+    sched=[{"date":(d+timedelta(days=i)).isoformat(),"week":WEEK[(d+timedelta(days=i)).weekday()],"title":plan_title(d+timedelta(days=i))} for i in range(1,8)]
+    write("today/post.json",json.dumps({"date":d.isoformat(),"title":title,"images":names,"stories":["story1.jpg","story2.jpg"],"caption":caption(d,kind,val),
+        "balance":{"no":balno,"a":bal["a"],"b":bal["b"]},"schedule":sched},ensure_ascii=False,indent=1))   # schedule: 관리자 페이지 '앞으로 7일' 표
     print(d,kind,val,title)
 
 if __name__=="__main__":

@@ -1,5 +1,5 @@
 // ===== 밸런스 게임: 축마다 4문제씩 16문제 → 고른 쪽 글자를 세어 유형 추정 =====
-import {AXES,data,esc,shuffle,share,SITE} from "/js/common.js";
+import {AXES,data,esc,shuffle,share,SITE,log} from "/js/common.js";
 const B=await data("balance"), T=await data("types"), app=document.getElementById("app");
 const PER=4;
 let qs,k,cnt;
@@ -20,6 +20,7 @@ function draw(){
 }
 function end(){
   const type=AXES.map(([a,b])=>(cnt[a]||0)>=(cnt[b]||0)?a:b).join(""), t=T[type];
+  log("game",{game:"balance",type});
   const tie=AXES.filter(([a,b])=>(cnt[a]||0)===(cnt[b]||0)).map(([a,b])=>a+"/"+b);
   app.innerHTML=`<div class="result-big"><div class="eyebrow">밸런스 게임으로 본 나는</div>
     <div class="ty">${type}</div><div class="nk"><mark>${esc(t.nick)}</mark></div><p class="muted">${esc(t.one)}</p></div>

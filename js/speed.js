@@ -1,5 +1,5 @@
 // ===== 스피드 감별: 검사 문항을 보고 어느 글자 쪽인지 5초 안에 고르기 (15문제, 빨리 맞힐수록 점수 ↑) =====
-import {data,esc,shuffle,share,SITE,AXES,bub} from "/js/common.js";
+import {data,esc,shuffle,share,SITE,AXES,bub,log} from "/js/common.js";
 const Q=await data("questions"), app=document.getElementById("app");
 const N=15, LIMIT=5000, HLC={EI:"y",SN:"m",TF:"p",JP:"b"};
 const RANK=[[1300,"감별 교수님","문장만 봐도 성향이 번쩍 보이는 경지!"],[1000,"수석 연구원","빠르고 정확해요. 사람 보는 눈이 남달라요."],
@@ -27,6 +27,7 @@ function pick(p){
 }
 function end(){
   const [_,title,desc]=RANK.find(r=>score>=r[0]);
+  log("game",{game:"speed",score,result:title});
   app.innerHTML=`<div class="breaktime hl-o">${bub("spark","o")}<div class="eyebrow" style="margin-top:12px">${N}문제 중 ${right}개 · ${score}점</div>
     <h2 style="border:0;margin:8px 0"><mark class="c hl-o">${title}</mark></h2><p class="muted">${desc}</p>${score>=1000?'<div class="stamp">감별<br>인증</div>':""}
     <div class="share"><button class="btn sm" id="s1">친구에게 도전장</button><button class="btn sm ghost" id="re">다시 하기</button><a class="btn sm ghost" href="/games.html">다른 게임</a></div></div>`;

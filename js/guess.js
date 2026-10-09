@@ -1,6 +1,6 @@
 // ===== 상황 퀴즈: 구체적인 상황 + 한 사람의 반응을 보고 유형 맞히기 (10문제, 보기 4개 = 정답 + 헷갈리는 유형 3개)
 // 답을 고르면 글자마다(E/I·S/N·T/F·J/P) 반응 속 어떤 단서였는지 해설 → 틀려도 납득되게
-import {AXES,data,esc,shuffle,share,SITE,bub,ic} from "/js/common.js";
+import {AXES,data,esc,shuffle,share,SITE,bub,ic,log} from "/js/common.js";
 const Q=await data("situations"), T=await data("types"), app=document.getElementById("app");
 const N=10, HLC=["y","m","p","b"];
 const RANK=[[10,"MBTI 박사 (조기 졸업)","상황만 봐도 유형이 보이는 경지! 논문 지도 부탁드려요."],[8,"석사 학위 취득","사람 보는 눈이 정확해요."],[6,"석사 수료","유형별 특징을 꽤 잘 알고 있어요. 논문만 쓰면 졸업!"],[4,"학부 연구생","글자별 해설을 읽다 보면 금방 늘어요."],[0,"청강생","유형보다 사람 자체를 보는 타입이네요."]];
@@ -33,6 +33,7 @@ function answer(t){
 }
 function end(){
   const [_,title,desc]=RANK.find(r=>right>=r[0]);
+  log("game",{game:"guess",score:right,result:title});
   app.innerHTML=`<div class="breaktime hl-b">${bub("diploma","b")}<div class="eyebrow" style="margin-top:12px">학위 판정 · ${N}문제 중 ${right}개 정답${near?` · 한 글자 차이 ${near}개`:""}</div>
     <h2 style="border:0;margin:8px 0"><mark class="c hl-b">${title}</mark></h2><p class="muted">${desc}</p>${right>=8?'<div class="stamp">학위<br>수여</div>':""}
     <div class="share"><button class="btn sm" id="s1">친구에게 도전장</button><button class="btn sm ghost" id="re">다시 하기</button><a class="btn sm ghost" href="/games.html">다른 게임</a></div></div>`;

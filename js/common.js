@@ -1,4 +1,6 @@
 // ===== 모든 페이지 공통: 사이트 이름, 위쪽 메뉴, 아래쪽 안내·테마, 데이터 읽기 =====
+import {log} from "/js/stats.js";
+export {log};
 // 사이트 이름·주소를 바꾸려면 여기 SITE와 tools/site.json 두 곳만 고치면 됨
 export const SITE={name:"MBTI 석사과정",url:"https://mbti-ms-course.vercel.app",insta:"mbti_ms.course",mail:""};
 
@@ -36,7 +38,7 @@ export function chrome(){
   const f=document.createElement("footer");
   f.innerHTML=`<div class="wrap">
     <div>${SITE.name}은 재미로 보는 성격 유형 검사 사이트예요. 공식 MBTI® 검사가 아니며, 결과는 참고용입니다. MBTI는 The Myers-Briggs Company의 등록상표입니다.</div>
-    <div style="margin-top:6px">입력한 답은 서버로 보내지 않아요. <a href="/privacy.html">개인정보처리방침</a> · 인스타그램 <a href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener">@${SITE.insta}</a></div>
+    <div style="margin-top:6px">답 하나하나는 서버로 보내지 않고, 결과 유형 같은 익명 통계만 남아요. <a href="/privacy.html">개인정보처리방침</a> · 인스타그램 <a href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener">@${SITE.insta}</a></div>
     <div class="theme-seg" role="radiogroup" aria-label="화면 테마">${[["light","밝게"],["dark","어둡게"],["system","시스템"]].map(([v,t])=>`<label><input type="radio" name="theme" value="${v}"><span>${t}</span></label>`).join("")}</div>
   </div>`;
   document.body.append(f);
@@ -55,12 +57,15 @@ export function toast(msg){
 }
 // 공유: 휴대폰이면 공유 창, 아니면 링크 복사
 export async function share(title,text,url){
+  log("share",{target:"share"});
   if(navigator.share){try{await navigator.share({title,text,url});return;}catch(e){if(e.name==="AbortError")return;}}
   copy(url);
 }
 export async function copy(url){
+  log("share",{target:"copy"});
   try{await navigator.clipboard.writeText(url);toast("링크를 복사했어요");}
   catch(e){prompt("아래 링크를 복사하세요",url);}
 }
 
 chrome();
+log("visit");

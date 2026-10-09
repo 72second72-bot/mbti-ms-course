@@ -1,6 +1,6 @@
 // ===== 결과 이미지 만들기 (캔버스) + 공유 박스 =====
 // 논문 종이 스타일 카드: 게시물용 1080×1350 / 스토리용 1080×1920
-import {SITE,share,copy,toast,bub} from "/js/common.js";
+import {SITE,share,copy,toast,bub,log} from "/js/common.js";
 const C={paper:"#F6F3EA",card:"#FFFEF9",ink:"#191917",sub:"#625D51",line:"#DCD6C6",mark:"#FFE45A",stamp:"#C8382B"};
 const F=(w,s)=>`${w} ${s}px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif`;
 
@@ -76,6 +76,7 @@ export function shareBox(el,o){
   on("s",()=>share(o.title,o.text,o.url));
   on("c",()=>copy(o.url));
   const img=story=>async e=>{const b=e.currentTarget; b.disabled=true; const t=b.innerHTML; b.innerHTML=`${bub("pencil","y")}만드는 중…`;
+    log("share",{target:story?"story":"image"});
     try{await saveBlob(await drawCard(o.card,story),`${o.name}${story?"_story":""}.png`);}finally{b.disabled=false;b.innerHTML=t;}};
   on("i",img(false)); on("st",img(true));
 }

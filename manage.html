@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#191917">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MBTI 석사과정">
+
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme");}catch(e){}
+if(t==="system")document.documentElement.removeAttribute("data-theme");
+else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
+<title>관리자 | MBTI 석사과정</title>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<main class="wrap" style="max-width:980px" id="app">
+  <div class="eyebrow" style="margin-top:34px">교무처 전용</div>
+  <h1 style="margin-top:4px">관리자 <mark class="c hl-y">통계</mark></h1>
+  <form id="login" class="card" style="max-width:420px;margin-top:18px">
+    <p class="caption" style="margin:0 0 8px">관리자 비밀번호</p>
+    <input type="password" id="pw" autocomplete="current-password" style="width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)">
+    <button class="btn sm" style="margin-top:12px">들어가기</button>
+    <p class="muted small" id="lmsg" style="margin:10px 0 0"></p>
+  </form>
+  <div id="dash" hidden></div>
+</main>
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>

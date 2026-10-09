@@ -20,8 +20,11 @@ site=SITE["url"]+"/today/"; v=today.replace("-","")
 page=urllib.request.urlopen(site,timeout=30).read().decode("utf-8")
 if P["title"] not in page: print("오늘 페이지가 아직 배포 전이라 다음 실행 때 올림"); sys.exit(0)
 urls=[f"{site}{n}?d={v}" for n in P["images"]]
-if not ig.wait_online(urls): print("이미지 배포 대기 시간 초과"); sys.exit(1)
-print("게시물", ig.publish(urls,P["caption"]))
+if not ig.wait_online(urls): print("이미지 배포 대기 시간 초과"); ig.report("post","fail",P["title"],error="이미지 배포 대기 시간 초과"); sys.exit(1)
+try:
+    mid=ig.publish(urls,P["caption"]); print("게시물",mid); ig.report("post","ok",P["title"],mid)
+except Exception as e:
+    ig.report("post","fail",P["title"],error=e); raise
 for s in P["stories"]:
-    try: print("스토리", ig.publish([f"{site}{s}?d={v}"],story=True))
-    except Exception as e: print("스토리 실패(게시물은 올라감):",e)
+    try: mid=ig.publish([f"{site}{s}?d={v}"],story=True); print("스토리",mid); ig.report("story","ok",P["title"]+" · "+s,mid)
+    except Exception as e: print("스토리 실패(게시물은 올라감):",e); ig.report("story","fail",P["title"]+" · "+s,error=e)

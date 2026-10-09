@@ -1,5 +1,5 @@
 // ===== 두 유형 궁합: 축별 같음/다름 + 잘 맞는/삐걱대는 유형 목록으로 점수(52~98) =====
-import {TYPES,AXES,group,data,esc,md,myType,SITE} from "/js/common.js";
+import {TYPES,AXES,group,data,esc,md,myType,SITE,log} from "/js/common.js";
 import {shareBox} from "/js/card.js";
 const [T,M]=await Promise.all([data("types"),data("match")]);
 let pick=[myType()||"ENFP","INFJ"];
@@ -31,9 +31,11 @@ function drawPick(k){
     const arr=pick[k].split(""); arr[+b.dataset.i]=b.dataset.c; pick[k]=arr.join(""); drawPick(k); show();
   });
 }
+let lastLogged="";
 function show(){
   const [a,b]=pick, s=score(a,b), g=M.grade[grade(s)][hash(a+b)%M.grade[grade(s)].length];
   history.replaceState(null,"","#"+a+"-"+b);
+  if(lastLogged!==a+b){ lastLogged=a+b; setTimeout(()=>{ if(lastLogged===a+b) log("game",{game:"match",type:a,score:s,result:b}); },4000); }   // 4초 이상 본 조합만
   const ax=AXES.map(([x,y,xn,yn],i)=>{
     const same=a[i]===b[i], L=M.axis[x+y][same?"same":"diff"];
     return `<div class="card" style="margin-top:10px"><p class="caption" style="margin:0 0 4px">${xn}·${yn} — ${a[i]} / ${b[i]} · ${same?"같음":"다름"}</p><p style="margin:0">${esc(L[hash(a+b+i)%L.length])}</p>${same?"":`<p class="muted small" style="margin:6px 0 0">※ ${esc(M.tips[x+y])}</p>`}</div>`;
