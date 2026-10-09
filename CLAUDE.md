@@ -25,8 +25,9 @@ today/            오늘의 MBTI 페이지·인스타 이미지(p1~p6.jpg, story
 og.png, og/XXXX.png  링크 미리보기 ← tools/og_make.py
 css/style.css     스타일 (라이트/다크)
 js/common.js      공통(사이트 설정, 메뉴, 바닥글·테마, 데이터 읽기, 공유)
-js/test.js        검사 (60문항 / ?quick=1이면 축마다 앞 5문항)
-js/typepage.js    결과 막대·공유
+js/test.js        검사 (60문항 / ?quick=1이면 축마다 앞 5문항). 채점 = 축마다 앞 글자 문항 평균 동의 − 뒤 글자 문항 평균 동의 (2026-10-10 변경: 문항 수 차이·'다 그렇다' 습관 상쇄)
+js/typepage.js    결과 막대·공유, 45~55%인 축은 '경계형 판정' + 글자 바꾼 유형 링크
+- 2026-10-10 J/P 문항 6개 교체: 누구나 동의할 P 문항(마감 직전 집중 등)과 정리 습관 위주 J 문항 → 약속·결정 방식 위주 (ENFJ가 ENFP로 나온 운영자 피드백)
 js/match.js       궁합 점수(52~98): S/N 같음 +9, 다름 -4 등 + best/worst ±12~13 + 해시 흔들기
 js/guess.js       대사 맞히기 10문제, js/balance.js 밸런스 16문제
 data/             문장 원본 JSON (types, questions, balance, quiz, match, insta_topics 60개)

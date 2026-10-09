@@ -34,11 +34,11 @@ function draw(){
 }
 
 function finish(){
-  // 축마다 (답-4)를 더하되, 문장이 뒤 글자 쪽이면 부호를 뒤집음 → 앞 글자 비율(%)
+  // 축마다 앞 글자 문항의 평균 동의도 − 뒤 글자 문항의 평균 동의도 (−1~1) → 앞 글자 비율(%)
+  // 평균끼리 빼서 문항 수 차이나 '다 그렇다'로 답하는 습관이 한쪽으로 쏠리지 않게 함
   const pct=AXES.map(([a,b])=>{
-    let s=0,n=0;
-    Q.forEach((q,k)=>{ if(q.axis!==a+b||!ans[k]) return; s+=(ans[k]-4)*(q.pole===a?1:-1); n++; });
-    return Math.round(50+50*s/(3*Math.max(n,1)));
+    const m=pole=>{const v=Q.map((q,k)=>[q,ans[k]]).filter(([q,x])=>q.axis===a+b&&q.pole===pole&&x).map(([q,x])=>(x-4)/3);return v.length?v.reduce((s,x)=>s+x,0)/v.length:0};
+    return Math.max(0,Math.min(100,Math.round(50+25*(m(a)-m(b)))));
   });
   const type=AXES.map(([a,b],k)=>pct[k]>=50?a:b).join("");
   setMyType(type);

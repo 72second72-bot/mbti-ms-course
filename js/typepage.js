@@ -13,7 +13,19 @@ if(m){
     <div class="bars">${AXES.map(([a,b,an,bn],k)=>{const p=pct[k],w=p>=50;return `
       <div class="bar"><div class="lbl"><span class="${w?"w":""}">${an} ${a} ${p}%</span><span class="${w?"":"w"}">${100-p}% ${b} ${bn}</span></div>
       <div class="track"><i style="width:${w?p:100-p}%" class="${w?"":"r"}"></i></div></div>`}).join("")}</div>
-    <p class="muted small" style="margin-top:12px">50%에 가까운 축은 상황에 따라 양쪽이 다 나올 수 있다는 뜻이에요.</p></div>`;
+    ${edge(pct)}</div>`;
+}
+function edge(pct){
+  // 45~55%인 축은 경계형: 그 글자를 뒤집은 유형도 함께 안내
+  const near=AXES.map((ax,k)=>[ax,k,Math.abs(pct[k]-50)]).filter(x=>x[2]<=5).sort((x,y)=>x[2]-y[2]);
+  if(!near.length) return `<p class="muted small" style="margin-top:12px">50%에 가까운 축일수록 상황에 따라 양쪽이 다 나올 수 있어요.</p>`;
+  const flip=ks=>type.split("").map((c,k)=>ks.includes(k)?(c===AXES[k][0]?AXES[k][1]:AXES[k][0]):c).join("");
+  const names=near.map(([ax,k])=>`${ax[2]}·${ax[3]}(${ax[0]}/${ax[1]}) ${pct[k]}:${100-pct[k]}`).join(", ");
+  // 한 글자씩 뒤집은 유형 + (경계 축이 둘 이상이면) 모두 뒤집은 유형
+  const alts=[...near.map(([ax,k])=>flip([k])),...(near.length>1?[flip(near.map(x=>x[1]))]:[])];
+  return `<div style="margin-top:14px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--bg)">
+    <b><mark>경계형 판정</mark></b> ${names}로 거의 반반이에요. 이 축은 그날 기분이나 상황에 따라 결과가 바뀔 수 있어요.<br>
+    함께 볼 연구 자료: ${alts.map(t=>`<a href="/types/${t}.html"><b>${t}</b></a>`).join(" · ")}</div>`;
 }
 const full=url+(m?location.hash:"");
 document.getElementById("share").innerHTML=`
