@@ -1,5 +1,6 @@
 // ===== 두 유형 궁합: 축별 같음/다름 + 잘 맞는/삐걱대는 유형 목록으로 점수(52~98) =====
-import {TYPES,AXES,group,data,esc,myType,share,copy,SITE} from "/js/common.js";
+import {TYPES,AXES,group,data,esc,myType,SITE} from "/js/common.js";
+import {shareBox} from "/js/card.js";
 const [T,M]=await Promise.all([data("types"),data("match")]);
 let pick=[myType()||"ENFP","INFJ"];
 const h=location.hash.match(/([EI][SN][TF][JP])-([EI][SN][TF][JP])/);
@@ -46,11 +47,12 @@ function show(){
     <h2>1. 네 가지 성향 비교</h2>${ax}
     <h2>2. ${a}의 연애·관계 스타일</h2><p>${esc(T[a].love)}</p>
     <h2>3. ${b}의 연애·관계 스타일</h2><p>${esc(T[b].love)}</p>
-    <div class="share"><button class="btn sm" id="s1">궁합 공유하기</button><button class="btn sm ghost" id="s2">링크 복사</button><a class="btn sm ghost" href="/test.html">내 유형 검사</a></div>
+    <div id="sharebox"></div>
     <h2>부록. ${a}와(과) 잘 맞는 유형 순위</h2>
     <div class="chips">${TYPES.filter(t=>t!==a).map(t=>[t,score(a,t)]).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([t,v],i)=>`<a class="chip" href="#${a}-${t}">${i+1}위 ${t} ${v}점</a>`).join("")}</div>`;
-  document.getElementById("s1").onclick=()=>share("MBTI 궁합",`${a} × ${b} 궁합은 ${s}점! 우리 궁합도 볼래? 👉`,url);
-  document.getElementById("s2").onclick=()=>copy(url);
+  shareBox(document.getElementById("sharebox"),{title:"MBTI 궁합",text:`${a} × ${b} 궁합은 ${s}점! 우리 궁합도 볼래? 👉`,url,name:`MBTI_${a}_${b}`,
+    card:{eyebrow:"공동 연구 적합도",big:`${a} × ${b}`,nick:`${s}점 · ${g.title}`,one:g.text,stamp:s>=85?["찰떡","인증"]:null,foot:"우리 둘 궁합 심사 결과 💞"},
+    extra:[["✍️","내 유형 검사","/test.html"],["📚",`${a} 자료`,`/types/${a}.html`]]});
 }
 window.addEventListener("hashchange",()=>{const m=location.hash.match(/([EI][SN][TF][JP])-([EI][SN][TF][JP])/);if(m){pick=[m[1],m[2]];drawPick(0);drawPick(1);show();scrollTo({top:0,behavior:"smooth"});}});
 drawPick(0);drawPick(1);show();

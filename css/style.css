@@ -170,3 +170,16 @@ footer a{color:var(--sub)}
 .theme-seg span{display:block;padding:2px 12px;border-radius:4px;font-weight:700}
 .theme-seg input:checked+span{background:var(--ink);color:var(--bg)}
 @media print{.top,footer,.share,.no-print{display:none!important}}
+
+/* 결과 제출함 (공유 박스) */
+.sharebox{margin:24px 0;border:2px solid var(--ink);border-radius:8px;background:var(--paper);padding:16px 16px 14px;position:relative}
+.sharehead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:12px}
+.sharehead b{font-size:18px;background:linear-gradient(transparent 55%,var(--mark) 55%)}
+.sharehead span{color:var(--sub);font-size:14px}
+.sharegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;font-weight:800;font-size:14px;color:var(--ink);text-decoration:none;
+  background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:12px 4px 10px;cursor:pointer;transition:transform .1s,border-color .1s}
+.sbtn:hover{border-color:var(--ink);transform:translateY(-2px)}
+.sbtn:active{transform:translateY(0)}
+.sbtn .ic{font-size:26px;line-height:1.1}
+.sbtn:disabled{opacity:.6}

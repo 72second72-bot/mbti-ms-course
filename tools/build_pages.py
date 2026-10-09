@@ -28,7 +28,7 @@ def type_page(t):
     <div class="meta">분류: {GROUPS[g]} ({g}) · 키워드 {len(d["keywords"])}개 · 관찰 기록 {len(d["facts"])}건</div>
   </section>
   <div id="mine"></div>
-  <div class="share no-print" id="share"></div>
+  <div class="no-print" id="share"></div>
   <h2>1. 개요</h2>
   <p>{esc(d["summary"])}</p>
   <h2>2. 강점과 한계</h2>

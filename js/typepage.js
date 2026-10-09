@@ -1,5 +1,6 @@
 // ===== 유형 페이지(/types/XXXX.html): 검사 직후(#p=비율)면 '내 결과' 막대와 공유 버튼을 보여 줌 =====
-import {AXES,SITE,share,copy,myType,esc} from "/js/common.js";
+import {AXES,SITE,myType} from "/js/common.js";
+import {shareBox} from "/js/card.js";
 const type=document.body.dataset.type, nick=document.body.dataset.nick;
 const box=document.getElementById("mine");
 const m=location.hash.match(/p=(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})/);
@@ -28,10 +29,12 @@ function edge(pct){
     함께 볼 연구 자료: ${alts.map(t=>`<a href="/types/${t}.html"><b>${t}</b></a>`).join(" · ")}</div>`;
 }
 const full=url+(m?location.hash:"");
-document.getElementById("share").innerHTML=`
-  <button class="btn sm" id="s1">결과 공유하기</button>
-  <button class="btn sm ghost" id="s2">링크 복사</button>
-  <a class="btn sm ghost" href="/match.html#${type}-${myType()&&myType()!==type?myType():"ENFP"}">궁합 보기</a>
-  <a class="btn sm ghost" href="/test.html">${m?"다시 검사":"나도 검사하기"}</a>`;
-document.getElementById("s1").onclick=()=>share(`나는 ${type} ${nick}`,`내 MBTI는 ${type} ${nick}! 너는 뭐야? 무료 검사 👉`,full);
-document.getElementById("s2").onclick=()=>copy(full);
+const pct=m?m.slice(1,5).map(Number):null;
+shareBox(document.getElementById("share"),{
+  title:`나는 ${type} ${nick}`, text:`내 MBTI는 ${type} ${nick}! 너는 뭐야? 무료 검사 👉`, url:full, name:`MBTI_${type}`,
+  card:{eyebrow:document.querySelector(".cover .eyebrow")?.textContent.replace(SITE.name,"").trim(), big:type, nick,
+    one:document.querySelector(".cover .one")?.textContent||"",
+    bars:pct?AXES.map(([a,b,an,bn],k)=>[`${an} ${a}`,`${b} ${bn}`,pct[k]]):null,
+    stamp:pct?["심사","통과"]:null, foot:pct?"나의 MBTI 심사 결과 📄":"너는 어떤 유형이야?"},
+  extra:[["💞","궁합 보기",`/match.html#${type}-${myType()&&myType()!==type?myType():"ENFP"}`],["🔁",m?"다시 검사":"나도 검사","/test.html"]]
+});

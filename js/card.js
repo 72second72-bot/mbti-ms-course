@@ -1,0 +1,77 @@
+// ===== 결과 이미지 만들기 (캔버스) + 공유 박스 =====
+// 논문 종이 스타일 카드: 게시물용 1080×1350 / 스토리용 1080×1920
+import {SITE,share,copy,toast} from "/js/common.js";
+const C={paper:"#F6F3EA",card:"#FFFEF9",ink:"#191917",sub:"#625D51",line:"#DCD6C6",mark:"#FFE45A",stamp:"#C8382B"};
+const F=(w,s)=>`${w} ${s}px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif`;
+
+function wrapText(x,text,maxw){
+  const out=[];let cur="";
+  for(const w of text.split(" ")){const t=cur?cur+" "+w:w; if(x.measureText(t).width<=maxw){cur=t;continue;} if(cur)out.push(cur); cur=w;}
+  if(cur)out.push(cur); return out;
+}
+function stamp(x,cx,cy,r,lines){
+  x.save(); x.translate(cx,cy); x.rotate(-0.22); x.strokeStyle=C.stamp; x.fillStyle=C.stamp; x.globalAlpha=.9;
+  x.lineWidth=7; x.beginPath(); x.arc(0,0,r,0,7); x.stroke(); x.lineWidth=2; x.beginPath(); x.arc(0,0,r-14,0,7); x.stroke();
+  x.font=F(800,r*0.36); x.textAlign="center"; x.textBaseline="middle";
+  lines.forEach((l,i)=>x.fillText(l,0,(i-(lines.length-1)/2)*r*0.42)); x.restore();
+}
+function marked(x,text,cx,y,size){
+  x.font=F(800,size); const w=x.measureText(text).width;
+  x.fillStyle=C.mark; x.fillRect(cx-w/2-8,y+size*0.55,w+16,size*0.5);
+  x.fillStyle=C.ink; x.textAlign="center"; x.fillText(text,cx,y+size*0.9);
+}
+// d = {eyebrow, big, nick, one, bars:[[왼쪽글,오른쪽글,왼쪽%]], stamp:["심사","통과"], foot}
+export async function drawCard(d,story=false){
+  try{await document.fonts.load(F(800,40)); await document.fonts.load(F(400,40));}catch(e){}
+  const W=1080,H=story?1920:1350, cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  const x=cv.getContext("2d"); x.fillStyle=C.paper; x.fillRect(0,0,W,H);
+  const bh=d.bars?900:700, top=Math.round((H-(120+bh+150))/2);   // 세로 가운데
+  x.fillStyle=C.ink; x.font=F(800,34); x.textAlign="left"; x.fillText(SITE.name,60,top+40);
+  x.fillStyle=C.sub; x.font=F(700,26); x.textAlign="right"; x.fillText(d.eyebrow||"",W-60,top+40);
+  x.fillStyle=C.ink; x.fillRect(60,top+70,W-120,4);
+  // 표지 상자
+  const bx=60,by=top+110,bw=W-120;
+  x.fillStyle=C.card; x.fillRect(bx,by,bw,bh); x.strokeStyle=C.ink; x.lineWidth=3; x.strokeRect(bx,by,bw,bh); x.lineWidth=1.5; x.strokeRect(bx+14,by+14,bw-28,bh-28);
+  x.textAlign="center"; x.fillStyle=C.ink; x.font=F(900,d.big.length>6?120:190); x.fillText(d.big,W/2,by+(d.big.length>6?230:260));
+  if(d.nick) marked(x,d.nick,W/2,by+300,62);
+  x.fillStyle=C.sub; x.font=F(400,36); x.textAlign="center";
+  wrapText(x,d.one||"",bw-140).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,by+440+i*52));
+  if(d.bars){
+    let y=by+580;
+    d.bars.forEach(([l,r,p])=>{
+      x.font=F(700,30); x.fillStyle=C.ink; x.textAlign="left"; x.fillText(`${l} ${p}%`,bx+60,y);
+      x.textAlign="right"; x.fillText(`${100-p}% ${r}`,bx+bw-60,y);
+      x.fillStyle=C.line; x.fillRect(bx+60,y+16,bw-120,16); x.fillStyle=C.ink;
+      const w=(bw-120)*(p>=50?p:100-p)/100; x.fillRect(p>=50?bx+60:bx+bw-60-w,y+16,w,16); y+=78;
+    });
+  }
+  if(d.stamp) stamp(x,W-180,by+130,82,d.stamp);
+  // 아래
+  const fy=by+bh+50;
+  x.textAlign="left"; x.fillStyle=C.ink; x.font=F(800,40); x.fillText(d.foot||"너도 심사받아 볼래?",60,fy+20);
+  x.fillStyle=C.sub; x.font=F(700,30); x.fillText(SITE.url.replace("https://","")+"  ·  @"+SITE.insta,60,fy+74);
+  x.fillStyle=C.ink; x.fillRect(60,fy+110,W-120,2);
+  return new Promise(r=>cv.toBlob(r,"image/png"));
+}
+async function saveBlob(blob,name){
+  const file=new File([blob],name,{type:"image/png"});
+  // 휴대폰: 공유 창에서 '이미지 저장' / PC: 바로 내려받기
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return;}catch(e){if(e.name==="AbortError")return;}}
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast("이미지를 저장했어요");
+}
+// 공유 박스: el 안에 그려 넣음. o={title,text,url,card(카드 데이터),name(파일명),extra:[[아이콘,글,링크]]}
+export function shareBox(el,o){
+  const items=[["📤","공유하기","s"],["🔗","링크 복사","c"],["🖼️","이미지 저장","i"],["📱","스토리용 저장","st"],...(o.extra||[])];
+  el.innerHTML=`<div class="sharebox">
+    <div class="sharehead"><b>📮 결과 제출함</b><span>친구에게 자랑하고 같이 심사받기</span></div>
+    <div class="sharegrid">${items.map(([ic,t,k])=>k.startsWith("/")||k.startsWith("#")
+      ?`<a class="sbtn" href="${k}"><span class="ic">${ic}</span>${t}</a>`
+      :`<button class="sbtn" data-k="${k}"><span class="ic">${ic}</span>${t}</button>`).join("")}</div></div>`;
+  const on=(k,f)=>{const b=el.querySelector(`[data-k="${k}"]`); if(b) b.onclick=f;};
+  on("s",()=>share(o.title,o.text,o.url));
+  on("c",()=>copy(o.url));
+  const img=story=>async e=>{const b=e.currentTarget; b.disabled=true; const t=b.innerHTML; b.innerHTML=`<span class="ic">⏳</span>만드는 중`;
+    try{await saveBlob(await drawCard(o.card,story),`${o.name}${story?"_story":""}.png`);}finally{b.disabled=false;b.innerHTML=t;}};
+  on("i",img(false)); on("st",img(true));
+}
