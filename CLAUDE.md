@@ -12,7 +12,7 @@
 
 ## 확정된 결정
 - 빌드 도구 없는 정적 사이트 (ES 모듈). 개인정보(이름·생년월일·IP)와 문항별 답은 저장하지 않음, 마지막 결과 유형·테마만 localStorage
-- 통계 (2026-10-10 운영자 결정): 내팔내본과 같은 HMS Supabase 프로젝트에 별도 스키마 `mbti` (supabase/mbti_setup.sql). 익명 이용 기록만: 방문(페이지·유입·기기·브라우저·재방문), 검사 결과(유형·비율·빠른 여부), 게임 결과, 공유 버튼, 인스타 게시 결과(kind=insta, tools/ig.py report). js/stats.js log() — common.js가 방문·공유, 각 게임 end()에서 game, test.js에서 test 기록. HMS 원칙: 기존 public·saju 스키마는 건드리지 않음, RLS 켜고 정책 없음(함수로만 접근), anon key만
+- 통계 (2026-10-10 운영자 결정): 내팔내본과 같은 HMS Supabase 프로젝트에 별도 스키마 `mbti` (supabase/mbti_setup.sql). 익명 이용 기록만: 방문(페이지·유입·기기·브라우저·재방문), 검사 결과(유형·비율·빠른 여부), 게임 결과, 공유 버튼, 인스타 게시 결과(kind=insta, tools/ig.py report). js/stats.js log() — common.js가 방문·공유, 각 게임 end()에서 game, test.js에서 test 기록. 2026-10-09 설정 완료(Actions 'Supabase 1회 설정' supabase.yml + tools/supabase_setup.py, Secrets SUPABASE_ACCESS_TOKEN·MBTI_ADMIN_PW, 노출 스키마 public, graphql_public, saju, mbti, 공개 키 기록 시험 204). HMS 원칙: 기존 public·saju 스키마는 건드리지 않음, RLS 켜고 정책 없음(함수로만 접근), anon key만
 - 관리자 페이지 manage.html + js/admin.js (noindex, 메뉴·sitemap에 없음): 비밀번호(mbti.admin bcrypt) → 오늘/7일/한 달/1년/전체(한국 00시 기준, 오늘은 시간별·3개월 초과는 월별), 방문·검사·게임·공유 수, 유형 분포, 평균 성향, 게임별, 유입·기기·페이지, 인스타 오늘 게시물·스토리 미리보기·앞으로 7일 주제(today/post.json schedule)·게시 기록, 최근 기록, CSV 내려받기(get_records), 이 날짜 이전 정리(purge_before)
 - 디자인: 논문 종이(#F6F3EA) + 검은 잉크(#191917) + 형광펜 + 빨간 도장. 그라데이션·이모지·둥근 카드는 쓰지 않음 (AI 티 난다는 운영자 의견, 2026-10-09)
 - 2026-10-10 보강 (원톤이라 밋밋, 이모지 과함 → 운영자 의견): 형광펜 6색(노랑 FFE45A·분홍 FFB8CC·민트 A6E8CC·하늘 AFD6FF·보라 D3C2FF·살구 FFCB94), 그룹색 NT 보라·NF 민트·SJ 하늘·SP 살구. 화면 이모지 대신 선 아이콘(img/i/*.svg 19개, CSS mask라 다크모드 자동, common.js ic()/bub()), 학사모·학위증·책 일러스트(index.html 인라인 SVG). 이미지 생성기는 tools/data/icons/*.png·art.png(사이트 SVG를 크롬으로 그림으로 바꾼 것)를 build_daily.icon()/art()로 붙임
