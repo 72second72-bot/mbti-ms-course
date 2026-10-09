@@ -1,0 +1,20 @@
+# 수동 1회: Supabase mbti 스키마 설정. 먼저 dry=true로 읽기만 해 보고, 괜찮으면 dry=false로 실행
+name: Supabase 1회 설정
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "true면 기존 스키마 목록만 읽고 아무것도 바꾸지 않음"
+        default: "true"
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - env:
+          PYTHONUNBUFFERED: "1"
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          MBTI_ADMIN_PW: ${{ secrets.MBTI_ADMIN_PW }}
+        run: python tools/supabase_setup.py ${{ inputs.dry == 'true' && '--dry' || '' }}
