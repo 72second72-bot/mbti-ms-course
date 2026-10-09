@@ -8,8 +8,49 @@ import os, sys, glob
 from datetime import date
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
-T=load("types")
+import viz
+T=load("types"); P=load("types_plus"); MP=load("match_plus")
 lis=lambda a:"".join(f"<li>{esc(x)}</li>" for x in a)
+
+
+HLS=["y","p","m","b","v","o"]
+GHL={"NT":"v","NF":"m","SJ":"b","SP":"o"}
+FNAME={"N":"직관","S":"감각","T":"사고","F":"감정"}
+SECS=[("개요","summary"),("강점과 한계","sw"),("공감 포인트","facts"),("자주 하는 말","says"),("연애할 때","love"),("일·학교에서","work"),
+      ("친구 사이에서","friend"),("일상 스타일","life"),("이렇게 말해 주세요","say"),("반전 매력","hidden"),("하루 시간표","day"),
+      ("스트레스 반응","stress"),("제언","tips"),("어울리는 직업","jobs"),("궁합","match")]
+def toc(t): return "".join(f'<a class="chip" href="#s-{k}">{i+1}. {n}</a>' for i,(n,k) in enumerate(SECS))
+def icard(icon,c,title,text): return f'<div class="icard hl-{c}"><div class="h"><span class="bub hl-{c}"><i class="ic" style="--i:url(/img/i/{icon}.svg)"></i></span>{title}</div><p>{md(text)}</p></div>'
+def sections(t):
+    d=T[t]; x=P[t]; g=group(t); hc=GHL[g]; out=[]
+    def h2(k,extra=""):
+        i=[s[1] for s in SECS].index(k); return f'<h2 id="s-{k}"><span class="n hl-{HLS[i%6]}">{i+1}</span>{SECS[i][0]}{extra}</h2>'
+    fs=viz.functions(t); LV=[100,72,45,22]; RANK=["주기능","부기능","3차 기능","열등 기능"]
+    fstack="".join(f'<div class="f hl-{HLS[k]}"><div class="code">{f}<small>{RANK[k]}</small></div><div><b>{esc(MP["functions"][f]["nick"])}</b> <span>{FNAME[f[0]]}({"외향" if f[1]=="e" else "내향"})</span><div class="lvl"><i style="width:{LV[k]}%"></i></div><span>{esc(MP["functions"][f]["desc"])}</span></div></div>' for k,f in enumerate(fs))
+    out.append(h2("summary")+f'<p>{md(d["summary"])}</p><div class="vizrow" style="margin-top:14px"><div class="card"><p class="caption" style="margin:0">그림 1. {t} 능력치</p>{viz.radar(x["stats"],f"var(--hl-{hc})")}</div>'
+               f'<div class="card"><p class="caption">그림 2. 인지 기능 순서 <span class="muted">({" → ".join(fs)})</span></p><div class="fstack">{fstack}</div></div></div>')
+    out.append(h2("sw")+f'<div class="grid2"><div class="card"><p class="caption">강점</p><ul class="dots">{lis(d["strengths"])}</ul></div><div class="card"><p class="caption">한계 (귀엽게 봐 주세요)</p><ul class="dots">{lis(d["weaknesses"])}</ul></div></div>')
+    out.append(h2("facts")+f'<ol class="refs">{lis(d["facts"])}</ol>')
+    out.append(h2("says")+f'<ol class="refs">{lis("“"+y+"”" for y in d["says"])}</ol>')
+    L=x["love_detail"]
+    out.append(h2("love")+f'<p>{md(d["love"])}</p><div class="cards4">{icard("heart","p","좋아할 때 신호",L["signal"])}{icard("calendar","y","이상적인 데이트",L["date"])}{icard("spark","o","싸울 때",L["fight"])}{icard("book","m",f"{t}와 연애하는 법",L["how_to"])}</div>')
+    W=x["work_detail"]
+    out.append(h2("work")+f'<p>{md(d["work"])}</p><div class="cards4">{icard("pencil","b","일하는 스타일",W["style"])}{icard("cap","v","상사일 때",W["boss"])}{icard("clipboard","y","후배·신입일 때",W["junior"])}{icard("chat","m","팀에서 맡는 역할",W["role"])}</div>')
+    out.append(h2("friend")+f'<p>{md(d["friend"])}</p>')
+    F=x["life"]
+    out.append(h2("life")+f'<div class="cards4">{icard("diploma","y","돈 쓰는 스타일",F["money"])}{icard("book","b","공부 스타일",F["study"])}{icard("phone","p","SNS·카톡 스타일",F["sns"])}{icard("calendar","m","여행 스타일",F["travel"])}</div>')
+    out.append(h2("say")+f'<div class="saybox"><div class="card yes"><p class="caption" style="margin:0">{t}에게 하면 좋은 말</p><ul>{lis("“"+y+"”" for y in x["dos"])}</ul></div><div class="card no"><p class="caption" style="margin:0">피하면 좋은 말</p><ul>{lis("“"+y+"”" for y in x["donts"])}</ul></div></div>')
+    out.append(h2("hidden")+f'<div class="icard hl-{hc}"><div class="h"><span class="bub hl-{hc}"><i class="ic" style="--i:url(/img/i/spark.svg)"></i></span>알고 보면 반전</div><p>{md(x["hidden"])}</p></div>')
+    out.append(h2("day")+f'<ul class="timeline hl-{hc}">{"".join(f"<li><time>{esc(a)}</time>{esc(b)}</li>" for a,b in x["day"])}</ul>')
+    out.append(h2("stress")+f'<p>{md(d["stress"])}</p>')
+    out.append(h2("tips")+f'<p>{md(d["tips"])}</p>')
+    out.append(h2("jobs")+f'<div class="chips">{"".join(f"<span class=chip>{esc(j)}</span>" for j in d["jobs"])}</div>')
+    row=sorted(((u,viz.score(T,t,u)) for u in TYPES),key=lambda z:TYPES.index(z[0]))
+    pair=lambda arr:"".join(f'<a href="/match.html#{t}-{u}">{u} <span class="muted small">{esc(T[u]["nick"])}</span></a>' for u in arr)
+    out.append(h2("match")+f'<p class="caption">잘 맞는 유형</p><div class="pairs" style="margin-bottom:16px">{pair(d["best"])}</div><p class="caption">삐걱대기 쉬운 유형</p><div class="pairs">{pair(d["worst"])}</div>'
+               f'<p class="caption" style="margin-top:18px">그림 3. {t}의 16유형 궁합 지도 <span class="muted">(누르면 자세한 궁합)</span></p><div class="heat">{"".join(f"<a class=\"{viz.heat_class(v)} {'me' if u==t else ''}\" href=\"/match.html#{t}-{u}\" title=\"{t} × {u}: {v}점\">{u}<b>{v}</b></a>" for u,v in row)}</div>'
+               f'<div class="heatlegend">낮음 <i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i> 높음</div>')
+    return "\n".join("  "+o for o in out)
 
 def type_page(t):
     d=T[t]; g=group(t); no=TYPES.index(t)+1
@@ -29,27 +70,8 @@ def type_page(t):
   </section>
   <div id="mine"></div>
   <div class="no-print" id="share"></div>
-  <h2><span class="n hl-y">1</span>개요</h2>
-  <p>{md(d["summary"])}</p>
-  <h2><span class="n hl-p">2</span>강점과 한계</h2>
-  <div class="grid2">
-    <div class="card"><p class="caption">강점</p><ul class="dots">{lis(d["strengths"])}</ul></div>
-    <div class="card"><p class="caption">한계 (귀엽게 봐 주세요)</p><ul class="dots">{lis(d["weaknesses"])}</ul></div>
-  </div>
-  <h2><span class="n hl-m">3</span>관찰 기록: {t} 공감 포인트</h2>
-  <ol class="refs">{lis(d["facts"])}</ol>
-  <h2><span class="n hl-b">4</span>발화 기록: {t}가 자주 하는 말</h2>
-  <ol class="refs">{lis("“"+x+"”" for x in d["says"])}</ol>
-  <h2><span class="n hl-v">5</span>연애할 때</h2><p>{md(d["love"])}</p>
-  <h2><span class="n hl-o">6</span>일·학교에서</h2><p>{md(d["work"])}</p>
-  <h2><span class="n hl-y">7</span>친구 사이에서</h2><p>{md(d["friend"])}</p>
-  <h2><span class="n hl-p">8</span>스트레스 반응</h2><p>{md(d["stress"])}</p>
-  <h2><span class="n hl-m">9</span>제언</h2><p>{md(d["tips"])}</p>
-  <h2><span class="n hl-b">10</span>어울리는 직업</h2>
-  <div class="chips">{"".join(f'<span class="chip">{esc(j)}</span>' for j in d["jobs"])}</div>
-  <h2><span class="n hl-v">11</span>궁합</h2>
-  <p class="caption">잘 맞는 유형</p><div class="pairs" style="margin-bottom:16px">{pair(d["best"])}</div>
-  <p class="caption">삐걱대기 쉬운 유형</p><div class="pairs">{pair(d["worst"])}</div>
+  <nav class="chips toc no-print" aria-label="목차">{toc(t)}</nav>
+{sections(t)}
   <h2><span class="n hl-o">부록</span>다른 유형 연구 자료</h2>
   <div class="grid4">{others}</div>
 </main>'''

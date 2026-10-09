@@ -1,10 +1,13 @@
 // ===== 두 유형 궁합: 축별 같음/다름 + 잘 맞는/삐걱대는 유형 목록으로 점수(52~98) =====
-import {TYPES,AXES,group,data,esc,md,myType,SITE,log} from "/js/common.js";
+import {TYPES,AXES,group,data,esc,md,myType,SITE,log,bub} from "/js/common.js";
 import {shareBox} from "/js/card.js";
-const [T,M]=await Promise.all([data("types"),data("match")]);
-let pick=[myType()||"ENFP","INFJ"];
-const h=location.hash.match(/([EI][SN][TF][JP])-([EI][SN][TF][JP])/);
-if(h) pick=[h[1],h[2]];
+import {radar,heatClass} from "/js/charts.js";
+const [T,M,MP]=await Promise.all([data("types"),data("match"),data("match_plus")]);
+let pick=[myType()||"ENFP","INFJ"], rel="lover";
+const REL={lover:["연인","heart","p"],friend:["친구","chat","m"],coworker:["직장 동료","clipboard","b"]};
+const HASH=/([EI][SN][TF][JP])-([EI][SN][TF][JP])(?:-(lover|friend|coworker))?/;
+const h=location.hash.match(HASH);
+if(h){ pick=[h[1],h[2]]; if(h[3]) rel=h[3]; }
 
 function hash(s){let x=7;for(const c of s)x=(x*31+c.charCodeAt(0))%9973;return x}
 export function score(a,b){
@@ -20,6 +23,19 @@ export function score(a,b){
   s+=hash(x+y)%7-3;
   return Math.max(52,Math.min(98,s));
 }
+// 케미 6축 (35~97): 글자 조합 규칙 + 잘 맞는/삐걱대는 유형 + 조합마다 조금씩 다르게
+function chem(a,b){
+  const same=i=>a[i]===b[i], cnt=c=>(a.split(c).length-1)+(b.split(c).length-1), j=k=>hash(a+b+k)%9-4;
+  const best=T[a].best.includes(b)||T[b].best.includes(a)?8:0, worst=T[a].worst.includes(b)||T[b].worst.includes(a)?-8:0;
+  const diff=[0,1,2,3].filter(i=>!same(i)).length, cl=v=>Math.max(35,Math.min(97,Math.round(v)));
+  return {"대화":cl(62+(same(1)?20:-6)+(same(0)?2:6)+best/2+worst/2+j(1)),
+    "감정 교류":cl(48+cnt("F")*9+(same(2)?8:0)+best/2+j(2)),
+    "생활 리듬":cl(56+(same(3)?18:-6)+(same(0)?8:-2)+j(3)),
+    "갈등 해결":cl(56+(same(2)?10:3)+(cnt("J")?5:0)+best+worst+j(4)),
+    "함께 성장":cl(54+diff*8+best/2+j(5)),
+    "재미":cl(48+cnt("E")*7+cnt("P")*6+cnt("N")*2+j(6))};
+}
+const gkey=(a,b)=>[group(a),group(b)].sort().join("-");
 function grade(s){return s>=90?"95":s>=80?"85":s>=70?"75":s>=60?"65":"55"}
 
 function drawPick(k){
@@ -34,27 +50,55 @@ function drawPick(k){
 let lastLogged="";
 function show(){
   const [a,b]=pick, s=score(a,b), g=M.grade[grade(s)][hash(a+b)%M.grade[grade(s)].length];
-  history.replaceState(null,"","#"+a+"-"+b);
+  const G=MP.groups[gkey(a,b)], C=chem(a,b), [rl,ri,rc]=REL[rel];
+  history.replaceState(null,"","#"+a+"-"+b+(rel==="lover"?"":"-"+rel));
   if(lastLogged!==a+b){ lastLogged=a+b; setTimeout(()=>{ if(lastLogged===a+b) log("game",{game:"match",type:a,score:s,result:b}); },4000); }   // 4초 이상 본 조합만
   const ax=AXES.map(([x,y,xn,yn],i)=>{
     const same=a[i]===b[i], L=M.axis[x+y][same?"same":"diff"];
     return `<div class="card" style="margin-top:10px"><p class="caption" style="margin:0 0 4px">${xn}·${yn} — ${a[i]} / ${b[i]} · ${same?"같음":"다름"}</p><p style="margin:0">${esc(L[hash(a+b+i)%L.length])}</p>${same?"":`<p class="muted small" style="margin:6px 0 0">※ ${esc(M.tips[x+y])}</p>`}</div>`;
   }).join("");
-  const url=`${SITE.url}/match.html#${a}-${b}`;
+  const lv=v=>v>=75?"hi":v>=55?"mid":"lo";
+  const row=TYPES.map(t=>[t,score(a,t)]);
+  const url=`${SITE.url}/match.html#${a}-${b}${rel==="lover"?"":"-"+rel}`;
   document.getElementById("out").innerHTML=`
+    <div class="relpick">${Object.entries(REL).map(([k,[l]])=>`<button data-r="${k}" class="${k===rel?"on":""}">${l} 궁합</button>`).join("")}</div>
     <div class="vs"><a href="/types/${a}.html">${a}</a><span>×</span><a href="/types/${b}.html">${b}</a></div>
     <div class="muted" style="text-align:center">${esc(T[a].nick)} × ${esc(T[b].nick)}</div>
+    <div class="pairname"><mark class="c hl-${rc}">${esc(G.name)}</mark></div>
     <div class="score"><div><b>${s}</b><small>점</small></div>${s>=85?'<div class="stamp">찰떡<br>인증</div>':""}</div>
-    <div class="card" style="text-align:center"><p class="caption" style="margin-bottom:4px">공동 연구 적합도 판정</p><h3 style="margin:0 0 6px"><mark class="c hl-p">${esc(g.title)}</mark></h3><p style="margin:0">${esc(g.text)}</p></div>
-    <h2><span class="n hl-y">1</span>네 가지 성향 비교</h2>${ax}
-    <h2><span class="n hl-p">2</span>${a}의 연애·관계 스타일</h2><p>${md(T[a].love)}</p>
-    <h2><span class="n hl-m">3</span>${b}의 연애·관계 스타일</h2><p>${md(T[b].love)}</p>
+    <div class="card" style="text-align:center"><p class="caption" style="margin-bottom:4px">${rl} 공동 연구 적합도 판정</p><h3 style="margin:0 0 6px"><mark class="c hl-p">${esc(g.title)}</mark></h3><p style="margin:0">${esc(g.text)}</p></div>
+
+    <h2><span class="n hl-y">1</span>케미 그래프</h2>
+    <div class="vizrow"><div>${radar(C,{max:100,hl:"var(--hl-"+rc+")"})}</div>
+      <div class="fstack">${Object.entries(C).map(([k,v])=>`<div><b>${k} <span class="num">${v}</span></b><br><span class="muted small">${esc(MP.radar[k][lv(v)])}</span></div>`).join("")}</div></div>
+
+    <h2><span class="n hl-p">2</span>${rl}일 때 우리는</h2>
+    <div class="icard hl-${rc}"><div class="h">${bub(ri,rc)}${rl} 사이</div><p>${md(G.rel[rel])}</p></div>
+    <div class="cards4" style="margin-top:10px">
+      <div class="icard hl-b"><div class="h">${bub("search","b")}첫인상</div><p>${md(G.first)}</p></div>
+      <div class="icard hl-m"><div class="h">${bub("heart","m")}잘 맞는 점</div><p>${md(G.good)}</p></div>
+      <div class="icard hl-o"><div class="h">${bub("spark","o")}부딪히는 점</div><p>${md(G.clash)}</p></div>
+      <div class="icard hl-v"><div class="h">${bub("calendar","v")}같이 하면 좋은 것</div><div class="tags3">${G.activities.map(x=>`<span class="hl-v">${esc(x)}</span>`).join("")}</div></div>
+    </div>
+    <div class="saybox" style="margin-top:10px">
+      <div class="card"><p class="caption" style="margin:0">자주 싸우는 주제 TOP3</p><ol class="top3">${G.fights.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+      <div class="card yes"><p class="caption" style="margin:0">서로에게 하면 좋은 말</p><ul>${G.words.map(x=>`<li>“${esc(x)}”</li>`).join("")}</ul></div>
+    </div>
+
+    <h2><span class="n hl-m">3</span>네 가지 성향 비교</h2>${ax}
+    <h2><span class="n hl-b">4</span>${a}의 연애·관계 스타일</h2><p>${md(T[a].love)}</p>
+    <h2><span class="n hl-v">5</span>${b}의 연애·관계 스타일</h2><p>${md(T[b].love)}</p>
     <div id="sharebox"></div>
-    <h2><span class="n hl-o">부록</span>${a}와(과) 잘 맞는 유형 순위</h2>
-    <div class="chips">${TYPES.filter(t=>t!==a).map(t=>[t,score(a,t)]).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([t,v],i)=>`<a class="chip" href="#${a}-${t}">${i+1}위 ${t} ${v}점</a>`).join("")}</div>`;
-  shareBox(document.getElementById("sharebox"),{title:"MBTI 궁합",text:`${a} × ${b} 궁합은 ${s}점! 우리 궁합도 볼래? 👉`,url,name:`MBTI_${a}_${b}`,
-    card:{hl:"#FFB8CC",eyebrow:"공동 연구 적합도",big:`${a} × ${b}`,nick:`${s}점 · ${g.title}`,one:g.text,stamp:s>=85?["찰떡","인증"]:null,foot:"우리 둘 궁합 심사 결과"},
+    <h2><span class="n hl-o">부록</span>${a}의 16유형 궁합 지도</h2>
+    <div class="heat">${row.map(([t,v])=>`<a class="${heatClass(v)} ${t===b?"me":""}" href="#${a}-${t}${rel==="lover"?"":"-"+rel}" title="${a} × ${t}: ${v}점">${t}<b>${v}</b></a>`).join("")}</div>
+    <div class="heatlegend">낮음 <i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i> 높음 · 칸을 누르면 그 궁합으로</div>
+    <details style="margin-top:14px"><summary><b>16 × 16 전체 궁합표 보기</b></summary>
+      <div class="matrix"><table><tr><th></th>${TYPES.map(t=>`<th class="${t===b?"me":""}">${t}</th>`).join("")}</tr>
+      ${TYPES.map(r=>`<tr><th class="${r===a?"me":""}">${r}</th>${TYPES.map(c=>{const v=score(r,c);return `<td class="${heatClass(v)} ${r===a&&c===b?"me":""}" title="${r} × ${c}: ${v}점">${v}</td>`}).join("")}</tr>`).join("")}</table></div></details>`;
+  document.querySelectorAll(".relpick button").forEach(x=>x.onclick=()=>{rel=x.dataset.r;show();});
+  shareBox(document.getElementById("sharebox"),{title:"MBTI 궁합",text:`${a} × ${b} ${rl} 궁합은 ${s}점! '${G.name}' ㅋㅋ 우리 궁합도 볼래? 👉`,url,name:`MBTI_${a}_${b}`,
+    card:{hl:"#FFB8CC",eyebrow:`${rl} 공동 연구 적합도`,big:`${a} × ${b}`,nick:`${s}점 · ${G.name}`,one:g.text,stamp:s>=85?["찰떡","인증"]:null,foot:"우리 둘 궁합 심사 결과"},
     extra:[["clipboard","내 유형 검사","/test.html","o"],["book",`${a} 자료`,`/types/${a}.html`,"p"]]});
 }
-window.addEventListener("hashchange",()=>{const m=location.hash.match(/([EI][SN][TF][JP])-([EI][SN][TF][JP])/);if(m){pick=[m[1],m[2]];drawPick(0);drawPick(1);show();scrollTo({top:0,behavior:"smooth"});}});
+window.addEventListener("hashchange",()=>{const m=location.hash.match(HASH);if(m){pick=[m[1],m[2]];rel=m[3]||"lover";drawPick(0);drawPick(1);show();scrollTo({top:0,behavior:"smooth"});}});
 drawPick(0);drawPick(1);show();
