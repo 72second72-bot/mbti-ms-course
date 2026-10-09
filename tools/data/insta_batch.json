@@ -1,24 +1,23 @@
 {
- "_설명": "고정 3장 다시 올리기 (새 학사모 그림)",
+ "_설명": "업데이트 공지 (게시물 1개 + 스토리 5장)",
  "posts": [
   {
    "images": [
-    "share/batch2/pin3_3.jpg"
+    "share/update1/p1.jpg",
+    "share/update1/p2.jpg",
+    "share/update1/p3.jpg",
+    "share/update1/p4.jpg",
+    "share/update1/p5.jpg",
+    "share/update1/p6.jpg"
    ],
-   "caption": "📌 커리큘럼 안내 | MBTI 석사과정 📚\n⚖️ 토론: 밸런스 게임 A vs B\n🕵️ 퀴즈: 대사 보고 MBTI 맞히기\n💞 궁합: 우리 둘 공동 연구 적합도\n📝 자격시험: 무료 MBTI 검사 60문항\n📅 세미나: 매일 아침 8시 유형별 반응\n👇 전부 무료! 프로필 링크에서 입학하세요\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #커리큘럼 #성격테스트 #MBTI특징 #유형별반응 #MBTI테스트 #INFP #ESFJ #ISTP"
-  },
-  {
-   "images": [
-    "share/batch2/pin3_2.jpg"
-   ],
-   "caption": "📌 실제 화면 미리보기 | 검사·궁합·게임 📱\n검사를 마치면 내 유형이 논문 표지처럼 나오고, 성향 비율·궁합·게임까지 바로 즐길 수 있어요.\n👇 프로필 링크에서 무료로\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #실제화면 #심리테스트 #공감 #MBTI과몰입 #MBTI궁합 #ENTJ #INFP #ESFJ"
-  },
-  {
-   "images": [
-    "share/batch2/pin3_1.jpg"
-   ],
-   "caption": "📌 MBTI 석사과정 🎓 MBTI 과몰입러를 위한 가상의 대학원\n등록금 0원 · 가입 없음 · 졸업 시험 없음\n💬 댓글에 내 유형을 남기면 연구 자료 링크로 답장해 드려요\n팔로우하면 매일 아침 세미나 자동 수강 📅\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #MBTI과몰입 #MBTI궁합 #MBTI짤 #엠비티아이 #ESFJ #ISTP #ENTP"
+   "caption": "📢 MBTI 석사과정 2학기 업데이트 안내\n새 과목이 3개나 개설됐어요! 넘겨서 확인해 보세요 👉\n\n🕵️ 상황 퀴즈: 구체적인 상황 속 반응을 보고 MBTI 맞히기 (글자별 해설까지)\n📖 석사과정 하루 생존기: 12번의 선택으로 사는 대학원생의 하루, 생존 칭호와 가짜 논문 제목 발급\n⚡ 스피드 감별: 5초 안에 어느 성향인지 고르기, 감별 등급 판정\n📝 자격시험 개편: 4교시 시험지 + 결과 설명 핵심은 굵게·밑줄\n\n💬 해 보고 결과를 댓글로 자랑해 주세요\n👯 같이 할 친구 태그하기\n🎓 전부 무료! 프로필 링크 → 게임 메뉴\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #2학기업데이트 #심리테스트 #공감 #MBTI과몰입 #MBTI궁합 #ENFP #INTJ #ISFJ #MBTI퀴즈 #MBTI게임"
   }
  ],
- "stories": []
+ "stories": [
+  "share/update1/s1.jpg",
+  "share/update1/s2.jpg",
+  "share/update1/s3.jpg",
+  "share/update1/s4.jpg",
+  "share/update1/s5.jpg"
+ ]
 }
