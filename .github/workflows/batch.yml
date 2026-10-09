@@ -1,7 +1,11 @@
 # 수동 실행 전용: tools/data/insta_batch.json의 게시물(콘텐츠·고정용)과 스토리를 차례로 올림. 이미 올린 건 건너뜀
 name: 인스타 여러 개 올리기
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      stories_only:
+        description: "게시물은 이미 올렸고 스토리만 올릴 때 true"
+        default: "false"
 jobs:
   post:
     runs-on: ubuntu-latest
@@ -15,4 +19,4 @@ jobs:
           PYTHONUNBUFFERED: "1"   # 진행 기록이 바로바로 보이게
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: python tools/post_batch.py
+        run: python tools/post_batch.py ${{ inputs.stories_only == 'true' && '--story' || '' }}
