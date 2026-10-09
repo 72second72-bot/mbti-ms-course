@@ -32,3 +32,8 @@ def page(title,desc,path,body,script="",og_image="og.png"):
 </body>
 </html>
 '''
+import re as _re
+def md(t):
+    """**굵게** → <b class="kb">, __밑줄__ → <u class="ul"> (data/types.json의 강조 표시)"""
+    return _re.sub(r"__(.+?)__",r'<u class="ul">\1</u>',_re.sub(r"\*\*(.+?)\*\*",r'<b class="kb">\1</b>',esc(t)))
+def plain(t): return str(t).replace("**","").replace("__","")

@@ -164,13 +164,17 @@ def story_balance(q,no,head):
     para(dr,(60,y),"고른다면?",font("ExtraBold",96),W-120,INK,gap=1.2,mark=HL["p"])
     icon(im,"balance",W-170,330,70,HL["m"])
     for k,(txt,lab) in enumerate(((q["a"],"A"),(q["b"],"B"))):
-        y0=640+k*520
+        y0=590+k*500; c=HL["y"] if k==0 else HL["p"]
+        dr.rectangle((72,y0+12,W-48,y0+452),fill=c)                       # 형광펜 색 그림자
         dr.rectangle((60,y0,W-60,y0+440),fill=CARD,outline=INK,width=4)
-        dr.rectangle((60,y0,170,y0+110),fill=HL["y"] if k==0 else HL["p"]); dr.rectangle((60,y0,170,y0+110),outline=INK,width=4)
-        dr.text((115-dr.textlength(lab,font=font("ExtraBold",64))/2,y0+14),lab,font=font("ExtraBold",64),fill=INK)
-        lines=wrap(dr,txt,font("ExtraBold",62),W-240)
-        yy=y0+250-len(lines)*42
-        for ln in lines: center(dr,yy,ln,font("ExtraBold",62),INK); yy+=84
+        dr.rectangle((60,y0,170,y0+110),fill=c); dr.rectangle((60,y0,170,y0+110),outline=INK,width=4)
+        dr.text((115,y0+55),lab,font=font("ExtraBold",64),fill=INK,anchor="mm")
+        f=font("ExtraBold",62); lines=wrap(dr,txt,f,W-260); lh=84
+        cy=y0+235                                                           # 상자 가운데 (A/B 딱지 아래 공간 기준)
+        for j,ln in enumerate(lines): dr.text((W//2,cy+(j-(len(lines)-1)/2)*lh),ln,font=f,fill=INK,anchor="mm")
+    # 가운데 VS 딱지
+    dr.ellipse((W//2-62,1060-62,W//2+62,1060+62),fill=HL["m"],outline=INK,width=4)
+    dr.text((W//2,1060),"VS",font=font("ExtraBold",48),fill=INK,anchor="mm")
     icon(im,"chat",96,SH-272,32,HL["b"])
     dr.text((150,SH-300),"답장으로 A / B 를 제출해 주세요",font=font("ExtraBold",46),fill=INK)
     dr.text((150,SH-230),"고른 쪽으로 성향이 보여요",font=font("Regular",34),fill=SUB)
@@ -207,7 +211,7 @@ def type_pages(t,head):
     im,dr=frame(W,H,SITE["name"],head,"— 4 —")
     dr.rectangle((60,160,124,232),fill=HL["p"]); center(dr,164,"3",font("ExtraBold",52),INK,184)
     dr.text((146,160),f"{t}가 연애할 때",font=font("ExtraBold",56),fill=INK); icon(im,"heart",W-100,196,34,HL["p"])
-    y=para(dr,(60,270),d["love"],font("Regular",40),W-120,INK,gap=1.65)
+    y=para(dr,(60,270),plain(d["love"]),font("Regular",40),W-120,INK,gap=1.65)
     dr.rectangle((60,y+30,W-60,y+34),fill=INK)
     dr.text((60,y+60),"잘 맞는 유형",font=font("Bold",34),fill=SUB)
     for k,x in enumerate(d["best"]):
@@ -228,7 +232,7 @@ def web(d,kind,val,bal,balno):
         main=f'<p class="muted">{esc(tp["sub"])}</p><p class="caption">표 1. 16유형의 {esc(tp["title"].replace("MBTI별 ",""))}</p><table class="tbl"><tr><th>유형</th><th>관찰된 반응</th></tr>{rows}</table>'
     else:
         x=T[val]; title=f"이번 주 유형 탐구: {val} {x['nick']}"; desc=x["one"]
-        main=f'''<p>{esc(x["summary"])}</p><p class="caption">관찰 기록</p><ol class="refs">{"".join(f"<li>{esc(f)}</li>" for f in x["facts"])}</ol>
+        main=f'''<p>{md(x["summary"])}</p><p class="caption">관찰 기록</p><ol class="refs">{"".join(f"<li>{esc(f)}</li>" for f in x["facts"])}</ol>
         <p style="margin-top:18px"><a class="btn sm" href="/types/{val}.html">{val} 연구 자료 전체 보기</a></p>'''
     body=f'''<body>
 <main class="wrap" style="max-width:680px">

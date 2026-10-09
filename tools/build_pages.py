@@ -30,7 +30,7 @@ def type_page(t):
   <div id="mine"></div>
   <div class="no-print" id="share"></div>
   <h2><span class="n hl-y">1</span>개요</h2>
-  <p>{esc(d["summary"])}</p>
+  <p>{md(d["summary"])}</p>
   <h2><span class="n hl-p">2</span>강점과 한계</h2>
   <div class="grid2">
     <div class="card"><p class="caption">강점</p><ul class="dots">{lis(d["strengths"])}</ul></div>
@@ -40,11 +40,11 @@ def type_page(t):
   <ol class="refs">{lis(d["facts"])}</ol>
   <h2><span class="n hl-b">4</span>발화 기록: {t}가 자주 하는 말</h2>
   <ol class="refs">{lis("“"+x+"”" for x in d["says"])}</ol>
-  <h2><span class="n hl-v">5</span>연애할 때</h2><p>{esc(d["love"])}</p>
-  <h2><span class="n hl-o">6</span>일·학교에서</h2><p>{esc(d["work"])}</p>
-  <h2><span class="n hl-y">7</span>친구 사이에서</h2><p>{esc(d["friend"])}</p>
-  <h2><span class="n hl-p">8</span>스트레스 반응</h2><p>{esc(d["stress"])}</p>
-  <h2><span class="n hl-m">9</span>제언</h2><p>{esc(d["tips"])}</p>
+  <h2><span class="n hl-v">5</span>연애할 때</h2><p>{md(d["love"])}</p>
+  <h2><span class="n hl-o">6</span>일·학교에서</h2><p>{md(d["work"])}</p>
+  <h2><span class="n hl-y">7</span>친구 사이에서</h2><p>{md(d["friend"])}</p>
+  <h2><span class="n hl-p">8</span>스트레스 반응</h2><p>{md(d["stress"])}</p>
+  <h2><span class="n hl-m">9</span>제언</h2><p>{md(d["tips"])}</p>
   <h2><span class="n hl-b">10</span>어울리는 직업</h2>
   <div class="chips">{"".join(f'<span class="chip">{esc(j)}</span>' for j in d["jobs"])}</div>
   <h2><span class="n hl-v">11</span>궁합</h2>
@@ -76,7 +76,7 @@ def index_page():
 
 def sitemap():
     today=date.today().isoformat()
-    urls=["","test.html","types/","match.html","guess.html","balance.html","today/","privacy.html"]+[f"types/{t}.html" for t in TYPES]
+    urls=["","test.html","types/","games.html","match.html","guess.html","dayquest.html","speed.html","balance.html","today/","privacy.html"]+[f"types/{t}.html" for t in TYPES]
     urls+=sorted(os.path.relpath(p,ROOT).replace(os.sep,"/") for p in glob.glob(os.path.join(ROOT,"today","20*.html")))
     write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
         "".join(f'  <url><loc>{SITE["url"]}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+"</urlset>\n")

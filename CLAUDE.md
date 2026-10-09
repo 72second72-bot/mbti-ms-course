@@ -32,7 +32,12 @@ js/typepage.js    결과 막대·공유, 45~55%인 축은 '경계형 판정' + �
 - 2026-10-10 60문항 전면 개정: 꼭·반드시·~해야 같은 강조/의무 표현 제거, 축이 섞이는 문항 정리(S/N=정보를 받아들이는 방식(구체·사실 vs 의미·가능성)만, 레시피·설명서·단골집처럼 성실성·익숙함 선호를 묻던 S 문항과 새 골목·생각 튐 같은 새로움 추구 N 문항 교체 / J/P=정리 습관이 아니라 결정·계획 방식 / T/F=누구나 동의할 공감 문항 제외). 축마다 15문항, 앞뒤 글자 7~8개씩, 빠른 검사용 앞 5문항은 양쪽 번갈아
 - 개선 후보: OEJTS처럼 양 끝에 두 문장을 놓는 양극 문항(A ←→ B) 형식이 '그렇다' 쏠림에 더 강함
 js/match.js       궁합 점수(52~98): S/N 같음 +9, 다름 -4 등 + best/worst ±12~13 + 해시 흔들기
-js/guess.js       대사 맞히기 10문제, js/balance.js 밸런스 16문제
+js/guess.js       상황 퀴즈 10문제 (data/situations.json 64개: 상황+반응+글자별 해설 letters+헷갈리는 오답 decoys), 2026-10-10 대사 맞히기에서 교체
+js/dayquest.js    석사과정 하루 생존기: 12장면 선택 → 유형+생존 칭호+가짜 논문 제목 (data/dayquest.json)
+js/speed.js       스피드 감별: 검사 문항을 보고 5초 안에 글자 고르기 15문제 (questions.json 재사용)
+games.html        게임 모음 (메뉴 '게임'), js/balance.js 밸런스 16문제
+js/test.js 화면   시험지 콘셉트: 응시 안내 표지 → 4교시(15문항씩, 교시별 형광펜 색) → 교시마다 쉬는 시간 화면
+data/types.json   긴 문단(summary·love·work·friend·stress·tips)에 **굵게**·__밑줄__ 표시 → common.js md() / tools/common.py md()로 그림, 이미지·캡션엔 plain()으로 제거
 data/             문장 원본 JSON (types, questions, balance, quiz, match, insta_topics 60개)
 tools/            생성기 (common.py, build_pages.py, build_daily.py, og_make.py, post_daily.py, ig.py, fonts/)
 .github/workflows/daily.yml      매일 한국 00:05 build_daily → 커밋(작성자 황민수) → 배포

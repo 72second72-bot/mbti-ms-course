@@ -16,18 +16,22 @@ export async function data(name){
 export const ic=n=>`<i class="ic" style="--i:url(/img/i/${n}.svg)" aria-hidden="true"></i>`;
 export const bub=(n,c="y")=>`<span class="bub hl-${c}">${ic(n)}</span>`;
 export const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// 문장 속 강조 표시: **굵게** → 굵은 글씨, __밑줄__ → 형광펜 밑줄 (data/types.json)
+export const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b class="kb">$1</b>').replace(/__(.+?)__/g,'<u class="ul">$1</u>');
+export const plain=t=>String(t).replace(/\*\*|__/g,"");
 export const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a};
 
 // 내 유형 기억 (이 브라우저에만 저장)
 export function myType(){try{return localStorage.getItem("myType")||"";}catch(e){return ""}}
 export function setMyType(t){try{localStorage.setItem("myType",t);}catch(e){}}
 
-const MENU=[["/","홈"],["/test.html","검사"],["/types/","16유형"],["/match.html","궁합"],["/guess.html","맞히기"],["/balance.html","밸런스"],["/today/","오늘의 MBTI"]];
+const MENU=[["/","홈"],["/test.html","검사"],["/types/","16유형"],["/games.html","게임"],["/match.html","궁합"],["/today/","오늘의 MBTI"]];
+const GAMES=["/guess.html","/dayquest.html","/speed.html","/balance.html"];   // 이 페이지들에선 '게임' 메뉴에 불
 export function chrome(){
   const path=location.pathname.replace(/index\.html$/,"");
   const top=document.createElement("header"); top.className="top";
   top.innerHTML=`<div class="wrap"><a class="logo" href="/">${ic("cap")}${SITE.name}<small>M.S. in Personality</small></a><nav class="menu">${
-    MENU.map(([h,t])=>`<a href="${h}"${(h==="/"?path==="/":path.startsWith(h.replace(/\.html$/,"")))?' aria-current="page"':""}>${t}</a>`).join("")}</nav></div>`;
+    MENU.map(([h,t])=>`<a href="${h}"${(h==="/"?path==="/":path.startsWith(h.replace(/\.html$/,""))||(h==="/games.html"&&GAMES.includes(path)))?' aria-current="page"':""}>${t}</a>`).join("")}</nav></div>`;
   document.body.prepend(top);
   const f=document.createElement("footer");
   f.innerHTML=`<div class="wrap">

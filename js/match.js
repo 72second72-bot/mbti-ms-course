@@ -1,5 +1,5 @@
 // ===== 두 유형 궁합: 축별 같음/다름 + 잘 맞는/삐걱대는 유형 목록으로 점수(52~98) =====
-import {TYPES,AXES,group,data,esc,myType,SITE} from "/js/common.js";
+import {TYPES,AXES,group,data,esc,md,myType,SITE} from "/js/common.js";
 import {shareBox} from "/js/card.js";
 const [T,M]=await Promise.all([data("types"),data("match")]);
 let pick=[myType()||"ENFP","INFJ"];
@@ -45,8 +45,8 @@ function show(){
     <div class="score"><div><b>${s}</b><small>점</small></div>${s>=85?'<div class="stamp">찰떡<br>인증</div>':""}</div>
     <div class="card" style="text-align:center"><p class="caption" style="margin-bottom:4px">공동 연구 적합도 판정</p><h3 style="margin:0 0 6px"><mark class="c hl-p">${esc(g.title)}</mark></h3><p style="margin:0">${esc(g.text)}</p></div>
     <h2><span class="n hl-y">1</span>네 가지 성향 비교</h2>${ax}
-    <h2><span class="n hl-p">2</span>${a}의 연애·관계 스타일</h2><p>${esc(T[a].love)}</p>
-    <h2><span class="n hl-m">3</span>${b}의 연애·관계 스타일</h2><p>${esc(T[b].love)}</p>
+    <h2><span class="n hl-p">2</span>${a}의 연애·관계 스타일</h2><p>${md(T[a].love)}</p>
+    <h2><span class="n hl-m">3</span>${b}의 연애·관계 스타일</h2><p>${md(T[b].love)}</p>
     <div id="sharebox"></div>
     <h2><span class="n hl-o">부록</span>${a}와(과) 잘 맞는 유형 순위</h2>
     <div class="chips">${TYPES.filter(t=>t!==a).map(t=>[t,score(a,t)]).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([t,v],i)=>`<a class="chip" href="#${a}-${t}">${i+1}위 ${t} ${v}점</a>`).join("")}</div>`;

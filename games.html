@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#191917">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MBTI 석사과정">
+<meta property="og:image" content="https://mbti-ms-course.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme");}catch(e){}
+if(t==="system")document.documentElement.removeAttribute("data-theme");
+else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
+<title>MBTI 게임 모음 - 상황 퀴즈·하루 생존기·스피드 감별 | MBTI 석사과정</title>
+<meta name="description" content="MBTI 상황 퀴즈, 석사과정 하루 생존기(스토리 게임), 스피드 감별, 밸런스 게임, 궁합까지. 무료로 즐기는 MBTI 게임 모음.">
+<meta property="og:title" content="MBTI 게임 모음 | MBTI 석사과정">
+<meta property="og:description" content="상황 퀴즈 · 하루 생존기 · 스피드 감별 · 밸런스 게임 · 궁합, 전부 무료!">
+<meta property="og:url" content="https://mbti-ms-course.vercel.app/games.html">
+<link rel="canonical" href="https://mbti-ms-course.vercel.app/games.html">
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow" style="margin-top:34px">실습 과목 안내</div>
+  <h1 style="margin-top:4px">MBTI <mark class="c hl-p">게임</mark> 모음</h1>
+  <p class="muted">검사만 하긴 아쉽죠. 친구랑 같이 하면 더 재밌어요.</p>
+  <div class="grid2" id="games"></div>
+</main>
+<script type="module">
+import {bub} from "/js/common.js";
+document.getElementById("games").innerHTML=[["quote","b","/guess.html","실습 01","상황 퀴즈: 이 반응, 누구일까?","구체적인 상황 속 반응을 보고 유형 맞히기. 글자별 해설까지"],
+ ["book","v","/dayquest.html","실습 02","석사과정 하루 생존기","12번의 선택으로 사는 대학원생의 하루, 생존 칭호와 논문 제목 발급"],
+ ["spark","o","/speed.html","실습 03","스피드 감별","5초 안에 E/I·S/N·T/F·J/P 고르기, 감별 속도 등급"],
+ ["balance","m","/balance.html","실습 04","밸런스 게임","둘 중 하나! 16번 고르면 내 유형이 보여요"],
+ ["heart","p","/match.html","실습 05","MBTI 궁합","두 유형의 공동 연구 적합도와 잘 지내는 법"],
+ ["calendar","y","/today/","세미나","오늘의 MBTI","매일 바뀌는 상황별 16유형 반응 기록"]]
+  .map(([i,c,h,no,t,d])=>`<a class="game" href="${h}">${bub(i,c)}<div><div class="no">${no}</div><b>${t}</b><span>${d}</span></div></a>`).join("");
+</script>
+</body>
+</html>

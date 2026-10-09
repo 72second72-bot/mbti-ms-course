@@ -70,10 +70,12 @@ else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light
 </main>
 <script type="module">
 import {TYPES,GROUPS,group,data,esc,myType,bub} from "/js/common.js";
-document.getElementById("games").innerHTML=[["heart","p","/match.html","실습 01","MBTI 궁합","두 유형의 공동 연구 적합도와 잘 지내는 법"],
-  ["quote","b","/guess.html","실습 02","이 말 한 사람 MBTI는?","대사만 보고 유형 맞히기 10문제, 학위 판정까지"],
-  ["balance","m","/balance.html","실습 03","밸런스 게임","둘 중 하나! 고르다 보면 내 유형이 보여요"],
-  ["calendar","o","/today/","세미나","오늘의 MBTI","매일 바뀌는 상황별 16유형 반응 기록"]]
+document.getElementById("games").innerHTML=[["quote","b","/guess.html","실습 01","상황 퀴즈: 이 반응, 누구일까?","구체적인 상황 속 반응을 보고 유형 맞히기. 글자별 해설까지"],
+ ["book","v","/dayquest.html","실습 02","석사과정 하루 생존기","12번의 선택으로 사는 대학원생의 하루, 생존 칭호와 논문 제목 발급"],
+ ["spark","o","/speed.html","실습 03","스피드 감별","5초 안에 E/I·S/N·T/F·J/P 고르기, 감별 속도 등급"],
+ ["balance","m","/balance.html","실습 04","밸런스 게임","둘 중 하나! 16번 고르면 내 유형이 보여요"],
+ ["heart","p","/match.html","실습 05","MBTI 궁합","두 유형의 공동 연구 적합도와 잘 지내는 법"],
+ ["calendar","y","/today/","세미나","오늘의 MBTI","매일 바뀌는 상황별 16유형 반응 기록"]]
   .map(([i,c,h,no,t,d])=>`<a class="game" href="${h}">${bub(i,c)}<div><div class="no">${no}</div><b>${t}</b><span>${d}</span></div></a>`).join("");
 const T=await data("types");
 const m=myType();
