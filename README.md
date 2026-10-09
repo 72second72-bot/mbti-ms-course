@@ -3,8 +3,8 @@
 내팔내본과 같은 방식으로 만든 **MBTI 검사 사이트 + 인스타그램 자동 게시** 묶음입니다.
 저장소: https://github.com/72second72-bot/mbti-ms-course (main에 push하면 Vercel 자동 배포)
 
-> 이름 'MBTI 석사과정'와 주소 `mbti-ms-course.vercel.app`, 인스타 아이디 `mbti_ms.course`은 **임시 이름**입니다.
-> 바꾸려면 `js/common.js`의 `SITE`, `tools/site.json`, `tools/head.html`, 각 html의 주소를 한꺼번에 바꾸면 됩니다 (Claude에게 "이름을 ○○로 바꿔 줘"라고 하면 됨).
+> 이름: **MBTI 석사과정** · 주소 `mbti-ms-course.vercel.app` · 인스타 `@mbti_ms.course` (2026-10-09 확정)
+> 바꿀 때는 `js/common.js`의 `SITE`, `tools/site.json`, `tools/head.html`, 각 html의 주소를 함께 바꿔요.
 
 ## 들어 있는 것
 | 주소 | 내용 |
