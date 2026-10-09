@@ -10,7 +10,7 @@
   today/post.json                           인스타 게시용 캡션·이미지 목록 (tools/post_daily.py가 읽음)
 순서: 월~토 = data/insta_topics.json 주제 60개를 차례로, 일요일 = 유형 탐구(16유형 차례로)
 """
-import os, sys, json, io
+import os, sys, json, io, hashlib
 from datetime import datetime, timedelta, date, timezone
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
@@ -27,7 +27,7 @@ def plan(d):
     n=(d-START).days
     if d.weekday()==6: return "type",TYPES[(n//7)%16]
     k=n-(n+START.weekday()+1)//7      # 일요일 뺀 날 수 (대략, 순환이라 어긋나도 문제 없음)
-    return "topic",k%len(TOP)
+    return "topic",(k+SITE.get("topic_offset",0))%len(TOP)   # 앞 주제 몇 개는 첫날 묶음(tools/batch.py)으로 미리 올림
 
 # ---------- 그리기 도구 (논문 종이 + 검은 잉크 + 형광펜) ----------
 PAPER=(246,243,234); CARD=(255,254,249); INK=(25,25,23); SUB=(98,93,81); LINE=(214,207,190); MARK=(255,228,90); STAMP=(200,56,43)
@@ -76,9 +76,9 @@ def frame(w,h,left,rightt,page=""):
     if page: right(dr,w-60,h-90,page,font("Bold",28),SUB)
     return im,dr
 
-def cover(title,sub,head,no):
+def cover(title,sub,head,no,label=None):
     im,dr=frame(W,H,SITE["name"],head)
-    dr.text((60,190),f"SEMINAR No.{no}",font=font("Bold",30),fill=SUB)
+    dr.text((60,190),label or f"SEMINAR No.{no}",font=font("Bold",30),fill=SUB)
     # 마지막 줄에 한두 글자만 남지 않도록 글자 크기를 조금씩 줄여 봄
     size=next((z for z in (100,92,84,76) if len(wrap(dr,title,font("ExtraBold",z),W-120)[-1].replace(" ",""))>2),76)
     y=para(dr,(60,250),title,font("ExtraBold",size),W-120,INK,gap=1.22,mark=True)
@@ -219,21 +219,30 @@ def web(d,kind,val,bal,balno):
 </main>'''
     return page(f'{title} - 오늘의 MBTI {ds} | {SITE["name"]}',f'{ds} 오늘의 MBTI: {title}. {desc}',"today/index.html",body), title
 
-def caption(d,kind,val):
-    tags="#MBTI #엠비티아이 #성격유형 #MBTI검사 #MBTI공감 #"+SITE["name"].replace(" ","")
-    if kind=="topic":
-        tp=TOP[val]
-        body="\n".join(f"{t} {tp['lines'][t][0]}" for t in TYPES)
-        return f"""📅 오늘의 MBTI | {tp['title']}
+BASE_TAGS=["#MBTI","#MBTI공감","#MBTI유형","#MBTI밈","#성격유형","#MBTI검사","#"+SITE["name"].replace(" ","")]
+POOL_TAGS=["#엠비티아이","#MBTI테스트","#MBTI궁합","#MBTI특징","#공감","#공감글","#일상공감","#MBTI짤","#유형별반응","#MBTI과몰입","#성격테스트","#심리테스트"]
+def tags(title,key,types=()):
+    """기본 7개 + 주제 태그 + 날마다 바뀌는 4개 + 유형 태그 (총 15개 안쪽)"""
+    topic="#"+title.replace("MBTI별","").replace(" ","").replace("?","").replace("!","")
+    seed=int(hashlib.md5(key.encode()).hexdigest(),16)
+    pool=[POOL_TAGS[(seed+i*5)%len(POOL_TAGS)] for i in range(4)]
+    ty=[f"#{x}" for x in (types or [TYPES[(seed+i*7)%16] for i in range(3)])]
+    return " ".join(dict.fromkeys(BASE_TAGS+[topic]+pool+ty))
+def caption_topic(tp,first,key):
+    body="\n".join(f"{t} {tp['lines'][t][0]}" for t in TYPES)
+    return f"""{first} | {tp['title']}
 {tp['sub']}
 
 {body}
 
-💬 너는 어떤 유형이야? 댓글로 알려 줘!
+💬 너는 어떤 유형이야? 댓글로 알려 줘! (유형을 남기면 연구 자료 링크로 답장해 드려요)
 👯 찰떡같이 맞는 친구 태그하기
-🧩 내 유형 무료 검사는 프로필 링크에서
+🎓 무료 MBTI 검사 60문항은 프로필 링크에서
 
-{tags}"""
+{tags(tp['title'],key)}"""
+def caption(d,kind,val):
+    if kind=="topic":
+        return caption_topic(TOP[val],"📅 오늘의 세미나",d.isoformat())
     x=T[val]
     return f"""🔍 이번 주 유형 탐구 | {val} {x['nick']}
 {x['one']}
@@ -243,9 +252,9 @@ def caption(d,kind,val):
 
 💞 잘 맞는 유형: {' · '.join(x['best'])}
 👉 주변 {val}를 태그해 주세요!
-🧩 내 유형 무료 검사는 프로필 링크에서
+🎓 무료 MBTI 검사 60문항은 프로필 링크에서
 
-{tags} #{val}"""
+{tags(val+"유형탐구",d.isoformat(),[val]+x['best'])}"""
 
 def build(d):
     kind,val=plan(d)

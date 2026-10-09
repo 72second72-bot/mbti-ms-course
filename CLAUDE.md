@@ -37,7 +37,10 @@ tools/            생성기 (common.py, build_pages.py, build_daily.py, og_make.
 .github/workflows/intro.yml      고정 게시물 '개강 안내' 3장 1회 게시 (수동, share/intro/ ← tools/brand.py)
 brand/            프로필 사진·하이라이트 표지·소개글.txt (API로 못 바꿔서 운영자가 앱에서 직접, 배포 제외)
 ```
-- 인스타 순서: 월~토 주제 60개 차례(tools/site.json start=2026-10-12 기준), 일요일 유형 탐구 16유형 차례
+- 인스타 순서: 월~토 주제 60개 차례(tools/site.json start=2026-10-10, topic_offset=6 → 주제 0~5는 첫날 묶음 '특강 No.1~6'으로 이미 게시), 일요일 유형 탐구 16유형 차례
+- 해시태그: build_daily.tags() 기본 7개(#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정) + 주제 태그 + 날마다 바뀌는 4개 + 유형 3개
+- 첫날 묶음(2026-10-09): tools/batch.py → share/batch/ + tools/data/insta_batch.json, Actions '인스타 여러 개 올리기'(batch.yml, post_batch.py). 콘텐츠 6개 → 고정용 3장(오른쪽 조각부터) → 스토리 3장. 고정은 운영자가 앱에서 pin_3, pin_2, pin_1 순서로 고정해야 프로필에서 1·2·3 순서가 됨
+- 2026-10-09 '개강 안내' 3장(intro.yml) 게시 완료
 - 문장을 고치면 build_pages.py / og_make.py 다시 실행 후 커밋
 
 ## 로컬에서 보기

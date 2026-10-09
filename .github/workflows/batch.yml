@@ -1,0 +1,17 @@
+# 수동 실행 전용: tools/data/insta_batch.json의 게시물(콘텐츠·고정용)과 스토리를 차례로 올림. 이미 올린 건 건너뜀
+name: 인스타 여러 개 올리기
+on:
+  workflow_dispatch: {}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: 게시
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python tools/post_batch.py
