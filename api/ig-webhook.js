@@ -17,17 +17,16 @@ async function post(path, params) {
 function rawBody(req) {
   return new Promise((ok, no) => { const c = []; req.on("data", d => c.push(d)); req.on("end", () => ok(Buffer.concat(c))); req.on("error", no); });
 }
-const THANKS = ["댓글 고마워요! 매일 아침 8시에 새 세미나가 열려요. 팔로우하고 수강하세요 🎓",
-  "출석 확인했습니다 ✅ 내 유형이 궁금하면 프로필 링크에서 무료로 심사받아 보세요",
-  "소중한 의견 감사합니다 📚 친구 유형도 댓글로 알려 주세요!",
-  "반가워요 😊 댓글에 내 MBTI를 남기면 연구 자료를 보내 드려요"];
-const types = t => [...new Set((t.toUpperCase().match(/[EI][SN][TF][JP]/g) || []))];
+const KO = {"엔프피": "ENFP", "인프피": "INFP", "엔프제": "ENFJ", "인프제": "INFJ", "엔팁": "ENTP", "인팁": "INTP", "엔티제": "ENTJ", "인티제": "INTJ", "엣프피": "ESFP", "잇프피": "ISFP", "엣팁": "ESTP", "잇팁": "ISTP", "엣프제": "ESFJ", "잇프제": "ISFJ", "엣티제": "ESTJ", "잇티제": "ISTJ"};   // 한글로 쓴 유형 별명
+const types = t => { for (const k in KO) t = t.split(k).join(" " + KO[k] + " "); return [...new Set((t.toUpperCase().match(/[EI][SN][TF][JP]/g) || []))]; };
+// 반응하는 댓글: MBTI 유형이 있거나 아래 키워드가 있을 때만 (2026-10-10 운영자 결정: 그 밖 댓글은 아무것도 안 함)
+const KEY = /mbti|엠비티아이|링크|검사|테스트|궁합|결과|사이트|주소|어디|알려|궁금|디엠|dm|보내|📩/i;
+const wants = t => types(t).length > 0 || KEY.test(t);
 function replyText(text, nick, cid, dm) {
   const f = types(text); let m;
   if (f.length >= 2) m = `${f[0]} × ${f[1]} 조합이네요! 공동 연구 적합도(궁합)는 여기서 → ${SITE.slice(8)}/match.html#${f[0]}-${f[1]}`;
   else if (f.length) m = `${f[0]} ${nick[f[0]] || ""} 연구생이시군요! ${f[0]} 연구 자료(성격·연애·궁합) → ${SITE.slice(8)}/types/${f[0]}.html`;
-  else if (/\?|어떻게|어디서|뭐예요|궁금|알려|검사/.test(text)) m = `무료 MBTI 검사(60문항, 7분)는 프로필 링크 ${SITE.slice(8)} 에서 바로 볼 수 있어요 🙌`;
-  else m = THANKS[[...cid].reduce((a, c) => a + c.charCodeAt(0), 0) % THANKS.length];
+  else m = dm ? "요청하신 링크 보내 드렸어요!" : `무료 검사·퀴즈·궁합은 프로필 링크 ${SITE.slice(8)} 에서 바로 볼 수 있어요 🙌`;
   return m + (dm ? " 📩 DM으로도 링크 보내 드렸어요!" : "");
 }
 function dmText(text, nick) {
@@ -59,7 +58,7 @@ module.exports = async (req, res) => {
     for (const ch of entry.changes || []) {
       if (ch.field !== "comments") continue;
       const v = ch.value || {}, cid = v.id, text = v.text || "", who = (v.from || {}).username || "";
-      if (!cid || who === me) continue;                                    // 내 대댓글은 무시
+      if (!cid || who === me || !wants(text)) continue;                    // 내 대댓글, 유형·키워드 없는 댓글은 건너뜀
       try {
         const c = await g(cid, { fields: "replies{username}" });          // 이미 답했으면 건너뜀(1시간 봇과 겹치지 않게)
         if ((c.replies?.data || []).some(r => r.username === me)) continue;

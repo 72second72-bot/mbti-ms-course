@@ -16,7 +16,7 @@ if any(c.startswith(head) for c in ig.recent_captions(15)): print("이미 올렸
 cap=f"""{head}
 너는 몇 번째 반응이야? 끝까지 보고 댓글로 알려 줘 👇
 
-💬 댓글에 내 유형을 남기면 연구 자료 링크로 답장해 드려요
+💬 댓글에 내 유형이나 '링크'를 남기면 DM으로 연구 자료를 보내 드려요 📩
 👯 찰떡같은 친구 태그하기
 🎓 무료 MBTI 검사는 프로필 링크에서
 

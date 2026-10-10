@@ -21,20 +21,26 @@ THANKS=["댓글 고마워요! 매일 아침 8시에 새 세미나가 열려요. 
         "소중한 의견 감사합니다 📚 친구 유형도 댓글로 알려 주세요!",
         "반가워요 😊 댓글에 내 MBTI를 남기면 연구 자료를 보내 드려요"]
 pick=lambda lst,k: lst[int(hashlib.md5(k.encode()).hexdigest(),16)%len(lst)]
+KO={"엔프피": "ENFP", "인프피": "INFP", "엔프제": "ENFJ", "인프제": "INFJ", "엔팁": "ENTP", "인팁": "INTP", "엔티제": "ENTJ", "인티제": "INTJ", "엣프피": "ESFP", "잇프피": "ISFP", "엣팁": "ESTP", "잇팁": "ISTP", "엣프제": "ESFJ", "잇프제": "ISFJ", "엣티제": "ESTJ", "잇티제": "ISTJ"}   # 한글로 쓴 유형 별명
+def ko(text):
+    for k,v in KO.items(): text=text.replace(k," "+v+" ")
+    return text
+KEY=re.compile(r"mbti|엠비티아이|링크|검사|테스트|궁합|결과|사이트|주소|어디|알려|궁금|디엠|dm|보내|📩",re.I)
+def wants(text):
+    """유형이나 키워드가 있는 댓글에만 반응 (2026-10-10 운영자 결정: 그 밖 댓글은 아무것도 안 함)"""
+    return bool(re.search(r"[EI][SN][TF][JP]",ko(text).upper()) or KEY.search(text))
 def reply_for(text,cid):
-    found=list(dict.fromkeys(re.findall(r"[EI][SN][TF][JP]",text.upper())))
+    found=list(dict.fromkeys(re.findall(r"[EI][SN][TF][JP]",ko(text).upper())))
     if len(found)>=2:
         a,b=found[:2]
         return f"{a} × {b} 조합이네요! 공동 연구 적합도(궁합)는 여기서 → {URL}/match.html#{a}-{b}"
     if found:
         t=found[0]
         return f"{t} {T[t]['nick']} 연구생이시군요! {t} 연구 자료(성격·연애·궁합) → {URL}/types/{t}.html"
-    if "?" in text or any(w in text for w in ["어떻게","어디서","뭐예요","궁금","알려","검사"]):
-        return f"무료 MBTI 검사(60문항, 7분)는 프로필 링크 {URL} 에서 바로 볼 수 있어요 🙌"
-    return pick(THANKS,cid)
+    return f"무료 검사·퀴즈·궁합은 프로필 링크 {URL} 에서 바로 볼 수 있어요 🙌"
 PAGE=SITE.get("fb_page_id","")
 def dm_for(text):
-    found=list(dict.fromkeys(re.findall(r"[EI][SN][TF][JP]",text.upper())))
+    found=list(dict.fromkeys(re.findall(r"[EI][SN][TF][JP]",ko(text).upper())))
     head="안녕하세요! MBTI 석사과정 🎓 댓글 고마워요.\n"
     if len(found)>=2: body=f"{found[0]} × {found[1]} 궁합(케미 그래프·싸움 TOP3) → {SITE['url']}/match.html#{found[0]}-{found[1]}\n"
     elif found: body=f"{found[0]} {T[found[0]]['nick']} 연구 자료(성격·연애·궁합) → {SITE['url']}/types/{found[0]}.html\n"
@@ -53,7 +59,7 @@ for m in media:
     try: cs=ig._get(f"{m['id']}/comments",{"fields":"id,text,username,timestamp,replies{username}","limit":50}).get("data",[])
     except Exception as e: print("댓글 읽기 실패(권한 확인 필요):",e); sys.exit(0)
     for c in cs:
-        if c.get("username")==me: continue
+        if c.get("username")==me or not wants(c.get("text","")): continue
         if datetime.fromisoformat(c["timestamp"].replace("+0000","+00:00"))<since: continue
         if any(r.get("username")==me for r in c.get("replies",{}).get("data",[])): continue
         dm=send_dm(c["id"],c.get("text",""))
