@@ -4,7 +4,16 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import ig
 if not ig.ready(): sys.exit("IG Secrets 없음")
-for m in ig._get(f"{ig.UID}/media", {"fields": "id,caption,timestamp,media_type,permalink,media_url,children{media_url}", "limit": 20})["data"]:
+# 토큰 점검: 종류·권한·만료 (2026-10-10 DM 권한 추가 확인용)
+try:
+    d=ig._get("debug_token",{"input_token":ig.TOK}).get("data",{})
+    print("토큰 종류:",d.get("type"),"| 유효:",d.get("is_valid"),"| 만료:",d.get("expires_at") or "없음")
+    sc=d.get("scopes",[]); print("권한:",", ".join(sc))
+    for need in ("instagram_manage_messages","pages_messaging","instagram_manage_comments","instagram_content_publish"):
+        print(" ",need,"✅" if need in sc else "❌ 없음")
+except Exception as e: print("토큰 점검 실패:",e)
+print("계정:",ig._get(ig.UID,{"fields":"username"}).get("username"))
+for m in ig._get(f"{ig.UID}/media", {"fields": "id,caption,timestamp,media_type,permalink,media_url,children{media_url}", "limit": 5})["data"]:
     print("●", m["timestamp"], m.get("media_type"), m.get("permalink"))
     print("  ", (m.get("caption") or "").split("\n")[0][:80])
     for c in (m.get("children") or {}).get("data", [])[:3]: print("   IMG", c.get("media_url"))
