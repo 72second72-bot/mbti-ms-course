@@ -33,10 +33,11 @@ export function chrome(){
   const path=location.pathname.replace(/index\.html$/,"");
   const top=document.createElement("header"); top.className="top";
   top.innerHTML=`<div class="wrap"><a class="logo" href="/">${ic("cap")}${SITE.name}<small>M.S. in Personality</small></a><nav class="menu">${
-    MENU.map(([h,t])=>`<a href="${h}"${(h==="/"?path==="/":path.startsWith(h.replace(/\.html$/,""))||(h==="/games.html"&&GAMES.includes(path)))?' aria-current="page"':""}>${t}</a>`).join("")}</nav></div>`;
+    MENU.map(([h,t])=>`<a href="${h}"${(h==="/"?path==="/":path.startsWith(h.replace(/\.html$/,""))||(h==="/games.html"&&GAMES.includes(path)))?' aria-current="page"':""}>${t}</a>`).join("")}</nav><a class="igbtn" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener" aria-label="인스타그램 @${SITE.insta}" title="인스타그램 @${SITE.insta}">${ic("insta")}</a></div>`;
   document.body.prepend(top);
   const f=document.createElement("footer");
   f.innerHTML=`<div class="wrap">
+    <a class="igcard" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener"><span class="igi">${ic("insta")}</span><span><b>@${SITE.insta}</b><small>매일 세미나 · 밸런스 토론 · 릴스</small></span><span class="igf">팔로우</span></a>
     <div>${SITE.name}은 재미로 보는 성격 유형 검사 사이트예요. 공식 MBTI® 검사가 아니며, 결과는 참고용입니다. MBTI는 The Myers-Briggs Company의 등록상표입니다.</div>
     <div style="margin-top:6px">답 하나하나는 서버로 보내지 않고, 결과 유형 같은 익명 통계만 남아요. <a href="/privacy.html">개인정보처리방침</a> · 인스타그램 <a href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener">@${SITE.insta}</a></div>
     <div class="theme-seg" role="radiogroup" aria-label="화면 테마">${[["light","밝게"],["dark","어둡게"],["system","시스템"]].map(([v,t])=>`<label><input type="radio" name="theme" value="${v}"><span>${t}</span></label>`).join("")}</div>

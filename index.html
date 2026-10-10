@@ -70,7 +70,7 @@ else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light
   <div id="types"></div>
 </main>
 <script type="module">
-import {TYPES,GROUPS,group,data,esc,myType,bub} from "/js/common.js";
+import {TYPES,GROUPS,group,data,esc,myType,setMyType,bub} from "/js/common.js";
 document.getElementById("games").innerHTML=[["quote","b","/guess.html","실습 01","상황 퀴즈: 이 반응, 누구일까?","구체적인 상황 속 반응을 보고 유형 맞히기. 글자별 해설까지"],
  ["book","v","/dayquest.html","실습 02","석사과정 하루 생존기","12번의 선택으로 사는 대학원생의 하루, 생존 칭호와 논문 제목 발급"],
  ["spark","o","/speed.html","실습 03","스피드 감별","5초 안에 E/I·S/N·T/F·J/P 고르기, 감별 속도 등급"],
@@ -79,8 +79,30 @@ document.getElementById("games").innerHTML=[["quote","b","/guess.html","실습 0
  ["calendar","y","/today/","세미나","오늘의 MBTI","매일 바뀌는 상황별 16유형 반응 기록"]]
   .map(([i,c,h,no,t,d])=>`<a class="game" href="${h}">${bub(i,c)}<div><div class="no">${no}</div><b>${t}</b><span>${d}</span></div></a>`).join("");
 const T=await data("types");
-const m=myType();
-if(m&&T[m]) document.getElementById("mine").innerHTML=`지난번 심사 결과: <a href="/types/${m}.html"><b>${m}</b> ${esc(T[m].nick)}</a>`;
+// 내 유형: 지난 결과를 보여 주고, 직접 바꾸거나 지울 수 있음 (브라우저에만 저장)
+const mine=document.getElementById("mine"), AX=[["E","I"],["S","N"],["T","F"],["J","P"]];
+function showMine(){
+  const m=myType();
+  mine.innerHTML=m&&T[m]
+    ?`내 유형: <a href="/types/${m}.html"><b>${m}</b> ${esc(T[m].nick)}</a> <button class="linkbtn" id="mEdit">바꾸기</button>`
+    :`이미 내 유형을 안다면 <button class="linkbtn" id="mEdit">내 유형 저장하기</button>`;
+  document.getElementById("mEdit").onclick=editMine;
+}
+function editMine(){
+  let cur=(myType()&&T[myType()]?myType():"ENFP").split("");
+  const draw=()=>{const t=cur.join("");
+    mine.innerHTML=`<div class="mypick"><div class="mp-h">내 유형 고르기</div>
+      <div class="mp-ax">${AX.map((p,i)=>`<div class="seg">${p.map(l=>`<button data-i="${i}" data-l="${l}"${cur[i]===l?' class="on"':""}>${l}</button>`).join("")}</div>`).join("")}</div>
+      <div class="mp-now"><b>${t}</b> ${esc(T[t].nick)}</div>
+      <div class="mp-act"><button class="btn sm" id="mSave">저장</button><button class="btn sm ghost" id="mCancel">취소</button>${myType()?'<button class="linkbtn" id="mDel">기록 지우기</button>':""}</div></div>`;
+    mine.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{cur[+b.dataset.i]=b.dataset.l;draw();});
+    document.getElementById("mSave").onclick=()=>{setMyType(t);showMine();};
+    document.getElementById("mCancel").onclick=showMine;
+    const d=document.getElementById("mDel"); if(d) d.onclick=()=>{try{localStorage.removeItem("myType")}catch(e){} showMine();};
+  };
+  draw();
+}
+showMine();
 document.getElementById("types").innerHTML=Object.entries(GROUPS).map(([g,name])=>
   `<div class="grouphead g-${g}"><b>${name}</b><span class="muted small">${g}</span></div><div class="grid4">${
   TYPES.filter(t=>group(t)===g).map(t=>`<a class="tile g-${g}" href="/types/${t}.html"><div class="ty"><span>${t}</span></div><div class="nk">${esc(T[t].nick)}</div></a>`).join("")}</div>`).join("");

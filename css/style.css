@@ -401,3 +401,25 @@ h2[id]{scroll-margin-top:70px}
 .dres{margin:16px 0 4px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:6px;font-size:15px;color:var(--sub)}
 .dres b{color:var(--ink)}
 @media (min-width:640px){.debate{grid-template-columns:1fr auto 1fr;align-items:stretch}.debate .vsb{align-self:center;margin:0 -14px}}
+/* 인스타 바로가기 (2026-10-10): 머리글 오른쪽 아이콘 + 바닥글 카드 */
+.igbtn{flex:none;display:grid;place-items:center;width:36px;height:36px;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);background:var(--hl-p);text-decoration:none}
+.igbtn .ic{width:20px;height:20px}
+@media (max-width:600px){.top .wrap{position:relative}.igbtn{position:absolute;right:16px;top:9px;width:34px;height:34px}}
+.igcard{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--hl-p)}
+.igcard .igi{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--hl-p)}
+.igcard .igi .ic{width:24px;height:24px}
+.igcard b{display:block;font-size:15.5px}
+.igcard small{display:block;font-size:12.5px;color:var(--sub)}
+.igcard .igf{margin-left:auto;flex:none;padding:7px 14px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px}
+/* 홈 '내 유형' 바꾸기 (2026-10-10): 네 글자를 하나씩 골라 저장 */
+.mine .linkbtn{font-size:14px;color:var(--ink);font-weight:700}
+.mypick{margin-top:4px;padding:14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);max-width:360px}
+.mypick .mp-h{font-weight:800;font-size:14px;color:var(--sub);margin-bottom:8px}
+.mypick .mp-ax{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mypick .seg{display:flex;flex-direction:column;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.mypick .seg button{font:inherit;font-weight:900;font-size:18px;padding:6px 0;border:0;background:var(--paper);color:var(--sub);cursor:pointer}
+.mypick .seg button+button{border-top:1.5px solid var(--line)}
+.mypick .seg button.on{background:var(--hl-y);color:#191917}
+.mypick .mp-now{margin:10px 0 10px;font-size:15px}
+.mypick .mp-now{color:var(--ink)} .mypick .mp-now b{font-size:20px;background:linear-gradient(transparent 58%,var(--hl-m) 58%);padding:0 2px}
+.mypick .mp-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
