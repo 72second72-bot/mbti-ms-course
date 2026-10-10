@@ -15,7 +15,7 @@ if "error" in s: print(s)
 a=get(f"https://graph.facebook.com/v26.0/{APP}?fields=name&access_token={APP}|{SEC}"); print("앱:",a)
 print("== 2. 최근 댓글 ==")
 me=ig._get(ig.UID,{"fields":"username"}).get("username")
-for m in ig._get(f"{ig.UID}/media",{"fields":"id,caption","limit":8})["data"]:
+for m in ig._get(f"{ig.UID}/media",{"fields":"id,caption","limit":40})["data"]:
     for c in ig._get(f"{m['id']}/comments",{"fields":"id,text,username,timestamp,replies{username,text}","limit":10}).get("data",[]):
         rep=[r for r in c.get("replies",{}).get("data",[]) if r.get("username")==me]
         print(c["timestamp"][:16],c.get("username"),repr(c.get("text"))[:30],"→ 답글 있음" if rep else "→ 답글 없음","|",(m.get("caption") or "")[:20].replace("\n"," "))
