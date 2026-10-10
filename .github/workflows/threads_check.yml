@@ -1,0 +1,11 @@
+# 수동 실행: 쓰레드 토큰 확인(읽기만)
+name: 쓰레드 토큰 확인
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: python3 tools/threads_check.py
