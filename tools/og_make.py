@@ -3,7 +3,7 @@
 import os, sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
-from build_daily import font, center, para, stamp, icon, art, HL, GHL, PAPER, CARD, INK, SUB, MARK, GC
+from build_daily import font, center, para, stamp, icon, art, HL, GHL, PAPER, CARD, INK, SUB, MARK, GC, LINE
 from PIL import Image, ImageDraw
 T=load("types")
 def base():
@@ -12,13 +12,30 @@ def base():
     dr.rectangle((60,100,1140,104),fill=INK)
     return im,dr
 def og_site():
+    """사이트 대표 미리보기 (2026-10-10 A안: 검사보다 게임·궁합을 앞세움) — 왼쪽 질문 문구, 오른쪽 상황 퀴즈 화면 느낌 카드"""
     im,dr=base()
-    dr.text((60,150),"당신의 유형을",font=font("ExtraBold",92),fill=INK)
-    f=font("ExtraBold",92); w=dr.textlength("심사",font=f)
-    dr.rectangle((54,262+56,66+w,262+104),fill=HL["p"])
-    dr.text((60,262),"심사",font=f,fill=INK); dr.text((70+w,262),"해 드립니다",font=f,fill=INK)
-    dr.text((60,420),"무료 MBTI 검사 60문항 · 16유형 풀이 · 궁합 · 게임",font=font("Bold",36),fill=SUB)
-    art(im,790,150,360); stamp(im,1060,470,80,["무료","검사"],32)
+    f=font("ExtraBold",84)
+    dr.text((60,150),"이 반응,",font=f,fill=INK)
+    w=dr.textlength("무슨 유형",font=f)
+    dr.rectangle((54,250+50,66+w,250+96),fill=HL["y"])
+    dr.text((60,250),"무슨 유형",font=f,fill=INK); dr.text((76+w,250),"일까?",font=f,fill=INK)
+    dr.text((60,400),"상황 퀴즈 · 밸런스 게임 · 궁합",font=font("Bold",36),fill=SUB)
+    x=60
+    for t,c in (("16유형 연구 자료","v"),("케미 그래프","m"),("싸움 TOP3","p")):
+        tw=dr.textlength(t,font=font("Bold",26)); dr.rectangle((x,470,x+tw+28,516),fill=HL[c]); dr.text((x+14,477),t,font=font("Bold",26),fill=INK); x+=tw+40
+    # 오른쪽: 상황 퀴즈 카드 (사이트 문제 카드처럼 노란 그림자)
+    X0,Y0,X1,Y1=700,140,1140,560
+    dr.rectangle((X0+12,Y0+12,X1+12,Y1+12),fill=HL["y"]); dr.rectangle((X0,Y0,X1,Y1),fill=CARD,outline=INK,width=3)
+    dr.text((X0+30,Y0+28),"실습 01 · 상황 퀴즈  Q.3",font=font("Bold",22),fill=SUB)
+    for i,l in enumerate(("친구가 '나 오늘 좀 우울해'","보내자마자 전화부터 건다")):
+        dr.text((X0+30,Y0+70+i*44),l,font=font("ExtraBold",30),fill=INK)
+    opts=(("ENFP","m",True),("ISTJ",None,False),("INTP",None,False),("ESFJ",None,False))
+    for k,(t,c,on) in enumerate(opts):
+        bx=X0+30+(k%2)*196; by=Y0+186+(k//2)*84
+        dr.rectangle((bx,by,bx+182,by+68),fill=HL[c] if on else CARD,outline=INK if on else LINE,width=3 if on else 2)
+        center(dr,t,(bx+91,by+34),font("ExtraBold",34),INK) if False else dr.text((bx+91,by+34),t,font=font("ExtraBold",34),fill=INK,anchor="mm")
+    dr.text((X0+30,Y1-52),"정답률 63% · 10문제",font=font("Bold",22),fill=SUB)
+    stamp(im,1078,528,56,["정답!"],28)
     im.save(os.path.join(ROOT,"og.png"))
 def og_type(t):
     d=T[t]; im,dr=base()
