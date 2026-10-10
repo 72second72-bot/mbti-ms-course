@@ -1,27 +1,24 @@
 {
- "_설명": "16유형·궁합 대개편 소개 카드뉴스 10장 (게시물만) + 한도 때문에 못 올린 '첫 학기 개강' 스토리 5장",
+ "_설명": "고정 3장 v4 (검정 배경, 2026-10-10)",
  "posts": [
   {
    "images": [
-    "share/upgrade1/u1.jpg",
-    "share/upgrade1/u2.jpg",
-    "share/upgrade1/u3.jpg",
-    "share/upgrade1/u4.jpg",
-    "share/upgrade1/u5.jpg",
-    "share/upgrade1/u6.jpg",
-    "share/upgrade1/u7.jpg",
-    "share/upgrade1/u8.jpg",
-    "share/upgrade1/u9.jpg",
-    "share/upgrade1/u10.jpg"
+    "share/pin4/dark_3.jpg"
    ],
-   "caption": "📚 MBTI 석사과정 연구 자료 대개편!\n16유형 풀이와 궁합 심사가 2.5배 두꺼워졌어요. 넘겨서 실제 화면을 확인해 보세요 👉\n\n📊 그림 1. 능력치 레이더 (사교력·계획력·공감력·논리력·창의력·실행력)\n🧠 그림 2. 인지 기능 순서 (주기능 → 열등 기능)\n💘 연애 상세: 좋아할 때 신호 · 이상적인 데이트 · 싸울 때 · 연애하는 법\n💼 일 상세 · 🏠 일상 스타일(돈·공부·SNS·여행) · ⏰ 하루 시간표\n💬 이렇게 말해 주세요 (하면 좋은 말 / 피하면 좋은 말)\n💞 궁합: 연인·친구·동료 선택 · 케미 그래프 6축 · 커플 이름 · 싸움 TOP3 · 16×16 궁합표\n\n👇 내 유형 연구 자료는 프로필 링크에서 (무료)\n💬 댓글에 내 유형을 남기면 연구 자료 링크로 답장해 드려요\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #MBTI궁합 #일상공감 #심리테스트 #공감 #MBTI과몰입 #ENFJ #INTP #INFP #MBTI유형별특징 #MBTI연애"
+   "caption": "📌 커리큘럼 | MBTI 석사과정 수강 과목 📚\n⚖️ 토론: 밸런스 게임 A vs B\n🕵️ 퀴즈: 상황 보고 MBTI 맞히기\n💞 궁합: 케미 그래프 · 싸움 TOP3\n📝 자격시험: 무료 MBTI 검사 60문항\n📅 세미나: 매일 아침 8시 유형별 반응\n👇 전부 무료! 프로필 링크에서 입학하세요\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #커리큘럼 #MBTI궁합 #MBTI짤 #엠비티아이 #공감글 #ENFJ #ISFP #ESTJ"
+  },
+  {
+   "images": [
+    "share/pin4/dark_2.jpg"
+   ],
+   "caption": "📌 실제 화면 | 퀴즈·궁합·검사 미리보기 📱\n검사를 마치면 내 유형이 논문 표지처럼 나오고, 능력치 그래프·궁합·게임까지 바로 즐길 수 있어요.\n👇 프로필 링크에서 무료로\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #실제화면 #성격테스트 #MBTI특징 #유형별반응 #MBTI테스트 #ENFJ #ISFP #ESTJ"
+  },
+  {
+   "images": [
+    "share/pin4/dark_1.jpg"
+   ],
+   "caption": "📌 MBTI 석사과정 🎓 과몰입러를 위한 가상의 대학원\n등록금 0원 · 가입 없음 · 졸업 시험 없음\n💬 댓글에 내 유형을 남기면 연구 자료 링크로 답장해 드려요\n팔로우하면 매일 아침 세미나 자동 수강 📅\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #유형별반응 #MBTI테스트 #일상공감 #심리테스트 #ESTP #ENTJ #INFP"
   }
  ],
- "stories": [
-  "share/kickoff/s1.jpg",
-  "share/kickoff/s2.jpg",
-  "share/kickoff/s3.jpg",
-  "share/kickoff/s4.jpg",
-  "share/kickoff/s5.jpg"
- ]
+ "stories": []
 }
