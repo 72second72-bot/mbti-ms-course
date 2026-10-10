@@ -1,0 +1,26 @@
+# 쓰레드 자동 게시: 한국 09:00 토론, 19:00 오늘의 세미나 (예약이 늦거나 빠질 때 대비해 한 번 더, 이미 올렸으면 건너뜀)
+name: 쓰레드 게시
+on:
+  schedule:
+    - cron: "0 0 * * *"     # 09:00 토론
+    - cron: "0 2 * * *"     # 11:00 (빠질 때 대비)
+    - cron: "0 10 * * *"    # 19:00 세미나
+    - cron: "0 12 * * *"    # 21:00 (빠질 때 대비)
+  workflow_dispatch:
+    inputs:
+      mode: { description: "morning / evening", default: "morning" }
+      dry: { description: "true면 올리지 않고 글만 보기", default: "false" }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - env:
+          PYTHONUNBUFFERED: "1"
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then M="${{ inputs.mode }}"; D="${{ inputs.dry == 'true' && '--dry' || '' }}";
+          else H=$(TZ=Asia/Seoul date +%H); if [ "$H" -lt 15 ]; then M=morning; else M=evening; fi; D=""; fi
+          python tools/threads.py $M $D

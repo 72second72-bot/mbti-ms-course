@@ -17,3 +17,9 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python tools/reply_comments.py
+      - name: 쓰레드 답글
+        continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: "1"
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: python tools/threads.py reply

@@ -1,0 +1,14 @@
+# 수동 1회: 실시간 댓글 웹훅을 위해 페이지를 앱에 구독
+name: 인스타 실시간 연결
+on: workflow_dispatch
+jobs:
+  sub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python tools/ig_subscribe.py
