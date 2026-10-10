@@ -198,7 +198,7 @@ mark.c,.cover .nk mark{background:linear-gradient(transparent 52%,var(--hl,var(-
 .game .bub{margin-top:2px}
 .hero{display:grid;grid-template-columns:1fr 240px;gap:10px;align-items:center}
 .hero .art{width:100%;height:auto}
-@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .art{width:250px;order:-1;margin:0 0 -4px -8px}}
+@media (max-width:640px){.hero{grid-template-columns:1fr;padding:10px 0 4px;gap:0}.hero .art{width:220px;order:-1;margin:0 0 6px -8px}}
 .art .f-y{fill:var(--hl-y)} .art .f-p{fill:var(--hl-p)} .art .f-m{fill:var(--hl-m)} .art .f-b{fill:var(--hl-b)} .art .f-v{fill:var(--hl-v)} .art .f-o{fill:var(--hl-o)}
 .art .s{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .art .k{fill:var(--paper);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
@@ -383,3 +383,21 @@ h2[id]{scroll-margin-top:70px}
 .btn.two small{font-size:12.5px;font-weight:600;opacity:.75;white-space:nowrap}
 .hero p.knowme a{white-space:nowrap}
 @media (max-width:640px){.hero .row .btn{flex:1 1 0;padding:11px 8px}}
+/* 오늘의 세미나 토론 (2026-10-10): A 노랑·B 분홍 카드 + 빨간 VS 도장, 고르면 성향 안내 */
+.debate{display:grid;grid-template-columns:1fr;gap:0;margin:14px 0 6px;position:relative}
+.debate button{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;
+  padding:22px 18px;min-height:104px;border:2px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,opacity .2s}
+.debate .dA{background:color-mix(in srgb,var(--hl-y) 55%,var(--paper))}
+.debate .dB{background:color-mix(in srgb,var(--hl-p) 55%,var(--paper))}
+.debate .lt{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:20px}
+.debate .tx{font-size:19px;font-weight:800;line-height:1.4}
+.debate .ok{position:absolute;right:12px;top:-12px;padding:3px 10px;border:2.5px solid #C8382B;color:#C8382B;background:var(--paper);font-weight:900;font-size:14px;transform:rotate(8deg);border-radius:4px;display:none}
+.debate .vsb{justify-self:center;width:58px;height:58px;margin:-12px 0;z-index:1;border-radius:50%;border:3px solid #C8382B;color:#C8382B;background:var(--paper);
+  display:grid;place-items:center;font-weight:900;font-size:20px;letter-spacing:.02em;transform:rotate(-10deg);box-shadow:0 0 0 4px var(--bg)}
+.debate.picked button:not(.on){opacity:.45}
+.debate button.on{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.debate button.on.dA{background:var(--hl-y)} .debate button.on.dB{background:var(--hl-p)}
+.debate button.on .ok{display:block}
+.dres{margin:16px 0 4px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:6px;font-size:15px;color:var(--sub)}
+.dres b{color:var(--ink)}
+@media (min-width:640px){.debate{grid-template-columns:1fr auto 1fr;align-items:stretch}.debate .vsb{align-self:center;margin:0 -14px}}

@@ -27,11 +27,24 @@ else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light
   <h1 style="margin:6px 0 10px">길 잃었을 때 유형별 반응</h1>
   <p class="muted">지도 앱도 소용없는 그 순간</p><p class="caption">표 1. 16유형의 길 잃었을 때 유형별 반응</p><table class="tbl"><tr><th>유형</th><th>관찰된 반응</th></tr><tr class="g-SJ"><td class="ty">ISTJ</td><td><b>왔던 길로 돌아감</b><span>확실한 지점까지 되돌아가서 다시 시작한다</span></td></tr><tr class="g-SJ"><td class="ty">ISFJ</td><td><b>일행한테 미안해함</b><span>내가 길을 잘못 안내했나 계속 신경 쓴다</span></td></tr><tr class="g-NF"><td class="ty">INFJ</td><td><b>이것도 운명인가</b><span>낯선 골목에서 의미 있는 무언가를 찾는다</span></td></tr><tr class="g-NT"><td class="ty">INTJ</td><td><b>지도 다시 분석 중</b><span>방향과 거리를 계산해 최단 경로를 찾는다</span></td></tr><tr class="g-SP"><td class="ty">ISTP</td><td><b>감으로 그냥 걸음</b><span>직감을 믿고 걷다 보면 어떻게든 도착한다</span></td></tr><tr class="g-SP"><td class="ty">ISFP</td><td><b>여기 예쁘다 찰칵</b><span>길 잃은 김에 골목 사진을 찍으며 즐긴다</span></td></tr><tr class="g-NF"><td class="ty">INFP</td><td><b>모험이라 생각하자</b><span>길 잃은 상황을 작은 모험으로 바꿔 상상한다</span></td></tr><tr class="g-NT"><td class="ty">INTP</td><td><b>지도 앱 오류 분석</b><span>왜 위치가 틀렸는지 원인을 궁금해한다</span></td></tr><tr class="g-SP"><td class="ty">ESTP</td><td><b>일단 직진!</b><span>고민할 시간에 일단 움직이면서 길을 찾아낸다</span></td></tr><tr class="g-SP"><td class="ty">ESFP</td><td><b>저기요 길 좀요!</b><span>지나가는 사람에게 밝게 길을 물어본다</span></td></tr><tr class="g-NF"><td class="ty">ENFP</td><td><b>오 여기 맛집 같은데</b><span>길 찾다가 새로운 가게에 빠져 버린다</span></td></tr><tr class="g-NT"><td class="ty">ENTP</td><td><b>지름길 같은데?</b><span>새 길을 개척하다 더 멀리 돌아가게 된다</span></td></tr><tr class="g-SJ"><td class="ty">ESTJ</td><td><b>누가 길 안내했어?</b><span>길을 잃은 원인부터 짚고 다시 정리한다</span></td></tr><tr class="g-SJ"><td class="ty">ESFJ</td><td><b>다들 괜찮아?</b><span>일행이 지쳤는지 먼저 챙기며 쉬어 가자 한다</span></td></tr><tr class="g-NF"><td class="ty">ENFJ</td><td><b>내가 물어보고 올게</b><span>일행을 안심시키고 대표로 길을 묻는다</span></td></tr><tr class="g-NT"><td class="ty">ENTJ</td><td><b>택시 부르자</b><span>시간 낭비를 막기 위해 바로 해결책을 쓴다</span></td></tr></table>
   <h2><span class="n hl-p">토론</span>오늘의 토론 주제 No.1</h2>
-  <div class="bal" style="margin:10px 0"><button disabled><b>A</b>친구 열 명과 밤새 노는 파티</button><div class="or">VS</div><button disabled><b>B</b>혼자 보는 좋아하는 영화 세 편</button></div>
+  <div class="debate" data-axis="EI" data-a="E">
+    <button class="dA" data-k="a"><span class="lt">A</span><span class="tx">친구 열 명과 밤새 노는 파티</span><span class="ok">선택</span></button>
+    <div class="vsb">VS</div>
+    <button class="dB" data-k="b"><span class="lt">B</span><span class="tx">혼자 보는 좋아하는 영화 세 편</span><span class="ok">선택</span></button>
+  </div>
+  <p class="dres" id="dres">둘 중 하나를 골라 보세요. 고르면 어느 쪽 성향인지 알려 드려요.</p>
   <p class="muted small">더 해 보고 싶다면 <a href="/balance.html">밸런스 게임 16문제</a>로!</p>
   <div class="share"><a class="btn sm" href="/test.html">내 유형 검사</a><a class="btn sm ghost" href="/match.html">궁합 보기</a></div>
   <p class="muted small">매일 아침 새 이야기가 올라와요. 인스타그램 <a href="https://www.instagram.com/mbti_ms.course/">@mbti_ms.course</a></p>
 </main>
-<script type="module">import "/js/common.js";</script>
+<script type="module">import "/js/common.js";</script><script>
+(()=>{const d=document.querySelector(".debate");if(!d)return;
+const N={E:"외향 E",I:"내향 I",S:"감각 S",N:"직관 N",T:"사고 T",F:"감정 F",J:"판단 J",P:"인식 P"};
+const ax=d.dataset.axis,a=d.dataset.a,b=ax.replace(a,"");
+d.querySelectorAll("button").forEach(x=>x.onclick=()=>{
+ d.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));d.classList.add("picked");
+ const p=x.dataset.k==="a"?a:b;
+ document.getElementById("dres").innerHTML=`<b>${x.dataset.k.toUpperCase()}</b>를 골랐다면 <mark class="c hl-y">${N[p]}</mark> 쪽 연구생! 이 토론은 ${ax[0]}/${ax[1]}를 가르는 주제예요.`;});})();
+</script>
 </body>
 </html>

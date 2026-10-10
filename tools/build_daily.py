@@ -240,12 +240,26 @@ def web(d,kind,val,bal,balno):
   <h1 style="margin:6px 0 10px">{esc(title)}</h1>
   {main}
   <h2><span class="n hl-p">토론</span>오늘의 토론 주제 No.{balno}</h2>
-  <div class="bal" style="margin:10px 0"><button disabled><b>A</b>{esc(bal["a"])}</button><div class="or">VS</div><button disabled><b>B</b>{esc(bal["b"])}</button></div>
+  <div class="debate" data-axis="{bal["axis"]}" data-a="{bal["a_pole"]}">
+    <button class="dA" data-k="a"><span class="lt">A</span><span class="tx">{esc(bal["a"])}</span><span class="ok">선택</span></button>
+    <div class="vsb">VS</div>
+    <button class="dB" data-k="b"><span class="lt">B</span><span class="tx">{esc(bal["b"])}</span><span class="ok">선택</span></button>
+  </div>
+  <p class="dres" id="dres">둘 중 하나를 골라 보세요. 고르면 어느 쪽 성향인지 알려 드려요.</p>
   <p class="muted small">더 해 보고 싶다면 <a href="/balance.html">밸런스 게임 16문제</a>로!</p>
   <div class="share"><a class="btn sm" href="/test.html">내 유형 검사</a><a class="btn sm ghost" href="/match.html">궁합 보기</a></div>
   <p class="muted small">매일 아침 새 이야기가 올라와요. 인스타그램 <a href="https://www.instagram.com/{SITE["insta"]}/">@{SITE["insta"]}</a></p>
 </main>'''
-    return page(f'{title} - 오늘의 MBTI {ds} | {SITE["name"]}',f'{ds} 오늘의 MBTI: {title}. {desc}',"today/index.html",body), title
+    script="""<script>
+(()=>{const d=document.querySelector(".debate");if(!d)return;
+const N={E:"외향 E",I:"내향 I",S:"감각 S",N:"직관 N",T:"사고 T",F:"감정 F",J:"판단 J",P:"인식 P"};
+const ax=d.dataset.axis,a=d.dataset.a,b=ax.replace(a,"");
+d.querySelectorAll("button").forEach(x=>x.onclick=()=>{
+ d.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));d.classList.add("picked");
+ const p=x.dataset.k==="a"?a:b;
+ document.getElementById("dres").innerHTML=`<b>${x.dataset.k.toUpperCase()}</b>를 골랐다면 <mark class="c hl-y">${N[p]}</mark> 쪽 연구생! 이 토론은 ${ax[0]}/${ax[1]}를 가르는 주제예요.`;});})();
+</script>"""
+    return page(f'{title} - 오늘의 MBTI {ds} | {SITE["name"]}',f'{ds} 오늘의 MBTI: {title}. {desc}',"today/index.html",body,script), title
 
 BASE_TAGS=["#MBTI","#MBTI공감","#MBTI유형","#MBTI밈","#성격유형","#MBTI검사","#"+SITE["name"].replace(" ","")]
 POOL_TAGS=["#엠비티아이","#MBTI테스트","#MBTI궁합","#MBTI특징","#공감","#공감글","#일상공감","#MBTI짤","#유형별반응","#MBTI과몰입","#성격테스트","#심리테스트"]
