@@ -1,0 +1,17 @@
+# 수동 1회: 실시간 댓글 웹훅에 필요한 값을 Vercel에 넣고 다시 배포
+name: Vercel 설정 넣기
+on: workflow_dispatch
+jobs:
+  env:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          IG_VERIFY_TOKEN: mbti-e0646ade650d5ec9
+        run: python tools/vercel_env.py
