@@ -50,7 +50,7 @@ mark{background:linear-gradient(transparent 52%,var(--mark) 52%);color:inherit;p
 /* 버튼·상자 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--ink);cursor:pointer;font:inherit;font-weight:800;font-size:16.5px;
   color:var(--bg);background:var(--ink);padding:13px 24px;border-radius:6px;text-decoration:none}
-.btn:hover{opacity:.88}
+@media (hover:hover){.btn:hover{opacity:.88}}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.sm{font-size:15px;padding:9px 15px}
@@ -79,14 +79,14 @@ ol.refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:var
 .notice .stamp{flex:none}
 .mine{margin-top:14px;font-size:15px}
 .game{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
-.game:hover{border-color:var(--ink)}
+@media (hover:hover){.game:hover{border-color:var(--ink)}}
 .game .no{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:.06em}
 .game b{display:block;font-size:17.5px;margin-top:2px}
 .game span{color:var(--sub);font-size:14.5px}
 
 /* 유형 타일 */
 .tile{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;position:relative}
-.tile:hover{border-color:var(--ink)}
+@media (hover:hover){.tile:hover{border-color:var(--ink)}}
 .tile .ty{font-weight:900;font-size:20px;letter-spacing:.02em}
 .tile .ty::before{content:"";display:inline-block;width:9px;height:9px;background:var(--g);margin-right:7px;vertical-align:3px}
 .tile .nk{font-size:13.5px;color:var(--sub)}
@@ -101,7 +101,7 @@ ol.refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:var
 .qtext{font-size:clamp(21px,4.6vw,27px);font-weight:800;line-height:1.45;min-height:3.2em;margin:36px 0 28px;text-align:center}
 .scale{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2.2vw,16px)}
 .scale button{border-radius:50%;border:2px solid var(--ink);background:var(--paper);cursor:pointer;padding:0;flex:none;transition:transform .1s}
-.scale button:hover{transform:scale(1.08)}
+@media (hover:hover){.scale button:hover{transform:scale(1.08)}}
 .scale button.on{background:var(--ink)}
 .scalelab{display:flex;justify-content:space-between;max-width:400px;margin:10px auto 0;font-size:14px;font-weight:700;color:var(--sub)}
 .qnav{display:flex;justify-content:space-between;margin-top:30px}
@@ -125,7 +125,7 @@ ol.refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:var
 .caption{font-size:13.5px;color:var(--sub);margin:0 0 10px;font-weight:700}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pairs a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:9px 12px;font-weight:800}
-.pairs a:hover{border-color:var(--ink)}
+@media (hover:hover){.pairs a:hover{border-color:var(--ink)}}
 .share{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;font-weight:700;font-size:15px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
@@ -143,7 +143,7 @@ ol.refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:var
 
 /* 게임 */
 .opt{display:block;width:100%;text-align:left;font:inherit;font-size:17px;font-weight:800;padding:14px 18px;border-radius:6px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;margin:8px 0}
-.opt:hover{border-color:var(--ink)}
+@media (hover:hover){.opt:hover{border-color:var(--ink)}}
 .opt.right{border-color:var(--ok);box-shadow:inset 5px 0 0 var(--ok)}
 .opt.wrong{border-color:var(--bad);box-shadow:inset 5px 0 0 var(--bad);color:var(--sub)}
 .quote{font-size:clamp(21px,4.6vw,26px);font-weight:800;margin:26px 0 18px;line-height:1.5;border-left:4px solid var(--ink);padding:4px 0 4px 18px}
@@ -151,7 +151,7 @@ ol.refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:var
 .bal{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:24px 0}
 .bal button{font:inherit;font-size:18px;font-weight:800;padding:24px 16px;border-radius:6px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:130px;text-align:left}
 .bal button b{display:block;font-size:13px;color:var(--sub);margin-bottom:6px;letter-spacing:.06em}
-.bal button:hover:not(:disabled){border-color:var(--ink)}
+@media (hover:hover){.bal button:hover:not(:disabled){border-color:var(--ink)}}
 .bal .or{align-self:center;font-weight:900;font-size:14px;color:var(--sub)}
 @media (max-width:520px){.bal{grid-template-columns:1fr}.bal .or{text-align:center}}
 .result-big{text-align:center;padding:30px 0 10px}
@@ -182,7 +182,7 @@ footer a{color:var(--sub)}
 .sharegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .sbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;font-weight:800;font-size:14px;color:var(--ink);text-decoration:none;
   background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:12px 4px 10px;cursor:pointer;transition:transform .1s,border-color .1s}
-.sbtn:hover{border-color:var(--ink);transform:translateY(-2px)}
+@media (hover:hover){.sbtn:hover{border-color:var(--ink);transform:translateY(-2px)}}
 .sbtn:active{transform:translateY(0)}
 .sbtn:disabled{opacity:.6}
 
@@ -262,7 +262,7 @@ u.ul{text-decoration:none;background:linear-gradient(transparent 62%,var(--hl,va
 .pick2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt2{font:inherit;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);padding:14px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .opt2 b{font-size:34px;line-height:1.1} .opt2 span{font-size:14px;color:var(--sub);font-weight:700}
-.opt2:hover{background:var(--hl)}
+@media (hover:hover){.opt2:hover{background:var(--hl)}}
 .opt2.right{background:var(--hl-m);box-shadow:inset 0 0 0 3px var(--ok)} .opt2.wrong{background:var(--hl-p);opacity:.75}
 .breaktime .stamp{margin:10px auto}
 .thesis{margin:18px auto 0;max-width:30em;padding:12px 14px;border:1.5px dashed var(--ink);border-radius:6px;background:var(--bg);font-size:14.5px;color:var(--sub)}
@@ -293,7 +293,7 @@ ul.letters .miss{font-size:12.5px;font-weight:800;color:var(--bad);border:1px so
 .kpi .bub{width:34px;height:34px;margin-bottom:6px}.kpi .bub .ic{width:20px;height:20px}
 .kpi span{font-size:13.5px;font-weight:800;color:var(--sub)} .kpi b{font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums} .kpi small{font-size:12.5px;color:var(--sub);line-height:1.4}
 .chart{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 12px 6px}
-.chart .hit:hover+rect{opacity:.7}
+@media (hover:hover){.chart .hit:hover+rect{opacity:.7}}
 .chart .axis{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 .tgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 @media (max-width:640px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -373,4 +373,4 @@ h2[id]{scroll-margin-top:70px}
 .tile .nk{margin-top:2px;padding-right:4px}
 .tile .kw{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;gap:2px 8px}
 .tile .kw em{font-style:normal;font-weight:700;color:var(--ink);margin-left:auto}
-.tile:hover .mini polygon:last-child{fill-opacity:.9;stroke-width:2}
+@media (hover:hover){.tile:hover .mini polygon:last-child{fill-opacity:.9;stroke-width:2}}
