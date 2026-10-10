@@ -63,7 +63,7 @@ def report(what,status,title="",media_id="",error=""):
         urllib.request.urlopen(req,timeout=15).read()
     except Exception as e: print("관리자 기록 실패(게시와 무관):",e)
 
-def publish_reel(video_url,caption,cover_url=None,share_to_feed=True):
+def publish_reel(video_url,caption,cover_url=None,share_to_feed=False):   # False = 릴스 탭에만, 프로필 게시물 그리드에는 안 보임 (2026-10-10 운영자 요청)
     """릴스 게시 (세로 mp4). 영상 처리에 몇 분 걸릴 수 있어 넉넉히 기다림"""
     p={"media_type":"REELS","video_url":video_url,"caption":caption,"share_to_feed":"true" if share_to_feed else "false"}
     if cover_url: p["cover_url"]=cover_url
