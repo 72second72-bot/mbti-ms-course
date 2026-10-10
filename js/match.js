@@ -35,6 +35,11 @@ function chem(a,b){
     "함께 성장":cl(54+diff*8+best/2+j(5)),
     "재미":cl(48+cnt("E")*7+cnt("P")*6+cnt("N")*2+j(6))};
 }
+// 케미 6칸의 모양(어디가 강하고 약한지)은 chem() 그대로, 평균만 궁합 점수 근처로 맞춤 (2026-10-10: 98점인데 그래프가 작아 보이던 문제)
+function chemFit(a,b){
+  const raw=chem(a,b), v=Object.values(raw), avg=v.reduce((x,y)=>x+y,0)/v.length, off=(score(a,b)-6)-avg;
+  return Object.fromEntries(Object.entries(raw).map(([k,x])=>[k,Math.max(30,Math.min(97,Math.round(x+off)))]));
+}
 const gkey=(a,b)=>[group(a),group(b)].sort().join("-");
 function grade(s){return s>=90?"95":s>=80?"85":s>=70?"75":s>=60?"65":"55"}
 
@@ -50,7 +55,7 @@ function drawPick(k){
 let lastLogged="";
 function show(){
   const [a,b]=pick, s=score(a,b), g=M.grade[grade(s)][hash(a+b)%M.grade[grade(s)].length];
-  const G=MP.groups[gkey(a,b)], C=chem(a,b), [rl,ri,rc]=REL[rel];
+  const G=MP.groups[gkey(a,b)], C=chemFit(a,b), [rl,ri,rc]=REL[rel];
   history.replaceState(null,"","#"+a+"-"+b+(rel==="lover"?"":"-"+rel));
   if(lastLogged!==a+b){ lastLogged=a+b; setTimeout(()=>{ if(lastLogged===a+b) log("game",{game:"match",type:a,score:s,result:b}); },4000); }   // 4초 이상 본 조합만
   const ax=AXES.map(([x,y,xn,yn],i)=>{
