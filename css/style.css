@@ -9,15 +9,15 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#161513; --paper:#1F1E1B; --line:#36332C; --grid:#57534A; --band:#282722; --ink:#ECE8DD; --sub:#A49F91; --accent:#93A6FF;
-    --mark:rgba(255,220,70,.38); --stamp:#F0695A;
-    --hl-y:rgba(255,220,70,.38); --hl-p:rgba(255,130,170,.38); --hl-m:rgba(80,210,160,.34); --hl-b:rgba(110,170,255,.36); --hl-v:rgba(170,140,255,.38); --hl-o:rgba(255,170,90,.36);
+    --mark:#F2D04B; --stamp:#F0695A;
+    --hl-y:#F2D04B; --hl-p:#FF9DBB; --hl-m:#6FD8AE; --hl-b:#86BBFF; --hl-v:#B9A2FF; --hl-o:#FFB066;
     --nt:#9D90FF; --nf:#4CC08A; --sj:#6E9BFF; --sp:#E9A23C; --ok:#4CC08A; --bad:#F0695A; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#161513; --paper:#1F1E1B; --line:#36332C; --grid:#57534A; --band:#282722; --ink:#ECE8DD; --sub:#A49F91; --accent:#93A6FF;
-  --mark:rgba(255,220,70,.38); --stamp:#F0695A;
-  --hl-y:rgba(255,220,70,.38); --hl-p:rgba(255,130,170,.38); --hl-m:rgba(80,210,160,.34); --hl-b:rgba(110,170,255,.36); --hl-v:rgba(170,140,255,.38); --hl-o:rgba(255,170,90,.36);
+  --mark:#F2D04B; --stamp:#F0695A;
+  --hl-y:#F2D04B; --hl-p:#FF9DBB; --hl-m:#6FD8AE; --hl-b:#86BBFF; --hl-v:#B9A2FF; --hl-o:#FFB066;
   --nt:#9D90FF; --nf:#4CC08A; --sj:#6E9BFF; --sp:#E9A23C; --ok:#4CC08A; --bad:#F0695A; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -423,3 +423,25 @@ h2[id]{scroll-margin-top:70px}
 .mypick .mp-now{margin:10px 0 10px;font-size:15px}
 .mypick .mp-now{color:var(--ink)} .mypick .mp-now b{font-size:20px;background:linear-gradient(transparent 58%,var(--hl-m) 58%);padding:0 2px}
 .mypick .mp-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+/* 어두운 화면 형광펜 (2026-10-10): 선명한 색 + 칠한 칸 위 글자는 진하게, 글자 밑줄형은 아래쪽만 */
+:root[data-theme="dark"] .bub,:root[data-theme="dark"] h2 .n,:root[data-theme="dark"] .chip,:root[data-theme="dark"] .pick button.on,:root[data-theme="dark"] .tabs button.on,:root[data-theme="dark"] .relpick button.on,:root[data-theme="dark"] .tags3 span,:root[data-theme="dark"] .axcount span,:root[data-theme="dark"] .fstack .f .code,:root[data-theme="dark"] .opt2.right,:root[data-theme="dark"] .opt2.wrong,:root[data-theme="dark"] .scalelab .no,:root[data-theme="dark"] .scalelab .yes,:root[data-theme="dark"] .igbtn,:root[data-theme="dark"] .igcard .igi,:root[data-theme="dark"] .debate button,:root[data-theme="dark"] .mypick .seg button.on,:root[data-theme="dark"] .btn.play{color:#191917}
+:root[data-theme="dark"] ol.top3 li::before{color:#191917}
+:root[data-theme="dark"] .debate button.on.dA{background:var(--hl-y)} :root[data-theme="dark"] .debate button.on.dB{background:var(--hl-p)}
+:root[data-theme="dark"] .debate .lt{background:#191917;color:#F6F3EA} :root[data-theme="dark"] .debate .dA{background:color-mix(in srgb,var(--hl-y) 78%,var(--paper))} :root[data-theme="dark"] .debate .dB{background:color-mix(in srgb,var(--hl-p) 78%,var(--paper))} :root[data-theme="dark"] .debate button{border-color:#ECE8DD;box-shadow:4px 4px 0 #ECE8DD}
+:root[data-theme="dark"] .scale button.v0,:root[data-theme="dark"] .scale button.v1,:root[data-theme="dark"] .scale button.v2{background:color-mix(in srgb,var(--hl-p) 30%,var(--paper))} :root[data-theme="dark"] .scale button.v4,:root[data-theme="dark"] .scale button.v5,:root[data-theme="dark"] .scale button.v6{background:color-mix(in srgb,var(--hl-m) 30%,var(--paper))}
+:root[data-theme="dark"] mark.c,:root[data-theme="dark"] .cover .nk mark{background:linear-gradient(transparent 64%,color-mix(in srgb,var(--hl,var(--mark)) 75%,transparent) 64%)}
+:root[data-theme="dark"] u.ul,:root[data-theme="dark"] .hero p.knowme a{background:linear-gradient(transparent 70%,color-mix(in srgb,var(--hl,var(--hl-y)) 75%,transparent) 70%)}
+:root[data-theme="dark"] .hero p.knowme a{background:linear-gradient(transparent 70%,color-mix(in srgb,var(--hl-m) 75%,transparent) 70%)}
+:root[data-theme="dark"] .tile .ty span{background:linear-gradient(transparent 68%,color-mix(in srgb,var(--hl) 80%,transparent) 68%)} :root[data-theme="dark"] .mypick .mp-now b{background:linear-gradient(transparent 68%,color-mix(in srgb,var(--hl-m) 80%,transparent) 68%)}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]) .bub,:root:not([data-theme="light"]) h2 .n,:root:not([data-theme="light"]) .chip,:root:not([data-theme="light"]) .pick button.on,:root:not([data-theme="light"]) .tabs button.on,:root:not([data-theme="light"]) .relpick button.on,:root:not([data-theme="light"]) .tags3 span,:root:not([data-theme="light"]) .axcount span,:root:not([data-theme="light"]) .fstack .f .code,:root:not([data-theme="light"]) .opt2.right,:root:not([data-theme="light"]) .opt2.wrong,:root:not([data-theme="light"]) .scalelab .no,:root:not([data-theme="light"]) .scalelab .yes,:root:not([data-theme="light"]) .igbtn,:root:not([data-theme="light"]) .igcard .igi,:root:not([data-theme="light"]) .debate button,:root:not([data-theme="light"]) .mypick .seg button.on,:root:not([data-theme="light"]) .btn.play{color:#191917}
+:root:not([data-theme="light"]) ol.top3 li::before{color:#191917}
+:root:not([data-theme="light"]) .debate button.on.dA{background:var(--hl-y)} :root:not([data-theme="light"]) .debate button.on.dB{background:var(--hl-p)}
+:root:not([data-theme="light"]) .debate .lt{background:#191917;color:#F6F3EA} :root:not([data-theme="light"]) .debate .dA{background:color-mix(in srgb,var(--hl-y) 78%,var(--paper))} :root:not([data-theme="light"]) .debate .dB{background:color-mix(in srgb,var(--hl-p) 78%,var(--paper))} :root:not([data-theme="light"]) .debate button{border-color:#ECE8DD;box-shadow:4px 4px 0 #ECE8DD}
+:root:not([data-theme="light"]) .scale button.v0,:root:not([data-theme="light"]) .scale button.v1,:root:not([data-theme="light"]) .scale button.v2{background:color-mix(in srgb,var(--hl-p) 30%,var(--paper))} :root:not([data-theme="light"]) .scale button.v4,:root:not([data-theme="light"]) .scale button.v5,:root:not([data-theme="light"]) .scale button.v6{background:color-mix(in srgb,var(--hl-m) 30%,var(--paper))}
+:root:not([data-theme="light"]) mark.c,:root:not([data-theme="light"]) .cover .nk mark{background:linear-gradient(transparent 64%,color-mix(in srgb,var(--hl,var(--mark)) 75%,transparent) 64%)}
+:root:not([data-theme="light"]) u.ul,:root:not([data-theme="light"]) .hero p.knowme a{background:linear-gradient(transparent 70%,color-mix(in srgb,var(--hl,var(--hl-y)) 75%,transparent) 70%)}
+:root:not([data-theme="light"]) .hero p.knowme a{background:linear-gradient(transparent 70%,color-mix(in srgb,var(--hl-m) 75%,transparent) 70%)}
+:root:not([data-theme="light"]) .tile .ty span{background:linear-gradient(transparent 68%,color-mix(in srgb,var(--hl) 80%,transparent) 68%)} :root:not([data-theme="light"]) .mypick .mp-now b{background:linear-gradient(transparent 68%,color-mix(in srgb,var(--hl-m) 80%,transparent) 68%)}
+}
