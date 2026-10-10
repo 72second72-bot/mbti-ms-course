@@ -32,7 +32,18 @@ if VT:
     p=json.loads(v(f"/v9/projects/mbti-ms-course?{team.lstrip('&')}"))
     d=json.loads(v(f"/v6/deployments?projectId={p['id']}&target=production&limit=1{team}"))["deployments"][0]
     print("배포:",d["url"],d.get("state") or d.get("readyState"))
-    since=int((time.time()-3*3600)*1000)
-    ev=v(f"/v3/deployments/{d['uid']}/events?since={since}&limit=200&direction=backward{team}")
-    lines=[l for l in ev.splitlines() if "ig-webhook" in l or "처리" in l or "실패" in l]
-    print("\n".join(lines[:30]) if lines else ("웹훅 함수 기록 없음 (Meta가 아직 알림을 안 보냄) / 원문 일부: "+ev[:300]))
+    # 실행 기록(런타임 로그): 몇 초 동안만 받아 봄
+    import socket
+    req=urllib.request.Request(f"https://api.vercel.com/v1/projects/{p['id']}/deployments/{d['uid']}/runtime-logs?{team.lstrip('&')}",headers={"Authorization":"Bearer "+VT})
+    got=[]
+    try:
+        with urllib.request.urlopen(req,timeout=15) as r:
+            t0=time.time()
+            while time.time()-t0<12:
+                line=r.readline()
+                if not line: break
+                got.append(line.decode(errors="ignore")[:300])
+    except (socket.timeout,TimeoutError): pass
+    except urllib.error.HTTPError as e: got.append("ERR %s %s"%(e.code,e.read().decode()[:200]))
+    except Exception as e: got.append("ERR "+str(e)[:200])
+    print("\n".join(got[-30:]) if got else "실행 기록 없음 (웹훅 호출이 아직 없음)")
