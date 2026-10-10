@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-매일 릴스(세로 영상 1080×1920, 약 20초, 무음) 만들기:  python tools/build_reel.py [YYYY-MM-DD]
+매일 릴스(세로 영상 1080×1920, 약 25초, 직접 만든 배경음) 만들기:  python tools/build_reel.py [YYYY-MM-DD]
   월~토: 오늘 주제 → 4그룹 화면에서 유형이 한 줄씩 나타남(16번) → 마무리
   일요일: 이번 주 유형 탐구 → 공감 포인트가 하나씩 나타남 → 마무리
   결과: today/reel.mp4 (+ today/reel_cover.jpg 표지)
 build_daily.py가 오늘 이미지를 만들 때 함께 실행됨. ffmpeg 필요 (GitHub Actions ubuntu에는 기본 설치)
-※ 음악은 저작권 때문에 넣지 않음(조용한 영상). 앱에서 직접 올릴 때만 인기 음악을 붙일 수 있음
+※ 인스타 음원은 API로 붙일 수 없어서, 파이썬으로 직접 만든 배경음(저작권 걱정 없음)을 넣음: music()
+  경쾌한 마림바 느낌 F-C-Dm-B♭ 진행 + 낮은 베이스 + 살짝 찰랑이는 소리, 장면이 바뀔 때마다 작은 '톡' 소리
 """
-import os, sys, subprocess, tempfile, shutil
+import os, sys, subprocess, tempfile, shutil, math, struct, wave, random
 from datetime import datetime, timedelta, date, timezone
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import build_daily as B
@@ -88,6 +89,37 @@ def frames_for(d):
     out.append((cta(head),3.0))
     return out, tp["title"]
 
+def music(path,sec,ticks=(),sr=22050):
+    """경쾌한 배경음 (내팔내본의 잔잔한 화음과 다르게 통통 튀는 느낌). ticks = 장면이 바뀌는 시각들"""
+    F,C,Dm,Bb=[349.23,440.0,523.25],[261.63,329.63,392.0],[293.66,349.23,440.0],[233.08,293.66,349.23]
+    prog=[F,C,Dm,Bb]; bass=[87.31,65.41,73.42,58.27]
+    bpm=112; e=60/bpm/2                                   # 8분음표 길이
+    patt=[0,2,1,2,0,2,1,2]                                # 화음 안에서 오르내리는 아르페지오
+    rnd=random.Random(7); hat=[rnd.uniform(-1,1) for _ in range(800)]
+    n=int(sec*sr); buf=[0.0]*n
+    def add(t0,f,dur,amp,decay):
+        i0=int(t0*sr); m=min(n-i0,int(dur*sr))
+        w=2*math.pi*f/sr
+        for k in range(max(0,m)):
+            env=math.exp(-k/sr*decay)*min(1,k/60)
+            buf[i0+k]+=amp*env*(math.sin(w*k)+0.35*math.sin(2*w*k)+0.12*math.sin(4*w*k))   # 마림바처럼 배음 조금
+    steps=int(sec/e)+1
+    for j in range(steps):
+        t=j*e; bar=int(j/8)%4; ch=prog[bar]
+        if j%8 in (5,7) and rnd.random()<0.5: continue    # 가끔 쉬어서 덜 기계적으로
+        add(t,ch[patt[j%8]]*(2 if j%16>=8 and j%2 else 1),0.5,0.16,7)
+        if j%4==0: add(t,bass[bar],0.9,0.22,3)            # 베이스 (한 박 걸러)
+        if j%2==1:                                        # 찰랑이는 소리
+            i0=int(t*sr)
+            for k in range(min(len(hat),n-i0)): buf[i0+k]+=hat[k]*0.05*math.exp(-k/sr*60)
+    for t in ticks:                                       # 장면 바뀔 때 '톡'
+        add(t,1046.5,0.12,0.12,35)
+    out=bytearray()
+    for i,v in enumerate(buf):
+        t=i/sr; env=min(1,t/0.4)*min(1,(sec-t)/1.5)
+        out+=struct.pack("<h",int(max(-1,min(1,math.tanh(v*2.6)*0.85*env))*30000))
+    with wave.open(path,"wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(bytes(out))
+
 def build(d):
     fr,title=frames_for(d)
     tmp=tempfile.mkdtemp(); lst=os.path.join(tmp,"list.txt")
@@ -96,9 +128,12 @@ def build(d):
             p=os.path.join(tmp,f"f{i:03d}.png"); im.convert("RGB").save(p); f.write(f"file '{p}'\nduration {dur}\n")
         f.write(f"file '{p}'\n")   # 마지막 장면 길이가 먹도록 한 번 더
     out=os.path.join(ROOT,"today","reel.mp4")
-    subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",lst,"-f","lavfi","-i","anullsrc=r=44100:cl=stereo",
+    total=sum(x[1] for x in fr); ticks=[]; t=0
+    for _,dur in fr[:-1]: t+=dur; ticks.append(t)
+    wav=os.path.join(tmp,"m.wav"); music(wav,total+0.5,ticks)
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",lst,"-i",wav,
         "-vf","fps=30,format=yuv420p,fade=t=in:st=0:d=0.3","-c:v","libx264","-preset","veryfast","-crf","27","-profile:v","high","-level","4.1",
-        "-c:a","aac","-b:a","64k","-shortest","-movflags","+faststart",out],check=True)
+        "-c:a","aac","-b:a","128k","-ar","44100","-ac","2","-shortest","-movflags","+faststart",out],check=True)
     fr[0][0].convert("RGB").resize((540,960)).save(os.path.join(ROOT,"today","reel_cover.jpg"),quality=88)
     shutil.rmtree(tmp,ignore_errors=True)
     print("릴스",out,round(os.path.getsize(out)/1e6,2),"MB",round(sum(x[1] for x in fr),1),"초 ·",title)
