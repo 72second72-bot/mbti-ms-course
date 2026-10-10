@@ -374,3 +374,12 @@ h2[id]{scroll-margin-top:70px}
 .tile .kw{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;gap:2px 8px}
 .tile .kw em{font-style:normal;font-weight:700;color:var(--ink);margin-left:auto}
 @media (hover:hover){.tile:hover .mini polygon:last-child{fill-opacity:.9;stroke-width:2}}
+/* 홈 첫 화면: 게임 버튼(형광펜 노랑)과 '이미 알아요' 바로가기 (2026-10-10) */
+.btn.play{background:var(--hl-y);color:#191917;border-color:var(--ink)}
+.hero p.knowme{margin:12px 0 0;font-size:14.5px;line-height:1.7}
+.hero p.knowme a{color:var(--ink);font-weight:700;text-decoration:none;background:linear-gradient(transparent 62%,var(--hl-m) 62%)}
+.btn.two{flex-direction:column;gap:2px;padding:11px 26px;line-height:1.25}
+.btn.two span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.two small{font-size:12.5px;font-weight:600;opacity:.75;white-space:nowrap}
+.hero p.knowme a{white-space:nowrap}
+@media (max-width:640px){.hero .row .btn{flex:1 1 0;padding:11px 8px}}
