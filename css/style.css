@@ -1,6 +1,6 @@
 /* MBTI 석사과정 — 논문 종이 + 검은 잉크 + 형광펜 콘셉트 */
 :root{
-  --bg:#F6F3EA; --paper:#FFFEF9; --line:#DCD6C6; --ink:#191917; --sub:#625D51; --accent:#2340C9;
+  --bg:#F6F3EA; --paper:#FFFEF9; --line:#DCD6C6; --grid:#B9B1A0; --band:#F1ECDF; --ink:#191917; --sub:#625D51; --accent:#2340C9;
   --mark:#FFE45A; --stamp:#C8382B;
   --hl-y:#FFE45A; --hl-p:#FFB8CC; --hl-m:#A6E8CC; --hl-b:#AFD6FF; --hl-v:#D3C2FF; --hl-o:#FFCB94;
   --nt:#5A49C2; --nf:#1D8257; --sj:#2659C2; --sp:#B86F06; --ok:#1D8257; --bad:#C8382B;
@@ -8,14 +8,14 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#161513; --paper:#1F1E1B; --line:#36332C; --ink:#ECE8DD; --sub:#A49F91; --accent:#93A6FF;
+    --bg:#161513; --paper:#1F1E1B; --line:#36332C; --grid:#57534A; --band:#282722; --ink:#ECE8DD; --sub:#A49F91; --accent:#93A6FF;
     --mark:rgba(255,220,70,.38); --stamp:#F0695A;
     --hl-y:rgba(255,220,70,.38); --hl-p:rgba(255,130,170,.38); --hl-m:rgba(80,210,160,.34); --hl-b:rgba(110,170,255,.36); --hl-v:rgba(170,140,255,.38); --hl-o:rgba(255,170,90,.36);
     --nt:#9D90FF; --nf:#4CC08A; --sj:#6E9BFF; --sp:#E9A23C; --ok:#4CC08A; --bad:#F0695A; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#161513; --paper:#1F1E1B; --line:#36332C; --ink:#ECE8DD; --sub:#A49F91; --accent:#93A6FF;
+  --bg:#161513; --paper:#1F1E1B; --line:#36332C; --grid:#57534A; --band:#282722; --ink:#ECE8DD; --sub:#A49F91; --accent:#93A6FF;
   --mark:rgba(255,220,70,.38); --stamp:#F0695A;
   --hl-y:rgba(255,220,70,.38); --hl-p:rgba(255,130,170,.38); --hl-m:rgba(80,210,160,.34); --hl-b:rgba(110,170,255,.36); --hl-v:rgba(170,140,255,.38); --hl-o:rgba(255,170,90,.36);
   --nt:#9D90FF; --nf:#4CC08A; --sj:#6E9BFF; --sp:#E9A23C; --ok:#4CC08A; --bad:#F0695A; color-scheme:dark;
@@ -373,4 +373,4 @@ h2[id]{scroll-margin-top:70px}
 .tile .nk{margin-top:2px;padding-right:4px}
 .tile .kw{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;gap:2px 8px}
 .tile .kw em{font-style:normal;font-weight:700;color:var(--ink);margin-left:auto}
-.tile:hover .mini polygon:last-child{fill-opacity:1;stroke-width:2}
+.tile:hover .mini polygon:last-child{fill-opacity:.9;stroke-width:2}
