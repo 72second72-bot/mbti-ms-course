@@ -81,7 +81,9 @@ def type_page(t):
 
 def index_page():
     blocks="".join(f'<div class="grouphead g-{g}"><b>{n}</b><span class="muted small">{g}</span></div><div class="grid4">'+
-        "".join(f'<a class="tile g-{g}" href="/types/{x}.html"><div class="ty">{x}</div><div class="nk">{esc(T[x]["nick"])}</div></a>' for x in TYPES if group(x)==g)+"</div>"
+        "".join(f'<a class="tile g-{g}" href="/types/{x}.html"><span class="no">No.{TYPES.index(x)+1:02d}</span>{viz.radar_mini(P[x]["stats"])}'
+                f'<div class="ty"><span>{x}</span></div><div class="nk">{esc(T[x]["nick"])}</div>'
+                f'<div class="kw">{" ".join("#"+esc(k) for k in T[x]["keywords"][:2])}<em>{viz.functions(x)[0]} 주기능</em></div></a>' for x in TYPES if group(x)==g)+"</div>"
         for g,n in GROUPS.items())
     body=f'''<body>
 <main class="wrap">

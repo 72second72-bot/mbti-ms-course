@@ -82,7 +82,7 @@ const m=myType();
 if(m&&T[m]) document.getElementById("mine").innerHTML=`지난번 심사 결과: <a href="/types/${m}.html"><b>${m}</b> ${esc(T[m].nick)}</a>`;
 document.getElementById("types").innerHTML=Object.entries(GROUPS).map(([g,name])=>
   `<div class="grouphead g-${g}"><b>${name}</b><span class="muted small">${g}</span></div><div class="grid4">${
-  TYPES.filter(t=>group(t)===g).map(t=>`<a class="tile g-${g}" href="/types/${t}.html"><div class="ty">${t}</div><div class="nk">${esc(T[t].nick)}</div></a>`).join("")}</div>`).join("");
+  TYPES.filter(t=>group(t)===g).map(t=>`<a class="tile g-${g}" href="/types/${t}.html"><div class="ty"><span>${t}</span></div><div class="nk">${esc(T[t].nick)}</div></a>`).join("")}</div>`).join("");
 </script>
 </body>
 </html>

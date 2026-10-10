@@ -364,3 +364,13 @@ ol.top3 li{counter-increment:t;display:grid;grid-template-columns:30px 1fr;gap:8
 ol.top3 li::before{content:counter(t);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--hl-p);border:1.5px solid var(--ink);font-weight:900}
 .toc{margin:4px 0 6px;gap:5px}.toc .chip{font-size:13px;text-decoration:none;border-width:1.5px}
 h2[id]{scroll-margin-top:70px}
+/* 16유형 목록 카드 (2026-10-10): 번호·형광펜 유형 글자·작은 능력치 레이더·키워드 */
+.tile{padding:12px 14px 12px}
+.tile .no{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--sub);margin-top:4px}
+.tile .ty{margin-top:2px}
+.tile .ty span{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 2px}
+.tile .mini{position:absolute;top:12px;right:10px;width:52px;height:52px}
+.tile .nk{margin-top:2px;padding-right:4px}
+.tile .kw{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;gap:2px 8px}
+.tile .kw em{font-style:normal;font-weight:700;color:var(--ink);margin-left:auto}
+.tile:hover .mini polygon:last-child{fill-opacity:1;stroke-width:2}

@@ -14,6 +14,15 @@ def radar(stats, hl="var(--hl-y)", size=300):
     labels="".join(f'<text x="{pt(i,R+30)[0]:.1f}" y="{pt(i,R+30)[1]+5:.1f}" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink)">{esc(k)} <tspan fill="var(--sub)" font-weight="700">{stats[k]}</tspan></text>' for i,k in enumerate(keys))
     return f'<svg class="radar" viewBox="0 0 {size} {size}" role="img" aria-label="능력치 그래프">{grid}{spokes}<polygon points="{poly}" fill="{hl}" fill-opacity=".85" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>{dots}{labels}</svg>'
 
+def radar_mini(stats, size=60):
+    """목록 카드용 작은 레이더 (글자 없음, 유형마다 모양이 달라 한눈에 구분)"""
+    keys=list(stats); n=len(keys); c=size/2; R=size*0.44
+    pt=lambda i,r:(c+r*math.sin(2*math.pi*i/n), c-r*math.cos(2*math.pi*i/n))
+    hexa=" ".join(f"{x:.1f},{y:.1f}" for x,y in (pt(i,R) for i in range(n)))
+    poly=" ".join(f"{x:.1f},{y:.1f}" for x,y in (pt(i,R*stats[k]/10) for i,k in enumerate(keys)))
+    return (f'<svg class="mini" viewBox="0 0 {size} {size}" aria-hidden="true"><polygon points="{hexa}" fill="none" stroke="var(--line)"/>'
+            f'<polygon points="{poly}" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/></svg>')
+
 def functions(t):
     """인지 기능 순서 [주, 부, 3차, 열등] 예: ENFP → Ne Fi Te Si"""
     E,J=t[0]=="E",t[3]=="J"; perc,judg=t[1],t[2]
