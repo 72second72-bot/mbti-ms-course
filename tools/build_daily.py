@@ -157,6 +157,32 @@ def story_lines(title,lines,head):
     dr.text((60,y+18),"자세한 풀이는 게시물에서",font=font("Bold",28),fill=SUB)
     return im
 
+def story_type(t,head):
+    """일요일 유형 탐구 스토리 (2026-10-11: 게시물 표지를 그대로 쓰면 '넘겨서 보기'가 남아 어색) — 공감 체크리스트 + 잘 맞는 유형"""
+    x=T[t]; g=group(t); im,dr=frame(W,SH,SITE["name"],head)
+    dr.text((60,170),"이번 주 유형 탐구",font=font("Bold",34),fill=SUB)
+    dr.text((52,215),t,font=font("ExtraBold",230),fill=INK)
+    f=font("ExtraBold",64); w=dr.textlength(x["nick"],font=f)
+    dr.rectangle((56,520+40,66+w,520+76),fill=GHL[g]); dr.text((60,520),x["nick"],font=f,fill=INK)
+    stamp(im,W-190,330,105,["이번 주","연구 대상"],34)
+    y=para(dr,(60,630),x["one"],font("Regular",38),W-120,SUB,gap=1.5)
+    y=max(y+30,760); dr.rectangle((60,y,W-60,y+4),fill=INK); y+=30
+    dr.text((60,y),f"{t} 공감 체크리스트",font=font("ExtraBold",44),fill=INK)
+    dr.text((W-60,y+8),"몇 개 해당돼?",font=font("Bold",32),fill=SUB,anchor="ra"); y+=90
+    for fct in x["facts"][:6]:
+        dr.rectangle((62,y+4,104,y+46),outline=INK,width=4)
+        lines=wrap(dr,fct,font("Bold",40),W-200)
+        for j,ln in enumerate(lines[:2]): dr.text((130,y+j*54),ln,font=font("Bold",40),fill=INK)
+        y+=54*min(len(lines),2)+34
+    y+=10; dr.rectangle((60,y,W-60,y+2),fill=LINE); y+=30
+    dr.text((60,y),"찰떡 궁합",font=font("Bold",34),fill=SUB)
+    xx=240
+    for b in x["best"][:3]:
+        fw=dr.textlength(b,font=font("ExtraBold",44)); dr.rectangle((xx-10,y-8,xx+fw+10,y+52),fill=GHL[group(b)]); dr.text((xx,y-4),b,font=font("ExtraBold",44),fill=INK); xx+=fw+40
+    dr.text((60,SH-230),"자세한 연구 자료는 오늘 게시물에서 →",font=font("ExtraBold",42),fill=INK)
+    dr.text((60,SH-170),"내 유형 무료 검사는 프로필 링크 →",font=font("Bold",34),fill=SUB)
+    return im
+
 def story_balance(q,no,head):
     im,dr=frame(W,SH,SITE["name"],head)
     dr.text((60,190),f"오늘의 토론 주제 No.{no}",font=font("Bold",34),fill=SUB)
@@ -311,7 +337,7 @@ def build(d):
         imgs.append(cta(head=head)); story=story_lines(tp["title"],tp["lines"],head)
     else:
         imgs=type_pages(val,head)
-        story=Image.new("RGB",(W,SH),PAPER); story.paste(imgs[0],(0,(SH-H)//2))
+        story=story_type(val,head)
     os.makedirs(os.path.join(ROOT,"today"),exist_ok=True)
     for f in os.listdir(os.path.join(ROOT,"today")):
         if f.endswith(".jpg"): os.remove(os.path.join(ROOT,"today",f))

@@ -47,7 +47,7 @@ data/             문장 원본 JSON (types, questions, balance, quiz, match, in
 tools/            생성기 (common.py, build_pages.py, build_daily.py, og_make.py, post_daily.py, ig.py, fonts/)
 .github/workflows/daily.yml      매일 한국 00:05 build_daily → 커밋(작성자 황민수) → 배포
 .github/workflows/instagram.yml  매일 한국 08:00 post_daily (Secrets IG_USER_ID·IG_ACCESS_TOKEN 없으면 건너뜀)
-tools/build_reel.py  매일 릴스(1080×1920, 약 25초, 직접 합성한 경쾌한 배경음 music() + 장면 전환 톡 소리, 2026-10-10 추가): 주제 표지 → 4그룹 화면에서 유형이 한 줄씩 등장 → 마무리 (일요일은 유형 공감 포인트 6개). build_daily.py가 00시에 today/reel.mp4·reel_cover.jpg로 같이 만듦 (ffmpeg)
+tools/build_reel.py  매일 릴스(1080×1920, 약 25초, 직접 합성한 경쾌한 배경음 music() + 장면 전환 톡 소리, 2026-10-10 추가): 주제 표지 → 4그룹 화면에서 유형이 한 줄씩 등장 → 마무리 (일요일은 유형 공감 포인트 6개). 일요일 스토리1은 story_type() 전용 디자인(공감 체크리스트+찰떡 궁합, 2026-10-11). build_daily.py가 00시에 today/reel.mp4·reel_cover.jpg로 같이 만듦 (ffmpeg)
 .github/workflows/reel.yml       매일 한국 19:00 tools/post_reel.py → ig.publish_reel (media_type=REELS, share_to_feed=false: 릴스 탭에만 보이고 게시물 그리드에서는 뺌, 2026-10-10 운영자 요청). 인스타 음원은 API로 못 붙임
 .github/workflows/reply.yml      1시간마다 댓글 자동 답글 (tools/reply_comments.py: 유형 적으면 연구 자료 링크, 두 유형이면 궁합 링크) + DM(비공개 답장, 페이지 fb_page_id/messages, recipient.comment_id). DM은 instagram_manage_messages·pages_messaging 권한 + 인스타 '메시지 액세스 허용' + 앱 검수(일반 사용자) 필요, 실패하면 답글만 (2026-10-10). 반응은 유형(영문·한글 별명 엔프피 등)·키워드(mbti·엠비티아이·링크·검사·테스트·궁합·결과·사이트·주소·어디·알려·궁금·디엠/dm·보내·📩)가 있는 댓글만, 그 밖은 아무것도 안 함(운영자 결정)
 api/ig-webhook.js  실시간 댓글(2026-10-10): Meta 웹훅(Instagram comments) → 서명 확인 → DM + 대댓글. Vercel 환경 변수 IG_ACCESS_TOKEN·IG_USER_ID·FB_PAGE_ID·META_APP_SECRET·IG_VERIFY_TOKEN. 페이지 구독은 Actions '인스타 실시간 연결'(tools/ig_subscribe.py)
