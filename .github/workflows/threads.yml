@@ -22,5 +22,5 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then M="${{ inputs.mode }}"; D="${{ inputs.dry == 'true' && '--dry' || '' }}";
-          else H=$(TZ=Asia/Seoul date +%H); if [ "$H" -lt 15 ]; then M=morning; else M=evening; fi; D=""; fi
+          else case "${{ github.event.schedule }}" in "0 10 * * *"|"0 12 * * *") M=evening;; *) M=morning;; esac; D=""; fi   # 예약이 몇 시간 늦어도 원래 어느 글인지로 판단
           python tools/threads.py $M $D
