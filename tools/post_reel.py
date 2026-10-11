@@ -9,8 +9,11 @@ from common import SITE, ROOT
 from build_daily import tags
 if not ig.ready(): print("IG 키 없음, 건너뜀"); sys.exit(0)
 P=json.load(io.open(os.path.join(ROOT,"today","post.json"),encoding="utf-8"))
-today=(datetime.now(timezone.utc)+timedelta(hours=9)).date().isoformat()
-if P["date"]!=today or not os.path.exists(os.path.join(ROOT,"today","reel.mp4")): print("오늘 릴스가 아직 없어요"); sys.exit(0)
+now=datetime.now(timezone.utc)+timedelta(hours=9); today=now.date().isoformat(); yday=(now.date()-timedelta(days=1)).isoformat()
+# 저녁 예약이 GitHub 사정으로 자정을 넘겨 늦게 돌아도(새벽 6시 전) 어제 릴스로 올림. 낮에는 올리지 않음(저녁용)
+ok=(P["date"]==today and now.hour>=17) or (P["date"]==yday and now.hour<6) or "--now" in sys.argv
+if not ok or not os.path.exists(os.path.join(ROOT,"today","reel.mp4")): print("지금 올릴 릴스가 없어요", P["date"], now.strftime("%m-%d %H시")); sys.exit(0)
+today=P["date"]
 head=f"🎬 {P['title']} | 16유형 반응 모음"
 if any(c.startswith(head) for c in ig.recent_captions(15)): print("이미 올렸어요"); sys.exit(0)
 cap=f"""{head}
