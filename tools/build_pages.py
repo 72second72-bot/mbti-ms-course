@@ -46,9 +46,11 @@ def sections(t):
     out.append(h2("tips")+f'<p>{md(d["tips"])}</p>')
     out.append(h2("jobs")+f'<div class="chips">{"".join(f"<span class=chip>{esc(j)}</span>" for j in d["jobs"])}</div>')
     row=sorted(((u,viz.score(T,t,u)) for u in TYPES),key=lambda z:TYPES.index(z[0]))
+    # 궁합 지도 칸 (파이썬 3.11은 f-string 안 역슬래시를 못 써서 따로 만듦)
+    heat="".join('<a class="%s %s" href="/match.html#%s-%s" title="%s × %s: %s점">%s<b>%s</b></a>'%(viz.heat_class(v),"me" if u==t else "",t,u,t,u,v,u,v) for u,v in row)
     pair=lambda arr:"".join(f'<a href="/match.html#{t}-{u}">{u} <span class="muted small">{esc(T[u]["nick"])}</span></a>' for u in arr)
     out.append(h2("match")+f'<p class="caption">잘 맞는 유형</p><div class="pairs" style="margin-bottom:16px">{pair(d["best"])}</div><p class="caption">삐걱대기 쉬운 유형</p><div class="pairs">{pair(d["worst"])}</div>'
-               f'<p class="caption" style="margin-top:18px">그림 3. {t}의 16유형 궁합 지도 <span class="muted">(누르면 자세한 궁합)</span></p><div class="heat">{"".join(f"<a class=\"{viz.heat_class(v)} {'me' if u==t else ''}\" href=\"/match.html#{t}-{u}\" title=\"{t} × {u}: {v}점\">{u}<b>{v}</b></a>" for u,v in row)}</div>'
+               f'<p class="caption" style="margin-top:18px">그림 3. {t}의 16유형 궁합 지도 <span class="muted">(누르면 자세한 궁합)</span></p><div class="heat">{heat}</div>'
                f'<div class="heatlegend">낮음 <i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i> 높음</div>')
     return "\n".join("  "+o for o in out)
 
