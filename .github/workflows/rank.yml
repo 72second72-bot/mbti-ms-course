@@ -1,0 +1,23 @@
+# 매일 한국 20:30 저녁 한 장 카드 (순위 TOP5 ↔ 16유형별 이유 번갈아). 정시 실행은 Vercel Cron(api/cron.js job=rank), 아래 예약은 예비
+name: 인스타 저녁 카드 올리기
+on:
+  schedule:
+    - cron: "30 11 * * *"   # 한국 20:30
+    - cron: "30 13 * * *"   # 22:30 (빠질 때 대비, 이미 올렸으면 건너뜀)
+  workflow_dispatch:
+    inputs:
+      now: { description: "시간과 상관없이 지금 올리기(true/false)", default: "false" }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install pillow==10.4.0
+      - name: 카드 게시
+        env:
+          PYTHONUNBUFFERED: "1"
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python tools/post_rank.py ${{ github.event.inputs.now == 'true' && '--now' || '' }}

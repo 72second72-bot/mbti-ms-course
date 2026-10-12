@@ -71,3 +71,4 @@ brand/            프로필 사진·하이라이트 표지·소개글.txt (API�
 - (2026-10-10 운영자 요청) 바꾼 결과는 먼저 캡처·샘플로 보여 주고, '올려도 된다'는 승인을 받은 뒤에 커밋·푸시(배포)한다
 - 비밀키는 코드에 넣지 않음 (GitHub Secrets)
 - 데이터·이미지 생성기를 고친 뒤에는 실제로 실행해 이미지를 눈으로 확인
+- 저녁 한 장 카드 (2026-10-12 운영자 승인): 매일 한국 20:30 tools/post_rank.py, 짝수 날 'OO 제일 ~한 MBTI 순위 TOP5'(data/rank_topics.json 15개 → share/rank/r01~15.jpg), 홀수 날 'MBTI별 ~하는 이유'(16유형 한 줄씩, data/why_topics.json 15개, pick=빨간 칸 → w01~15.jpg). 2026-10-12=r01부터. 그림은 tools/rank_card.py(문장 고치면 다시 실행 후 커밋). rank.yml + Vercel Cron job=rank. 주제 30개를 다 쓰면 처음부터 다시 돌므로 새 주제를 JSON에 추가
