@@ -360,6 +360,6 @@ if __name__=="__main__":
     d=date.fromisoformat(sys.argv[1]) if len(sys.argv)>1 else (datetime.now(timezone.utc)+timedelta(hours=9)).date()
     build(d)
     try:   # 릴스 영상도 같이 (ffmpeg 없으면 건너뜀)
-        import build_reel; build_reel.build(d)
+        import reel_v2; reel_v2.build(d)          # 2026-10-12 숏폼 스타일 릴스 (예전 방식은 build_reel.py)
     except Exception as e: print("릴스 만들기 건너뜀:",e)
     import build_pages; build_pages.sitemap()
