@@ -22,7 +22,8 @@ if "error" in p:
 if "error" in p: sys.exit("Vercel 프로젝트를 못 찾았어요: "+str(p))
 print("프로젝트:",p.get("name"),"| 팀" if team else "| 개인 계정")
 vals={"IG_ACCESS_TOKEN":os.environ.get("IG_ACCESS_TOKEN",""),"IG_USER_ID":os.environ.get("IG_USER_ID",""),"FB_PAGE_ID":SITE["fb_page_id"],
-      "META_APP_SECRET":os.environ.get("META_APP_SECRET",""),"IG_VERIFY_TOKEN":os.environ.get("IG_VERIFY_TOKEN","")}
+      "META_APP_SECRET":os.environ.get("META_APP_SECRET",""),"IG_VERIFY_TOKEN":os.environ.get("IG_VERIFY_TOKEN",""),
+      "GH_DISPATCH_TOKEN":os.environ.get("GH_DISPATCH_TOKEN",""),"CRON_SECRET":__import__("secrets").token_hex(24)}   # 정시 알람용(2026-10-12), CRON_SECRET은 실행마다 새로
 for k,val in vals.items():
     if not val: print(k,"값이 비어 있어 건너뜀"); continue
     r=v("POST",f"/v10/projects/{p['id']}/env?upsert=true{team}",{"key":k,"value":val,"type":"encrypted","target":["production","preview"]})

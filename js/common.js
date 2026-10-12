@@ -27,7 +27,7 @@ export const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.flo
 export function myType(){try{return localStorage.getItem("myType")||"";}catch(e){return ""}}
 export function setMyType(t){try{localStorage.setItem("myType",t);}catch(e){}}
 
-const MENU=[["/","홈"],["/test.html","검사"],["/types/","16유형"],["/games.html","게임"],["/match.html","궁합"],["/today/","오늘의 MBTI"]];
+const MENU=[["/","홈"],["/test.html","검사"],["/types/","연구 결과"],["/games.html","게임"],["/match.html","궁합"],["/today/","오늘의 MBTI"]];
 const GAMES=["/guess.html","/dayquest.html","/speed.html","/balance.html"];   // 이 페이지들에선 '게임' 메뉴에 불
 export function chrome(){
   const path=location.pathname.replace(/index\.html$/,"");

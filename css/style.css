@@ -78,8 +78,8 @@ ol.refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:var
 .notice{display:flex;justify-content:space-between;gap:16px;align-items:center;border:1.5px solid var(--ink);border-radius:6px;padding:22px;background:var(--paper)}
 .notice .stamp{flex:none}
 .mine{margin-top:14px;font-size:15px}
-.game{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
-@media (hover:hover){.game:hover{border-color:var(--ink)}}
+.game{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:16px 18px;box-shadow:4px 4px 0 var(--gc,var(--hl));transition:transform .12s,box-shadow .12s}
+@media (hover:hover){.game:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--gc,var(--hl))}}
 .game .no{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:.06em}
 .game b{display:block;font-size:17.5px;margin-top:2px}
 .game span{color:var(--sub);font-size:14.5px}
