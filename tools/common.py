@@ -43,3 +43,18 @@ def md(t):
     """**굵게** → <b class="kb">, __밑줄__ → <u class="ul"> (data/types.json의 강조 표시)"""
     return _re.sub(r"__(.+?)__",r'<u class="ul">\1</u>',_re.sub(r"\*\*(.+?)\*\*",r'<b class="kb">\1</b>',esc(t)))
 def plain(t): return str(t).replace("**","").replace("__","")
+
+# 쿠팡 파트너스 추천템 (2026-10-13, 기질 그룹별 검색 결과 링크, 파트너스 ID AF1322845)
+GEAR={"NT":("전략 보드게임","머리 쓰는 주말을 위한 연구 장비","https://link.coupang.com/a/hOo5FJB7Aq"),
+      "NF":("감성 다이어리","생각과 마음을 적어 두는 연구 노트","https://link.coupang.com/a/hOo6D2tYoS"),
+      "SJ":("데일리 플래너","계획을 지키는 연구 일정표","https://link.coupang.com/a/hOo7eoyCjc"),
+      "SP":("여행 필수템","바로 떠나는 현장 조사 장비","https://link.coupang.com/a/hOo7LYCloq")}
+def gear(g,top=False,cap=None):
+    name,why,url=GEAR[g]
+    return (f'<div class="gear no-print{" top" if top else ""}"><p class="caption">{esc(cap or (GROUPS[g]+" 연구생의 필수 장비"))}</p>'
+            f'<a class="gearbtn hl-{ {"NT":"v","NF":"m","SJ":"b","SP":"o"}[g] }" href="{url}" target="_blank" rel="sponsored noopener"><span class="gl hl-{ {"NT":"v","NF":"m","SJ":"b","SP":"o"}[g] }">{g}</span>'
+            f'<span><b>{name}</b><small>{why} · 쿠팡에서 보기 →</small></span></a>'
+            f'<p class="gearnote">이 링크로 구매하시면 쿠팡 파트너스 활동에 따라 일정액의 수수료를 받을 수 있어요.</p></div>')
+def gear_day(d,cap=None):
+    """날짜마다 그룹을 돌려 가며 (오늘의 세미나 등)"""
+    return gear(["NT","NF","SJ","SP"][d.toordinal()%4],cap=cap)

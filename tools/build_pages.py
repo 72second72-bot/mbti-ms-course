@@ -21,18 +21,6 @@ SECS=[("개요","summary"),("강점과 한계","sw"),("공감 포인트","facts"
       ("스트레스 반응","stress"),("제언","tips"),("어울리는 직업","jobs"),("궁합","match")]
 def toc(t): return "".join(f'<a class="chip" href="#s-{k}">{i+1}. {n}</a>' for i,(n,k) in enumerate(SECS))
 def icard(icon,c,title,text): return f'<div class="icard hl-{c}"><div class="h"><span class="bub hl-{c}"><i class="ic" style="--i:url(/img/i/{icon}.svg)"></i></span>{title}</div><p>{md(text)}</p></div>'
-# 쿠팡 파트너스 추천템 (2026-10-13, 기질 그룹별 검색 결과 링크, 파트너스 ID AF1322845)
-GEAR={"NT":("전략 보드게임","머리 쓰는 주말을 위한 연구 장비","https://link.coupang.com/a/hOo5FJB7Aq"),
-      "NF":("감성 다이어리","생각과 마음을 적어 두는 연구 노트","https://link.coupang.com/a/hOo6D2tYoS"),
-      "SJ":("데일리 플래너","계획을 지키는 연구 일정표","https://link.coupang.com/a/hOo7eoyCjc"),
-      "SP":("여행 필수템","바로 떠나는 현장 조사 장비","https://link.coupang.com/a/hOo7LYCloq")}
-def gear(g):
-    name,why,url=GEAR[g]
-    return (f'<div class="gear no-print"><p class="caption">부록. {GROUPS[g]} 연구생의 필수 장비</p>'
-            f'<a class="gearbtn" href="{url}" target="_blank" rel="sponsored noopener"><span class="gl hl-{ {"NT":"v","NF":"m","SJ":"b","SP":"o"}[g] }">{g}</span>'
-            f'<span><b>{name}</b><small>{why} · 쿠팡에서 보기 →</small></span></a>'
-            f'<p class="gearnote">이 링크로 구매하시면 쿠팡 파트너스 활동에 따라 일정액의 수수료를 받을 수 있어요.</p></div>')
-
 def sections(t):
     d=T[t]; x=P[t]; g=group(t); hc=GHL[g]; out=[]
     def h2(k,extra=""):
@@ -57,7 +45,6 @@ def sections(t):
     out.append(h2("stress")+f'<p>{md(d["stress"])}</p>')
     out.append(h2("tips")+f'<p>{md(d["tips"])}</p>')
     out.append(h2("jobs")+f'<div class="chips">{"".join(f"<span class=chip>{esc(j)}</span>" for j in d["jobs"])}</div>')
-    out.append(gear(g))
     row=sorted(((u,viz.score(T,t,u)) for u in TYPES),key=lambda z:TYPES.index(z[0]))
     # 궁합 지도 칸 (파이썬 3.11은 f-string 안 역슬래시를 못 써서 따로 만듦)
     heat="".join('<a class="%s %s" href="/match.html#%s-%s" title="%s × %s: %s점">%s<b>%s</b></a>'%(viz.heat_class(v),"me" if u==t else "",t,u,t,u,v,u,v) for u,v in row)
@@ -85,6 +72,7 @@ def type_page(t):
   </section>
   <div id="mine"></div>
   <div class="no-print" id="share"></div>
+  {gear(g,top=True)}
   <nav class="chips toc no-print" aria-label="목차">{toc(t)}</nav>
 {sections(t)}
   <h2><span class="n hl-o">부록</span>다른 유형 연구 자료</h2>

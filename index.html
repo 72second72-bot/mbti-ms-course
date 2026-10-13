@@ -67,6 +67,7 @@ else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light
     </svg>
   </section>
 
+  <div id="gear" class="no-print"></div>
   <h2><span class="n hl-p">1</span>실습 과목</h2>
   <div class="grid2" id="games"></div>
 
@@ -75,6 +76,8 @@ else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light
 </main>
 <script type="module">
 import {TYPES,GROUPS,group,data,esc,myType,setMyType,bub} from "/js/common.js";
+import {gearHTML} from "/js/gear.js";
+document.getElementById("gear").innerHTML=gearHTML();
 document.getElementById("games").innerHTML=[["quote","b","/guess.html","실습 01","상황 퀴즈: 이 반응, 누구일까?","구체적인 상황 속 반응을 보고 유형 맞히기. 글자별 해설까지"],
  ["book","v","/dayquest.html","실습 02","석사과정 하루 생존기","12번의 선택으로 사는 대학원생의 하루, 생존 칭호와 논문 제목 발급"],
  ["spark","o","/speed.html","실습 03","스피드 감별","5초 안에 E/I·S/N·T/F·J/P 고르기, 감별 속도 등급"],

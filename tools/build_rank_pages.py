@@ -38,6 +38,7 @@ def one(k,i,tp):
   <img src="/share/rank/{name}.jpg" alt="{esc(t)} 카드" width="1080" height="1350" loading="lazy" style="width:100%;height:auto;border:1.5px solid var(--ink);border-radius:6px;margin:8px 0 18px">
   <p class="caption">{cap}</p>
   {tbl}
+  {gear(group(tp["rows"][0][0] if k=="r" else tp["pick"]),cap=(f"1위 {tp['rows'][0][0]} 같은 {GROUPS[group(tp['rows'][0][0])]} 연구생의 필수 장비" if k=="r" else f"{tp['pick']} 같은 {GROUPS[group(tp['pick'])]} 연구생의 필수 장비"))}
   <p class="muted small">* 경향일 뿐, 개인차가 커요. 재미로 봐 주세요.</p>
   <div class="share"><a class="btn sm" href="/test.html">내 유형 무료 검사</a><a class="btn sm ghost" href="/match.html">궁합 보기</a></div>
   <h2><span class="n hl-y">더 보기</span>다른 연구 발표</h2>

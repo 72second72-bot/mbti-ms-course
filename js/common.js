@@ -1,5 +1,6 @@
 // ===== 모든 페이지 공통: 사이트 이름, 위쪽 메뉴, 아래쪽 안내·테마, 데이터 읽기 =====
 import {log} from "/js/stats.js";
+import "/js/outlink.js";
 export {log};
 // 사이트 이름·주소를 바꾸려면 여기 SITE와 tools/site.json 두 곳만 고치면 됨
 export const SITE={name:"MBTI 석사과정",url:"https://mbti-ms-course.vercel.app",insta:"mbti_ms.course",mail:""};

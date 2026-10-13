@@ -454,3 +454,4 @@ h2[id]{scroll-margin-top:70px}
 .gearbtn b{display:block;font-size:16.5px} .gearbtn small{display:block;color:var(--sub);font-size:13.5px}
 @media (hover:hover){.gearbtn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--hl)}}
 .gearnote{margin:8px 0 0;font-size:12px;color:var(--sub)}
+.gear.top{margin:4px 0 22px}

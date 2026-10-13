@@ -265,6 +265,7 @@ def web(d,kind,val,bal,balno):
   <div class="eyebrow" style="margin-top:34px">오늘의 세미나 · {ds}</div>
   <h1 style="margin:6px 0 10px">{esc(title)}</h1>
   {main}
+  {gear_day(d,"오늘의 연구 장비 추천")}
   <h2><span class="n hl-p">토론</span>오늘의 토론 주제 No.{balno}</h2>
   <div class="debate" data-axis="{bal["axis"]}" data-a="{bal["a_pole"]}">
     <button class="dA" data-k="a"><span class="lt">A</span><span class="tx">{esc(bal["a"])}</span><span class="ok">선택</span></button>
