@@ -77,3 +77,4 @@ brand/            프로필 사진·하이라이트 표지·소개글.txt (API�
 - Vercel Cron(Hobby)은 지정한 '시' 안 아무 때나 실행됨 (2026-10-12 첫 실행: 19:41 릴스, 19:42 쓰레드, 20:45 저녁 카드)
 - RSS (2026-10-13 운영자 승인): feed.xml = 최근 30일 오늘의 세미나 페이지, build_pages.feed()가 sitemap()과 함께 매일 갱신(daily.yml git add). index.html에 alternate 링크. 네이버 서치어드바이저 'RSS 제출'은 운영자
 - 검색용 순위·이유 페이지 (2026-10-13 운영자 승인): rank/r01~15·w01~15.html + rank/index.html ← tools/build_rank_pages.py (카드 이미지 + 글자 표 + 다른 발표 6개 링크, og 이미지=카드). tools/rank_card.py를 실행하면 이미지·페이지·sitemap이 함께 갱신
+- 쿠팡 파트너스 (2026-10-13 운영자 승인, ID AF1322845): 유형 페이지 '부록. ○○형 연구생의 필수 장비'(tools/build_pages.py GEAR, 기질 그룹별 검색 결과 링크 4개, rel=sponsored, 수수료 고지 문구) + privacy.html 안내
