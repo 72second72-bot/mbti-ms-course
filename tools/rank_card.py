@@ -79,6 +79,9 @@ if __name__=="__main__":   # 전부 그려서 share/rank/r01.jpg… w01.jpg… (
         for i,tp in enumerate(load(name)):
             fn(tp,i+1).save(os.path.join(out,f"{kind}{i+1:02d}.jpg"),quality=90)
     print("완료",out)
+    import build_rank_pages, build_pages                  # 검색용 페이지(rank/)와 사이트맵도 같이
+    for k,i,tp in build_rank_pages.ALL: build_rank_pages.one(k,i,tp)
+    build_rank_pages.index(); build_pages.sitemap()
 
 def debate_index(d,n):
     """쓰레드 아침 토론 문제 번호 (인스타 스토리 토론과 다른 문제가 나오게 섞음). threads.py·build_daily.py 공용"""
