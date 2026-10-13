@@ -14,7 +14,13 @@ def write(path,text):
     p=os.path.join(ROOT,path); os.makedirs(os.path.dirname(p),exist_ok=True)
     io.open(p,"w",encoding="utf-8",newline="\n").write(text)
 HEAD=io.open(os.path.join(TOOLS,"head.html"),encoding="utf-8").read().strip()
+def short(desc,n=80):
+    """검색 설명은 80자 이내 (네이버 서치어드바이저 권장, 2026-10-13)"""
+    if len(desc)<=n: return desc
+    cut=desc[:n-1]; sp=cut.rfind(" ")
+    return (cut[:sp] if sp>n*0.6 else cut).rstrip(" ,.·:")+"…"
 def page(title,desc,path,body,script="",og_image="og.png"):
+    desc=short(desc)
     url=f'{SITE["url"]}/{path}'.replace("/index.html","/")
     return f'''<!DOCTYPE html>
 <html lang="ko">

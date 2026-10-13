@@ -19,8 +19,8 @@ def one(k,i,tp):
     name=f"{k}{i+1:02d}"; t=title_of(k,tp)
     if k=="r":
         rows="".join(f'<tr class="g-{group(ty)}"><td class="ty">{n+1}위</td><td><b style="color:var(--g)">{ty}</b> <a class="small" href="/types/{ty}.html">{esc(T[ty]["nick"])}</a><span>{b(x)}</span></td></tr>' for n,(ty,x) in enumerate(tp["rows"]))
-        top=", ".join(f"{n+1}위 {ty}" for n,(ty,_) in enumerate(tp["rows"]))
-        desc=f"{t}: {top}. 1위 {tp['rows'][0][0]}는 {plain(tp['rows'][0][1])}"
+        top=" ".join(f"{n+1}위 {ty}" for n,(ty,_) in enumerate(tp["rows"]))
+        desc=f"{t} {top}. 내 유형은 몇 위?"
         lead=f"16유형 중 '{tp['title']}' 유형은 누구일까? MBTI 석사과정 연구진이 꼽은 TOP5예요."
         cap=f"표 1. {esc(t)}"
         tbl=f'<table class="tbl"><tr><th>순위</th><th>유형과 관찰 기록</th></tr>{rows}</table>'
