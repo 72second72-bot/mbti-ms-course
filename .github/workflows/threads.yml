@@ -1,4 +1,4 @@
-# 쓰레드 자동 게시: 한국 09:00 토론, 19:00 오늘의 세미나 (예약이 늦거나 빠질 때 대비해 한 번 더, 이미 올렸으면 건너뜀)
+# 쓰레드 자동 게시: 한국 09:00 토론, 19:00 오늘의 세미나, 20:35 저녁 카드 (예약이 늦거나 빠질 때 대비해 한 번 더, 이미 올렸으면 건너뜀)
 name: 쓰레드 게시
 on:
   schedule:
@@ -6,9 +6,11 @@ on:
     - cron: "0 2 * * *"     # 11:00 (빠질 때 대비)
     - cron: "0 10 * * *"    # 19:00 세미나
     - cron: "0 12 * * *"    # 21:00 (빠질 때 대비)
+    - cron: "35 11 * * *"   # 20:35 저녁 카드
+    - cron: "35 13 * * *"   # 22:35 (빠질 때 대비)
   workflow_dispatch:
     inputs:
-      mode: { description: "morning / evening", default: "morning" }
+      mode: { description: "morning / evening / card", default: "morning" }
       dry: { description: "true면 올리지 않고 글만 보기", default: "false" }
 jobs:
   post:
@@ -17,10 +19,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
+      - run: pip install pillow==10.4.0
       - env:
           PYTHONUNBUFFERED: "1"
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then M="${{ inputs.mode }}"; D="${{ inputs.dry == 'true' && '--dry' || '' }}";
-          else case "${{ github.event.schedule }}" in "0 10 * * *"|"0 12 * * *") M=evening;; *) M=morning;; esac; D=""; fi   # 예약이 몇 시간 늦어도 원래 어느 글인지로 판단
+          else case "${{ github.event.schedule }}" in "0 10 * * *"|"0 12 * * *") M=evening;; "35 11 * * *"|"35 13 * * *") M=card;; *) M=morning;; esac; D=""; fi   # 예약이 몇 시간 늦어도 원래 어느 글인지로 판단
           python tools/threads.py $M $D

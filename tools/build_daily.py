@@ -346,6 +346,8 @@ def build(d):
         im.convert("RGB").save(os.path.join(ROOT,"today",f"p{k}.jpg"),quality=90); names.append(f"p{k}.jpg")
     story.save(os.path.join(ROOT,"today","story1.jpg"),quality=90)
     story_balance(bal,balno+1,head).save(os.path.join(ROOT,"today","story2.jpg"),quality=90)
+    import rank_card; tk=rank_card.debate_index(d,len(BAL))     # 쓰레드 아침 토론 카드 (스토리와 다른 문제)
+    rank_card.debate_card(BAL[tk],tk+1).save(os.path.join(ROOT,"today","th_debate.jpg"),quality=90)
     html,title=web(d,kind,val,bal,balno+1)
     write("today/index.html",html)
     write(f"today/{d.isoformat()}.html",html.replace(f'{SITE["url"]}/today/"',f'{SITE["url"]}/today/{d.isoformat()}.html"'))

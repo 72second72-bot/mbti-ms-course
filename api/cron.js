@@ -9,6 +9,7 @@ const JOBS = {
   reel:       { wf: "reel.yml" },                                           // 19:00 릴스
   threads_pm: { wf: "threads.yml", inputs: { mode: "evening", dry: "false" } }, // 19:00 쓰레드 세미나
   rank:       { wf: "rank.yml" },                                             // 20:30 저녁 한 장 카드 (순위 TOP5 ↔ 유형별 이유)
+  threads_card: { wf: "threads.yml", inputs: { mode: "card", dry: "false" } }, // 20:35 쓰레드 저녁 카드
 };
 module.exports = async (req, res) => {
   if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) return res.status(401).send("unauthorized");

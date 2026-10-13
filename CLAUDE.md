@@ -32,6 +32,7 @@ js/test.js        검사 (60문항 / ?quick=1이면 축마다 앞 5문항). 채�
 js/typepage.js    결과 막대·공유, 45~55%인 축은 '경계형 판정' + 글자 바꾼 유형 링크
 - 2026-10-10 J/P 문항 6개 교체: 누구나 동의할 P 문항(마감 직전 집중 등)과 정리 습관 위주 J 문항 → 약속·결정 방식 위주 (ENFJ가 ENFP로 나온 운영자 피드백)
 - 2026-10-10 60문항 전면 개정: 꼭·반드시·~해야 같은 강조/의무 표현 제거, 축이 섞이는 문항 정리(S/N=정보를 받아들이는 방식(구체·사실 vs 의미·가능성)만, 레시피·설명서·단골집처럼 성실성·익숙함 선호를 묻던 S 문항과 새 골목·생각 튐 같은 새로움 추구 N 문항 교체 / J/P=정리 습관이 아니라 결정·계획 방식 / T/F=누구나 동의할 공감 문항 제외). 축마다 15문항, 앞뒤 글자 7~8개씩, 빠른 검사용 앞 5문항은 양쪽 번갈아
+- 2026-10-13 T 문항 7개 교체: INFJ가 INTJ로 나온 운영자 피드백 → F도 동의할 만한 T 문항(구체적 칭찬·일 잘하는 사람·솔직한 피드백·형평성 등)을 '감정을 희생하더라도 논리를 택하는' 문장으로
 - 개선 후보: OEJTS처럼 양 끝에 두 문장을 놓는 양극 문항(A ←→ B) 형식이 '그렇다' 쏠림에 더 강함
 js/match.js       궁합 점수(52~98), 케미 6축은 chemFit()으로 평균을 점수-6에 맞춤(2026-10-10): S/N 같음 +9, 다름 -4 등 + best/worst ±12~13 + 해시 흔들기 (tools/viz.py score()와 똑같이 유지)
                   2026-10-10 보강: 관계 선택(연인/친구/동료, #A-B-friend), 커플 이름·첫인상·잘 맞는 점·부딪히는 점·활동·싸움 TOP3·하면 좋은 말(data/match_plus.json groups 10조합=기질 NT/NF/SJ/SP 쌍), 케미 6축 레이더(chem(): 글자 규칙 계산, 설명 match_plus radar), 16유형 궁합 지도·16×16 궁합표
@@ -52,7 +53,7 @@ tools/build_reel.py  (예전) 매일 릴스(1080×1920, 약 25초, 직접 합성
 .github/workflows/reel.yml       매일 한국 19:00 tools/post_reel.py → ig.publish_reel (media_type=REELS, share_to_feed=false: 릴스 탭에만 보이고 게시물 그리드에서는 뺌, 2026-10-10 운영자 요청). 인스타 음원은 API로 못 붙임
 .github/workflows/reply.yml      1시간마다 댓글 자동 답글 (tools/reply_comments.py: 유형 적으면 연구 자료 링크, 두 유형이면 궁합 링크) + DM(비공개 답장, 페이지 fb_page_id/messages, recipient.comment_id). DM은 instagram_manage_messages·pages_messaging 권한 + 인스타 '메시지 액세스 허용' + 앱 검수(일반 사용자) 필요, 실패하면 답글만 (2026-10-10). 반응은 유형(영문·한글 별명 엔프피 등)·키워드(mbti·엠비티아이·링크·검사·테스트·궁합·결과·사이트·주소·어디·알려·궁금·디엠/dm·보내·📩)가 있는 댓글만, 그 밖은 아무것도 안 함(운영자 결정)
 api/ig-webhook.js  실시간 댓글(2026-10-10): Meta 웹훅(Instagram comments) → 서명 확인 → DM + 대댓글. Vercel 환경 변수 IG_ACCESS_TOKEN·IG_USER_ID·FB_PAGE_ID·META_APP_SECRET·IG_VERIFY_TOKEN. 페이지 구독은 Actions '인스타 실시간 연결'(tools/ig_subscribe.py)
-tools/threads.py + .github/workflows/threads.yml  쓰레드 @mbti_ms.course 자동 게시(2026-10-10): 09:00 밸런스 토론 글, 19:00 오늘의 세미나(이미지 6장+유형 6줄+링크). reply.yml에서 1시간마다 쓰레드 답글(유형 있는 댓글만). Secrets THREADS_ACCESS_TOKEN(60일, 2026-12-09쯤 만료 → 11월 말 재발급, 앱 'MBTI 석사과정 쓰레드' 사용자 토큰 생성기)
+tools/threads.py + .github/workflows/threads.yml  쓰레드 @mbti_ms.course 자동 게시(2026-10-10): 09:00 밸런스 토론(2026-10-13부터 토론 카드 today/th_debate.jpg = rank_card.debate_card, build_daily가 00시에 그림 + 말머리 HOOK·유도문 ASK 5종 번갈아, 링크는 본문 대신 첫 답글), 19:00 오늘의 세미나(이미지 6장+유형 6줄+링크), 20:35 저녁 카드(card 모드, 인스타 20:30과 같은 그림). reply.yml에서 1시간마다 쓰레드 답글(유형 있는 댓글만). Secrets THREADS_ACCESS_TOKEN(60일, 2026-12-09쯤 만료 → 11월 말 재발급, 앱 'MBTI 석사과정 쓰레드' 사용자 토큰 생성기)
 .github/workflows/check.yml      수동 '인스타 게시물 점검'(읽기 전용, tools/ig_check.py): 최근 20개 게시물 목록 + 첫 학기 게시물 이미지가 새 그림인지 비교 (2026-10-09 확인: 6장 모두 새 그림, 2학기 게시물은 없음)
 .github/workflows/intro.yml      고정 게시물 '개강 안내' 3장 1회 게시 (수동, share/intro/ ← tools/brand.py)
 brand/            프로필 사진·하이라이트 표지·소개글.txt (API로 못 바꿔서 운영자가 앱에서 직접, 배포 제외)
@@ -72,3 +73,5 @@ brand/            프로필 사진·하이라이트 표지·소개글.txt (API�
 - 비밀키는 코드에 넣지 않음 (GitHub Secrets)
 - 데이터·이미지 생성기를 고친 뒤에는 실제로 실행해 이미지를 눈으로 확인
 - 저녁 한 장 카드 (2026-10-12 운영자 승인): 매일 한국 20:30 tools/post_rank.py, 짝수 날 'OO 제일 ~한 MBTI 순위 TOP5'(data/rank_topics.json 15개 → share/rank/r01~15.jpg), 홀수 날 'MBTI별 ~하는 이유'(16유형 한 줄씩, data/why_topics.json 15개, pick=빨간 칸 → w01~15.jpg). 2026-10-12=r01부터. 그림은 tools/rank_card.py(문장 고치면 다시 실행 후 커밋). rank.yml + Vercel Cron job=rank. 주제 30개를 다 쓰면 처음부터 다시 돌므로 새 주제를 JSON에 추가
+- 검색 등록 (2026-10-12): 네이버 서치어드바이저·구글 서치 콘솔 소유 확인 태그(index.html), 사이트맵 제출은 운영자. index.html에 WebSite JSON-LD(이름·별칭·인스타/쓰레드 sameAs)
+- Vercel Cron(Hobby)은 지정한 '시' 안 아무 때나 실행됨 (2026-10-12 첫 실행: 19:41 릴스, 19:42 쓰레드, 20:45 저녁 카드)

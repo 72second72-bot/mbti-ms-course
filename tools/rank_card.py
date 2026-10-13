@@ -79,3 +79,31 @@ if __name__=="__main__":   # 전부 그려서 share/rank/r01.jpg… w01.jpg… (
         for i,tp in enumerate(load(name)):
             fn(tp,i+1).save(os.path.join(out,f"{kind}{i+1:02d}.jpg"),quality=90)
     print("완료",out)
+
+def debate_index(d,n):
+    """쓰레드 아침 토론 문제 번호 (인스타 스토리 토론과 다른 문제가 나오게 섞음). threads.py·build_daily.py 공용"""
+    return (d.toordinal()*7+3)%n
+
+POLE={"E":"외향 E","I":"내향 I","S":"감각 S","N":"직관 N","T":"사고 T","F":"감정 F","J":"판단 J","P":"인식 P"}
+def debate_card(q,no):
+    """쓰레드 아침 토론 카드 (1080×1350): 둘 중 하나 + 성향 힌트"""
+    im,dr=frame(W,H,SITE["name"],f"토론 주제 No.{no}")
+    dr.text((60,160),"오늘의 토론 · 쓰레드 세미나실",font=font("Bold",30),fill=SUB)
+    f1=font("ExtraBold",76); t="둘 중 하나만 고른다면?"; tw=dr.textlength(t,font=f1)
+    dr.rectangle((54,206+46,66+tw,206+92),fill=HL["p"]); dr.text((60,206),t,font=f1,fill=INK)
+    for k,(txt,lab) in enumerate(((q["a"],"A"),(q["b"],"B"))):
+        y0=350+k*370; c=HL["y"] if k==0 else HL["b"]
+        dr.rectangle((72,y0+12,W-48,y0+322),fill=c)
+        dr.rectangle((60,y0,W-60,y0+310),fill=CARD,outline=INK,width=4)
+        dr.rectangle((60,y0,160,y0+96),fill=c); dr.rectangle((60,y0,160,y0+96),outline=INK,width=4)
+        dr.text((110,y0+48),lab,font=font("ExtraBold",56),fill=INK,anchor="mm")
+        f=font("ExtraBold",56); lines=wrap(dr,txt,f,W-280); lh=74
+        for j,ln in enumerate(lines): dr.text((W//2+20,y0+165+(j-(len(lines)-1)/2)*lh),ln,font=f,fill=INK,anchor="mm")
+    dr.ellipse((W//2-56,700-56,W//2+56,700+56),fill=HL["m"],outline=INK,width=4)
+    dr.text((W//2,700),"VS",font=font("ExtraBold",44),fill=INK,anchor="mm")
+    pa=q["a_pole"]; pb=q["axis"].replace(pa,"")
+    y=1062; dr.text((60,y),"연구진 메모",font=font("ExtraBold",30),fill=STAMP)
+    dr.text((60,y+44),f"A를 고르면 {POLE[pa]}, B를 고르면 {POLE[pb]} 쪽일 확률이 높아요",font=font("Regular",30),fill=SUB)
+    dr.text((60,H-200),"답글로 A / B + 내 유형 제출!",font=font("ExtraBold",40),fill=INK)
+    stamp(im,W-150,H-215,78,["토론","개시"],30)
+    return im
