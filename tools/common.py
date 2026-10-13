@@ -51,7 +51,7 @@ GEAR={"NT":("전략 보드게임","머리 쓰는 주말을 위한 연구 장비"
       "SP":("여행 필수템","바로 떠나는 현장 조사 장비","https://link.coupang.com/a/hOo7LYCloq")}
 def gear(g,top=False,cap=None):
     name,why,url=GEAR[g]
-    return (f'<div class="gear no-print{" top" if top else ""}"><p class="caption">{esc(cap or (GROUPS[g]+" 연구생의 필수 장비"))}</p>'
+    return (f'<div class="gear no-print{" gtop" if top else ""}"><p class="caption">{esc(cap or (GROUPS[g]+" 연구생의 필수 장비"))}</p>'
             f'<a class="gearbtn hl-{ {"NT":"v","NF":"m","SJ":"b","SP":"o"}[g] }" href="{url}" target="_blank" rel="sponsored noopener"><span class="gl hl-{ {"NT":"v","NF":"m","SJ":"b","SP":"o"}[g] }">{g}</span>'
             f'<span><b>{name}</b><small>{why} · 쿠팡에서 보기 →</small></span></a>'
             f'<p class="gearnote">이 링크로 구매하시면 쿠팡 파트너스 활동에 따라 일정액의 수수료를 받을 수 있어요.</p></div>')
