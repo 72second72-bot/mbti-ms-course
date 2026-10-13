@@ -22,6 +22,6 @@ jobs:
         run: |
           git config user.name "황민수"
           git config user.email "72second72@gmail.com"
-          git add today sitemap.xml
+          git add today sitemap.xml feed.xml
           git diff --cached --quiet || git commit -m "오늘의 MBTI $(TZ=Asia/Seoul date +%F)"
           git pull --rebase && git push

@@ -75,3 +75,4 @@ brand/            프로필 사진·하이라이트 표지·소개글.txt (API�
 - 저녁 한 장 카드 (2026-10-12 운영자 승인): 매일 한국 20:30 tools/post_rank.py, 짝수 날 'OO 제일 ~한 MBTI 순위 TOP5'(data/rank_topics.json 15개 → share/rank/r01~15.jpg), 홀수 날 'MBTI별 ~하는 이유'(16유형 한 줄씩, data/why_topics.json 15개, pick=빨간 칸 → w01~15.jpg). 2026-10-12=r01부터. 그림은 tools/rank_card.py(문장 고치면 다시 실행 후 커밋). rank.yml + Vercel Cron job=rank. 주제 30개를 다 쓰면 처음부터 다시 돌므로 새 주제를 JSON에 추가
 - 검색 등록 (2026-10-12): 네이버 서치어드바이저·구글 서치 콘솔 소유 확인 태그(index.html), 사이트맵 제출은 운영자. index.html에 WebSite JSON-LD(이름·별칭·인스타/쓰레드 sameAs)
 - Vercel Cron(Hobby)은 지정한 '시' 안 아무 때나 실행됨 (2026-10-12 첫 실행: 19:41 릴스, 19:42 쓰레드, 20:45 저녁 카드)
+- RSS (2026-10-13 운영자 승인): feed.xml = 최근 30일 오늘의 세미나 페이지, build_pages.feed()가 sitemap()과 함께 매일 갱신(daily.yml git add). index.html에 alternate 링크. 네이버 서치어드바이저 'RSS 제출'은 운영자

@@ -106,6 +106,25 @@ def sitemap():
     urls+=sorted(os.path.relpath(p,ROOT).replace(os.sep,"/") for p in glob.glob(os.path.join(ROOT,"today","20*.html")))
     write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
         "".join(f'  <url><loc>{SITE["url"]}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+"</urlset>\n")
+    feed()
+
+def feed(n=30):
+    """RSS (feed.xml): 최근 '오늘의 세미나' 페이지. 네이버 서치어드바이저 'RSS 제출'용 (2026-10-13)"""
+    import re, html as H
+    from email.utils import format_datetime
+    from datetime import datetime, timezone, timedelta
+    items=[]
+    for p in sorted(glob.glob(os.path.join(ROOT,"today","20*.html")),reverse=True)[:n]:
+        d=os.path.basename(p)[:10]; src=open(p,encoding="utf-8").read()
+        t=re.search(r"<title>(.*?)</title>",src,re.S); ds=re.search(r'name="description" content="([^"]*)"',src)
+        when=format_datetime(datetime.fromisoformat(d).replace(hour=0,minute=5,tzinfo=timezone(timedelta(hours=9))))
+        url=f'{SITE["url"]}/today/{d}.html'
+        items.append(f"  <item><title>{t.group(1).strip() if t else d}</title><link>{url}</link><guid>{url}</guid>"
+                     f"<description>{ds.group(1) if ds else ''}</description><pubDate>{when}</pubDate></item>\n")
+    write("feed.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n'
+        f'  <title>{SITE["name"]} | 오늘의 MBTI 세미나</title><link>{SITE["url"]}/</link>\n'
+        '  <description>매일 바뀌는 상황별 16유형 반응 기록. 무료 MBTI 검사·상황 퀴즈·밸런스 게임·궁합</description><language>ko</language>\n'
+        +"".join(items)+"</channel></rss>\n")
 
 if __name__=="__main__":
     for t in TYPES: write(f"types/{t}.html",type_page(t))
