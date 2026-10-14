@@ -33,10 +33,12 @@ def build():
     for kind,tags in TAGS.items():
         seen=set(); rows=[]
         for t in tags:
+            print("해시태그",t,flush=True)
             try:
                 hid=ig._get("ig_hashtag_search",{"user_id":ig.UID,"q":t})["data"][0]["id"]
                 for edge in ("recent_media","top_media"):
-                    r=ig._get(f"{hid}/{edge}",{"user_id":ig.UID,"fields":"id,caption,permalink,like_count,comments_count,timestamp,media_type","limit":40})
+                    r=ig._get(f"{hid}/{edge}",{"user_id":ig.UID,"fields":"id,caption,permalink,like_count,comments_count,timestamp,media_type","limit":25})
+                    print(" ",edge,len(r.get("data",[])),flush=True)
                     for m in r.get("data",[]):
                         cap=m.get("caption") or ""
                         if m["id"] in seen or not HANGUL.search(cap): continue
