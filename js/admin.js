@@ -42,6 +42,25 @@ function engage(E){
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]"); if(!b) return; navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.textContent="복사됨 ✓";});});
 
+// 통계 1~8 + 들러 볼 게시물을 탭으로 나눠 보기 (2026-10-14). 마지막으로 본 탭은 브라우저에 기억
+function sectionTabs(){
+  const hs=[...dash.querySelectorAll(":scope > h2")]; if(!hs.length) return;
+  const bar=document.createElement("div"); bar.className="stabs";
+  const secs=hs.map((h,i)=>{
+    const box=document.createElement("section"); box.className="ssec"; h.before(box);
+    let el=h; const nodes=[];
+    while(el&&!(el!==h&&el.tagName==="H2")){ if(!el.querySelector?.("#logout")) nodes.push(el); el=el.nextElementSibling; }
+    nodes.forEach(x=>box.append(x));
+    const b=document.createElement("button"); b.innerHTML=h.innerHTML.replace(/<span class="muted small">.*<\/span>/,""); b.dataset.i=i; bar.append(b);
+    return box;
+  });
+  secs[0].before(bar);
+  let cur=0; try{cur=Math.min(secs.length-1,+localStorage.getItem("mbti_admin_tab")||0);}catch(e){}
+  const show=i=>{secs.forEach((x,k)=>x.hidden=k!==i); bar.querySelectorAll("button").forEach((b,k)=>{b.classList.toggle("on",k===i); if(k===i) b.scrollIntoView({inline:"center",block:"nearest"});}); try{localStorage.setItem("mbti_admin_tab",i);}catch(e){}};
+  bar.onclick=e=>{const b=e.target.closest("button"); if(b) show(+b.dataset.i);};
+  show(cur);
+}
+
 // 막대그래프 (한 계열, 막대마다 마우스를 올리면 값)
 function bars(rows,{h=150,label=r=>r.t,color="var(--ink)"}={}){
   if(!rows.length) return `<p class="muted small">기록이 아직 없어요.</p>`;
@@ -118,6 +137,7 @@ function render(S,P,E){
   <p style="margin-top:24px"><button class="linkbtn" id="logout">로그아웃</button></p>`;
 
   dash.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{period=b.dataset.p; load();});
+  sectionTabs();
   $("#logout").onclick=()=>{try{sessionStorage.removeItem("mbti_admin");}catch(e){} location.reload();};
   $("#csv").onclick=async()=>{
     const rows=await call("get_records",{pw,d_from:$("#d1").value,d_to:$("#d2").value});

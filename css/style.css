@@ -473,3 +473,12 @@ h2[id]{scroll-margin-top:70px}
 .eng-cap{margin:6px 0;font-size:14px}
 .eng-idea{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg);border:1px dashed var(--line);border-radius:4px;padding:6px 10px;margin:4px 0;font-size:14px}
 .eng-row .btn{margin-top:6px}
+
+/* 관리자: 항목 탭 (2026-10-14) */
+.stabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px;margin:22px 0 4px;border-bottom:1.5px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:5}
+.stabs button{flex:0 0 auto;font:inherit;font-weight:800;font-size:14px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.stabs button .n{font-size:12px;padding:1px 6px}
+.stabs button.on{background:var(--ink);color:var(--paper)}
+.ssec > h2:first-child{margin-top:14px}
+.stabs .n{display:inline-block;min-width:1.4em;text-align:center;border-radius:4px;background:var(--hl,var(--hl-y));color:#191917}
+@media (min-width:700px){.stabs{flex-wrap:wrap;overflow:visible}}
