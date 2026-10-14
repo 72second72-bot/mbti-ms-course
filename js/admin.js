@@ -26,8 +26,21 @@ async function load(){
   const S=await call("get_stats",{pw,period});
   $("#login").hidden=true; dash.hidden=false;
   let P=null; try{P=await (await fetch("/today/post.json?"+Date.now())).json();}catch(e){}
-  render(S,P);
+  let E=null; try{E=await (await fetch("/engage/today.json?"+Date.now())).json();}catch(e){}
+  render(S,P,E);
 }
+
+// 오늘 들러 볼 게시물: 링크 열어 직접 댓글·팔로우 (자동으로 하지 않음 — 인스타 규칙)
+function engage(E){
+  const sec=(k,acc,lab)=>{const L=E.lists[k]||[]; return `<details class="eng" ${k==="mbti"?"open":""}><summary><b>${lab}</b> <span class="muted small">@${acc} 계정으로 · ${L.length}개</span></summary>
+    ${L.map(x=>`<div class="eng-row"><div class="eng-meta"><span class="chip">#${esc(x.tag)}</span> ♥ ${n(x.likes)} · 💬 ${n(x.comments)} · ${x.hours}시간 전</div>
+      <p class="eng-cap">${esc(x.cap)}</p>
+      ${x.ideas.map(t=>`<div class="eng-idea"><span>${esc(t)}</span><button class="linkbtn" data-copy="${esc(t)}">복사</button></div>`).join("")}
+      <a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">게시물 열기 →</a></div>`).join("")||`<p class="muted small">오늘은 고를 만한 게시물이 없어요.</p>`}</details>`;};
+  return `<p class="muted small">링크를 열고 마음에 드는 게시물에 <b>직접</b> 댓글을 달고 팔로우해 주세요. 댓글 예시는 게시물을 보고 살짝 바꿔 쓰면 더 자연스러워요. 하루 10분, 10~15개면 충분해요.</p>
+    ${sec("mbti","mbti_ms.course","MBTI 석사과정")}${sec("saju","naepalnaebon_official","내팔내본")}`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]"); if(!b) return; navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.textContent="복사됨 ✓";});});
 
 // 막대그래프 (한 계열, 막대마다 마우스를 올리면 값)
 function bars(rows,{h=150,label=r=>r.t,color="var(--ink)"}={}){
@@ -45,7 +58,7 @@ const hbars=(obj,names={},colorOf=()=>"var(--ink)")=>{
   return `<table class="hb">${rows.map(([k,v])=>`<tr><th>${esc(names[k]||k)}</th><td><i style="width:${v/max*100}%;background:${colorOf(k)}"></i></td><td class="num">${n(v)} <span class="muted">${Math.round(v/tot*100)}%</span></td></tr>`).join("")}</table>`;
 };
 
-function render(S,P){
+function render(S,P,E){
   const T=S.totals, unitLab=S.unit==="hour"?r=>r.t.slice(11)+"시":S.unit==="month"?r=>r.t.slice(0,7):r=>r.t.slice(5,10).replace("-","/");
   const ser=k=>S.series.map(r=>({t:r.t,v:r[k]}));
   const rate=T.visit?Math.round(T.test/T.visit*100):0;
@@ -86,6 +99,9 @@ function render(S,P){
   ${S.insta.length?`<table class="tbl"><tr><th>시각</th><th>종류</th><th>결과</th><th>내용</th></tr>${S.insta.map(x=>{const d=x.d||{};return `<tr><td class="num">${kst(x.at)}</td><td>${{post:"게시물",story:"스토리",batch:"여러 개",intro:"개강 안내"}[d.what]||esc(d.what||"")}</td>
     <td>${d.status==="ok"?`<span class="ok">성공</span>`:`<span class="bad">실패</span>`}</td><td>${esc(d.title||"")}${d.error?`<br><span class="bad small">${esc(d.error)}</span>`:""}</td></tr>`}).join("")}</table>`:`<p class="muted small">아직 기록이 없어요. 다음 자동 게시부터 쌓여요.</p>`}
   <p class="muted small">실패가 보이면 GitHub 저장소 → Actions에서 해당 작업을 열어 빨간 X를 확인하거나, Claude에게 알려 주세요.</p>
+
+  <h2><span class="n hl-m">+</span>오늘 들러 볼 게시물 <span class="muted small">${E?esc(E.date):"아직 없음"}</span></h2>
+  ${E?engage(E):`<p class="muted small">매일 아침 만들어져요.</p>`}
 
   <h2><span class="n hl-y">7</span>최근 기록</h2>
   <div style="overflow-x:auto"><table class="tbl small"><tr><th>시각</th><th>종류</th><th>페이지</th><th>내용</th><th>기기</th><th>유입</th></tr>

@@ -464,3 +464,12 @@ h2[id]{scroll-margin-top:70px}
 .sg-note{margin:0 0 12px;font-size:13.5px;color:var(--sub)}
 .sg-act{display:flex;gap:8px;flex-wrap:wrap}
 .sg-x{position:absolute;top:10px;right:12px;font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--sub);cursor:pointer}
+
+/* 관리자: 오늘 들러 볼 게시물 (2026-10-14) */
+.eng{border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);padding:10px 14px;margin:10px 0}
+.eng summary{cursor:pointer;padding:4px 0}
+.eng-row{border-top:1px solid var(--line);padding:12px 0}
+.eng-meta{font-size:13px;color:var(--sub)} .eng-meta .chip{font-size:12px;padding:2px 7px}
+.eng-cap{margin:6px 0;font-size:14px}
+.eng-idea{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg);border:1px dashed var(--line);border-radius:4px;padding:6px 10px;margin:4px 0;font-size:14px}
+.eng-row .btn{margin-top:6px}

@@ -1,6 +1,8 @@
-# 오늘 들러 볼 게시물 목록 (읽기 전용). 지금은 수동 시험만
+# 오늘 들러 볼 게시물 목록 (읽기 전용, 매일 한국 07시대). 정시 실행은 Vercel Cron(api/cron.js job=engage), 아래 예약은 예비
 name: 들러 볼 게시물 목록
 on:
+  schedule:
+    - cron: "40 23 * * *"   # 한국 08:40 (예비)
   workflow_dispatch:
     inputs:
       mode: { description: "test / build", default: "build" }
@@ -18,8 +20,8 @@ jobs:
           PYTHONUNBUFFERED: "1"
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: python tools/engage.py ${{ inputs.mode }}
-      - if: ${{ inputs.commit == 'true' }}
+        run: python tools/engage.py ${{ inputs.mode || 'build' }}
+      - if: ${{ github.event_name == 'schedule' || inputs.commit == 'true' }}
         run: |
           git config user.name "황민수"; git config user.email "72second72@gmail.com"
-          git add engage && git commit -m "들러 볼 게시물 목록" && git push || echo "바뀐 것 없음"
+          git add engage && git commit -m "들러 볼 게시물 목록" && (git push || (git pull --no-rebase && git push)) || echo "바뀐 것 없음"

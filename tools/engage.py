@@ -12,6 +12,8 @@ TAGS={"mbti":["엠비티아이","mbti공감","mbti밈","인프피","엔프피","
       "saju":["사주","궁합","오늘의운세","운세","띠별운세","사주팔자"]}
 TYPES=["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"]
 HANGUL=re.compile(r"[가-힣]")
+# 홍보·상담 게시물은 뺌 (점집·타로 가게, 이벤트 미끼 등)
+PROMO=re.compile(r"타로|상담|예약|문의|카톡|오픈채팅|원데이|클래스|할인|이벤트|공구|협찬|광고|DM주세요|디엠주세요|프로필 링크|링크 클릭|사주풀이 신청|전화")
 KST=timezone(timedelta(hours=9))
 def pick(lst,key): return lst[int(hashlib.md5(key.encode()).hexdigest(),16)%len(lst)]
 
@@ -41,7 +43,7 @@ def build():
                     print(" ",edge,len(r.get("data",[])),flush=True)
                     for m in r.get("data",[]):
                         cap=m.get("caption") or ""
-                        if m["id"] in seen or not HANGUL.search(cap): continue
+                        if m["id"] in seen or not HANGUL.search(cap) or PROMO.search(cap): continue
                         seen.add(m["id"])
                         lk,cm=m.get("like_count") or 0,m.get("comments_count") or 0
                         age=(datetime.now(timezone.utc)-datetime.fromisoformat(m["timestamp"].replace("+0000","+00:00"))).total_seconds()/3600
