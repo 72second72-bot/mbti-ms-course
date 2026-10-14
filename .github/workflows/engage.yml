@@ -3,7 +3,9 @@ name: 들러 볼 게시물 목록
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: "test", default: "test" }
+      mode: { description: "test / build", default: "build" }
+      commit: { description: "true면 결과를 커밋(관리자 페이지에 표시)", default: "false" }
+permissions: { contents: write }
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -15,3 +17,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python tools/engage.py ${{ inputs.mode }}
+      - if: ${{ inputs.commit == 'true' }}
+        run: |
+          git config user.name "황민수"; git config user.email "72second72@gmail.com"
+          git add engage && git commit -m "들러 볼 게시물 목록" && git push || echo "바뀐 것 없음"
