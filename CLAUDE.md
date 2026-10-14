@@ -79,3 +79,4 @@ brand/            프로필 사진·하이라이트 표지·소개글.txt (API�
 - 검색용 순위·이유 페이지 (2026-10-13 운영자 승인): rank/r01~15·w01~15.html + rank/index.html ← tools/build_rank_pages.py (카드 이미지 + 글자 표 + 다른 발표 6개 링크, og 이미지=카드). tools/rank_card.py를 실행하면 이미지·페이지·sitemap이 함께 갱신
 - 쿠팡 파트너스 (2026-10-13 운영자 승인, ID AF1322845): 유형 페이지 '부록. ○○형 연구생의 필수 장비'(tools/build_pages.py GEAR, 기질 그룹별 검색 결과 링크 4개, rel=sponsored, 수수료 고지 문구) + privacy.html 안내
 - 쿠팡 확장 (2026-10-13): 필수 장비 버튼을 메인(js/gear.js, 내 유형 그룹 또는 날마다)·유형 페이지 위쪽(공유 아래)·오늘의 세미나(gear_day)·순위/이유 페이지(1위·pick 그룹)에 한 번씩. GEAR·gear()는 tools/common.py로 옮김. js/outlink.js(common.js가 불러옴): 인앱 브라우저에서 바깥 브라우저·쿠팡 앱으로 넘김
+- 스토리 공유 (2026-10-14 운영자 승인): js/card.js 스토리 카드(1080×1920) 아래 '@mbti_ms.course' 노란 태그 스티커 + '태그하고 올리면 연구진이 스토리에서 소개' 문구, 버튼 이름 '인스타 스토리', 저장 뒤 storyGuide() 안내창(올리는 법 3단계 + 계정·링크 복사). 태그된 스토리는 운영자가 앱에서 '스토리에 추가'로 소개

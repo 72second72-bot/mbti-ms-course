@@ -55,6 +55,13 @@ export async function drawCard(d,story=false){
   x.textAlign="left"; x.fillStyle=C.ink; x.font=F(800,40); x.fillText(d.foot||"너도 심사받아 볼래?",60,fy+20);
   x.fillStyle=C.sub; x.font=F(700,30); x.fillText(SITE.url.replace("https://","")+"  ·  @"+SITE.insta,60,fy+74);
   x.fillStyle=C.ink; x.fillRect(60,fy+110,W-120,2);
+  if(story){   // 스토리: 계정 태그 스티커 (태그해서 올리면 연구진이 소개)
+    const tag="@"+SITE.insta; x.font=F(900,54); const tw=x.measureText(tag).width, pw=tw+110, px=(W-pw)/2, py=H-250;
+    x.fillStyle=C.sub; x.font=F(700,30); x.textAlign="center"; x.fillText("태그하고 올리면 연구진이 스토리에서 소개해 드려요",W/2,py-34);
+    x.fillStyle=C.ink; x.fillRect(px+8,py+8,pw,104);
+    x.fillStyle=C.mark; x.fillRect(px,py,pw,104); x.strokeStyle=C.ink; x.lineWidth=4; x.strokeRect(px,py,pw,104);
+    x.fillStyle=C.ink; x.font=F(900,54); x.fillText(tag,W/2,py+72);
+  }
   return new Promise(r=>cv.toBlob(r,"image/png"));
 }
 async function saveBlob(blob,name){
@@ -66,7 +73,7 @@ async function saveBlob(blob,name){
 }
 // 공유 박스: el 안에 그려 넣음. o={title,text,url,card(카드 데이터),name(파일명),extra:[[아이콘,글,링크]]}
 export function shareBox(el,o){
-  const items=[["share","공유하기","s","p"],["link","링크 복사","c","b"],["image","이미지 저장","i","m"],["phone","스토리용 저장","st","v"],...(o.extra||[])];
+  const items=[["share","공유하기","s","p"],["link","링크 복사","c","b"],["image","이미지 저장","i","m"],["phone","인스타 스토리","st","v"],...(o.extra||[])];
   el.innerHTML=`<div class="sharebox">
     <div class="sharehead">${bub("mail","y")}<b>결과 제출함</b><span>친구에게 자랑하고 같이 심사받기</span></div>
     <div class="sharegrid">${items.map(([icn,t,k,c])=>k.startsWith("/")||k.startsWith("#")
@@ -77,6 +84,24 @@ export function shareBox(el,o){
   on("c",()=>copy(o.url));
   const img=story=>async e=>{const b=e.currentTarget; b.disabled=true; const t=b.innerHTML; b.innerHTML=`${bub("pencil","y")}만드는 중…`;
     log("share",{target:story?"story":"image"});
-    try{await saveBlob(await drawCard(o.card,story),`${o.name}${story?"_story":""}.png`);}finally{b.disabled=false;b.innerHTML=t;}};
+    try{await saveBlob(await drawCard(o.card,story),`${o.name}${story?"_story":""}.png`); if(story) storyGuide(o.url);}finally{b.disabled=false;b.innerHTML=t;}};
   on("i",img(false)); on("st",img(true));
+}
+
+// 스토리 이미지 저장 뒤: 인스타에 올리는 법 + 계정·링크 복사 (2026-10-14)
+function storyGuide(url){
+  document.querySelector(".sguide")?.remove();
+  const d=document.createElement("div"); d.className="sguide"; d.setAttribute("role","dialog");
+  d.innerHTML=`<div class="sg-box"><b class="sg-h">인스타 스토리에 올리는 법</b>
+    <ol><li>인스타 앱 → 왼쪽 위 <b>내 스토리 +</b> → 방금 저장한 결과 이미지 고르기</li>
+    <li>스티커 → <b>언급(@)</b> → <b>${SITE.insta}</b> 태그</li>
+    <li>스티커 → <b>링크</b> → 아래 '링크 복사'한 주소 붙여넣기</li></ol>
+    <p class="sg-note">태그해서 올려 주시면 연구진이 스토리에서 소개해 드려요.</p>
+    <div class="sg-act"><button class="btn sm" data-c="h">@${SITE.insta} 복사</button><button class="btn sm ghost" data-c="u">링크 복사</button></div>
+    <button class="sg-x" aria-label="닫기">닫기</button></div>`;
+  document.body.append(d);
+  d.querySelector('[data-c="h"]').onclick=()=>copy("@"+SITE.insta);
+  d.querySelector('[data-c="u"]').onclick=()=>copy(url);
+  d.querySelector(".sg-x").onclick=()=>d.remove();
+  d.onclick=e=>{if(e.target===d) d.remove();};
 }

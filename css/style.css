@@ -455,3 +455,12 @@ h2[id]{scroll-margin-top:70px}
 @media (hover:hover){.gearbtn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--hl)}}
 .gearnote{margin:8px 0 0;font-size:12px;color:var(--sub)}
 .gear.gtop{margin:4px 0 22px}
+
+/* 스토리 올리는 법 안내 (2026-10-14) */
+.sguide{position:fixed;inset:0;z-index:50;background:rgba(25,25,23,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.sg-box{position:relative;width:100%;max-width:460px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 var(--hl-v);padding:20px 18px 16px;margin-bottom:12px}
+.sg-h{display:block;font-size:18px;margin-bottom:8px}
+.sg-box ol{margin:0 0 10px;padding-left:20px;line-height:1.7;font-size:15px}
+.sg-note{margin:0 0 12px;font-size:13.5px;color:var(--sub)}
+.sg-act{display:flex;gap:8px;flex-wrap:wrap}
+.sg-x{position:absolute;top:10px;right:12px;font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--sub);cursor:pointer}
