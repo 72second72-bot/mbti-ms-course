@@ -1,0 +1,17 @@
+# 오늘 들러 볼 게시물 목록 (읽기 전용). 지금은 수동 시험만
+name: 들러 볼 게시물 목록
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "test", default: "test" }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python tools/engage.py ${{ inputs.mode }}
