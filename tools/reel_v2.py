@@ -168,7 +168,7 @@ def build(d,out=None,cover=None):
         for i in range(int(round(dur*FPS))):
             p.stdin.write(draw(i/FPS).convert("RGB").tobytes())
     p.stdin.close(); p.wait()
-    S[1][1](0.9).convert("RGB").resize((540,960)).save(cover,quality=88)        # 표지 = 첫 유형 컷
+    S[0][1](S[0][0]-0.05).convert("RGB").resize((720,1280)).save(cover,quality=90)   # 표지 = 주제 제목 장면(다 나타난 순간). 2026-10-14 전에는 첫 유형 컷이라 늘 INTJ가 표지였음
     shutil.rmtree(tmp,ignore_errors=True)
     print("릴스v2",out,round(os.path.getsize(out)/1e6,2),"MB",round(total,1),"초 ·",title)
     return title
