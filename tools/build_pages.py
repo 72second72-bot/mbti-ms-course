@@ -103,7 +103,7 @@ def index_page():
 
 def sitemap():
     today=date.today().isoformat()
-    urls=["","test.html","types/","games.html","match.html","guess.html","dayquest.html","speed.html","balance.html","today/","privacy.html"]+[f"types/{t}.html" for t in TYPES]
+    urls=["","test.html","types/","games.html","match.html","guess.html","dayquest.html","speed.html","balance.html","today/","lab.html","group.html","love.html","career.html","diploma.html","privacy.html"]+[f"types/{t}.html" for t in TYPES]
     urls+=sorted(os.path.relpath(p,ROOT).replace(os.sep,"/") for p in glob.glob(os.path.join(ROOT,"today","20*.html")))
     urls+=["rank/"]+sorted("rank/"+os.path.basename(p) for p in glob.glob(os.path.join(ROOT,"rank","[rw]*.html")))   # 순위·이유 페이지
     write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#191917">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MBTI 석사과정">
+<meta property="og:image" content="https://mbti-ms-course.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme");}catch(e){}
+if(t==="system")document.documentElement.removeAttribute("data-theme");
+else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
+<title>MBTI 석사 학위증 만들기 | MBTI 석사과정</title>
+<meta name="description" content="내 이름과 MBTI 유형, 학위 논문 제목이 들어간 MBTI 석사 학위증을 무료로 만들어 저장하세요. 스토리·프로필에 올리기 좋은 학위증.">
+<meta property="og:title" content="MBTI 석사 학위증 만들기 | MBTI 석사과정">
+<meta property="og:description" content="내 이름과 유형이 들어간 학위증 발급">
+<meta property="og:url" content="https://mbti-ms-course.vercel.app/diploma.html">
+<link rel="canonical" href="https://mbti-ms-course.vercel.app/diploma.html">
+</head>
+<body>
+<main class="wrap" style="max-width:680px">
+  <div class="eyebrow" style="margin-top:34px;display:flex;align-items:center;gap:8px"><span class="bub hl-y" style="width:34px;height:34px"><i class="ic" style="--i:url(/img/i/diploma.svg);width:20px;height:20px"></i></span>연구실 04</div>
+  <h1 style="margin-top:4px">학위 수여식</h1>
+  <p class="muted">이름과 유형을 넣으면 MBTI 석사 학위증을 발급해 드려요. 이름은 저장하지 않아요.</p>
+  <div class="card" style="margin:14px 0">
+    <label class="caption" for="name">성명</label>
+    <input id="name" class="dname" maxlength="10" placeholder="이름 또는 별명 (10자 이내)">
+    <p class="caption" style="margin:14px 0 6px">전공 (내 유형)</p>
+    <div class="mypick" id="pick" style="max-width:300px;margin:0"></div>
+    <p style="margin:16px 0 0"><button class="btn" id="make">학위증 발급받기</button> <a class="small" href="/test.html" style="margin-left:8px">유형을 모르면 자격시험부터 →</a></p>
+  </div>
+  <div id="res" hidden>
+    <img id="prev" alt="MBTI 석사 학위증" style="width:100%;border:1.5px solid var(--ink);border-radius:6px">
+    <p style="margin:12px 0"><button class="btn" id="save">이미지 저장</button> <button class="btn ghost" id="copy">@mbti_ms.course 복사</button></p>
+    <p class="muted small">스토리에 올릴 때 @mbti_ms.course를 태그해 주시면 연구진이 소개해 드려요.</p>
+  </div>
+  <p class="muted small" style="margin-top:28px">* 재미로 만드는 가상의 학위증이에요. 다른 연구실도 둘러보세요 → <a href="/lab.html">연구실</a></p>
+</main>
+<script type="module" src="/js/diploma.js"></script>
+</body>
+</html>

@@ -36,5 +36,5 @@ shareBox(document.getElementById("share"),{
     one:document.querySelector(".cover .one")?.textContent||"",
     bars:pct?AXES.map(([a,b,an,bn],k)=>[`${an} ${a}`,`${b} ${bn}`,pct[k]]):null,
     stamp:pct?["심사","통과"]:null, foot:pct?"나의 MBTI 심사 결과":"너는 어떤 유형이야?"},
-  extra:[["heart","궁합 보기",`/match.html#${type}-${myType()&&myType()!==type?myType():"ENFP"}`,"p"],["refresh",m?"다시 검사":"나도 검사","/test.html","o"]]
+  extra:[...(m?[["diploma","학위증 받기",`/diploma.html#${type}`,"y"]]:[]),["heart","궁합 보기",`/match.html#${type}-${myType()&&myType()!==type?myType():"ENFP"}`,"p"],["refresh",m?"다시 검사":"나도 검사","/test.html","o"]]
 });

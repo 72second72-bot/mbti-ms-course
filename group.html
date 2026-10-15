@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#191917">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MBTI 석사과정">
+<meta property="og:image" content="https://mbti-ms-course.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme");}catch(e){}
+if(t==="system")document.documentElement.removeAttribute("data-theme");
+else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
+<title>우리 모임 MBTI 케미 분석 - 단톡방 친구들 역할·궁합 | MBTI 석사과정</title>
+<meta name="description" content="친구 3~10명의 MBTI를 넣으면 모임 케미 점수, 각자 역할, 찰떡 짝과 조심할 짝, 단체 여행 시나리오까지. 무료 MBTI 모임 분석.">
+<meta property="og:title" content="우리 모임 MBTI 케미 분석 | MBTI 석사과정">
+<meta property="og:description" content="단톡방 친구들 MBTI를 넣으면 각자 역할과 케미 점수가 나와요">
+<meta property="og:url" content="https://mbti-ms-course.vercel.app/group.html">
+<link rel="canonical" href="https://mbti-ms-course.vercel.app/group.html">
+</head>
+<body>
+<main class="wrap" style="max-width:680px">
+  <div class="eyebrow" style="margin-top:34px;display:flex;align-items:center;gap:8px"><span class="bub hl-b" style="width:34px;height:34px"><i class="ic" style="--i:url(/img/i/chat.svg);width:20px;height:20px"></i></span>연구실 01</div>
+  <h1 style="margin-top:4px">우리 모임 연구</h1>
+  <p class="muted">친구들의 유형을 넣어 보세요. 글자를 누르면 바뀌어요. 3명부터 10명까지 함께 연구할 수 있어요.</p>
+  <div id="rows" class="grows"></div>
+  <div class="gact"><button class="btn sm ghost" id="add">+ 연구원 추가</button><button class="btn" id="go">모임 분석하기</button></div>
+  <div id="out"></div>
+  <p class="muted small" style="margin-top:28px">* 재미로 보는 분석이에요. 다른 연구실도 둘러보세요 → <a href="/lab.html">연구실</a></p>
+</main>
+<script type="module" src="/js/group.js"></script>
+</body>
+</html>

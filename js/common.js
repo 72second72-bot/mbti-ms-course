@@ -28,13 +28,14 @@ export const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.flo
 export function myType(){try{return localStorage.getItem("myType")||"";}catch(e){return ""}}
 export function setMyType(t){try{localStorage.setItem("myType",t);}catch(e){}}
 
-const MENU=[["/","홈"],["/test.html","검사"],["/types/","연구 결과"],["/games.html","게임"],["/match.html","궁합"],["/today/","오늘의 MBTI"]];
+const MENU=[["/","홈"],["/test.html","검사"],["/types/","연구 결과"],["/lab.html","연구실"],["/games.html","게임"],["/match.html","궁합"],["/today/","오늘의 MBTI"]];
 const GAMES=["/guess.html","/dayquest.html","/speed.html","/balance.html"];   // 이 페이지들에선 '게임' 메뉴에 불
+const LABS=["/group.html","/love.html","/career.html","/diploma.html"];   // 이 페이지들에선 '연구실' 메뉴에 불 (2026-10-15)
 export function chrome(){
   const path=location.pathname.replace(/index\.html$/,"");
   const top=document.createElement("header"); top.className="top";
   top.innerHTML=`<div class="wrap"><a class="logo" href="/">${ic("cap")}${SITE.name}<small>M.S. in Personality</small></a><nav class="menu">${
-    MENU.map(([h,t])=>`<a href="${h}"${(h==="/"?path==="/":path.startsWith(h.replace(/\.html$/,""))||(h==="/games.html"&&GAMES.includes(path)))?' aria-current="page"':""}>${t}</a>`).join("")}</nav><a class="igbtn" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener" aria-label="인스타그램 @${SITE.insta}" title="인스타그램 @${SITE.insta}">${ic("insta")}</a></div>`;
+    MENU.map(([h,t])=>`<a href="${h}"${(h==="/"?path==="/":path.startsWith(h.replace(/\.html$/,""))||(h==="/games.html"&&GAMES.includes(path))||(h==="/lab.html"&&LABS.includes(path)))?' aria-current="page"':""}>${t}</a>`).join("")}</nav><a class="igbtn" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener" aria-label="인스타그램 @${SITE.insta}" title="인스타그램 @${SITE.insta}">${ic("insta")}</a></div>`;
   document.body.prepend(top);
   const f=document.createElement("footer");
   f.innerHTML=`<div class="wrap">

@@ -64,7 +64,7 @@ export async function drawCard(d,story=false){
   }
   return new Promise(r=>cv.toBlob(r,"image/png"));
 }
-async function saveBlob(blob,name){
+export async function saveBlob(blob,name){
   const file=new File([blob],name,{type:"image/png"});
   // 휴대폰: 공유 창에서 '이미지 저장' / PC: 바로 내려받기
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return;}catch(e){if(e.name==="AbortError")return;}}
