@@ -211,6 +211,7 @@ h2 .n{display:inline-block;min-width:1.5em;padding:0 .3em;margin-right:6px;text-
 .sharehead .bub{width:34px;height:34px}.sharehead .bub .ic{width:20px;height:20px}
 .sharehead{align-items:center}
 .eyebrow .ic{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.eyebrow .bub .ic{margin:0;vertical-align:0}   /* 동그라미 안 아이콘은 가운데 (2026-10-15) */
 
 /* 축별 형광펜 색: E/I 노랑 · S/N 민트 · T/F 분홍 · J/P 하늘 */
 .pick button.on{background:var(--hl);border-color:var(--ink);color:var(--ink)}
