@@ -80,4 +80,7 @@ export async function copy(url){
 }
 
 chrome();
-log("visit");
+// 방문 세 가지 (2026-10-16): 모든 열람 / 같은 기기 하루 첫 방문(new_today, 한국 날짜) / 처음 온 기기(revisit=false)
+let firstToday=true;
+try{ const d=new Date(Date.now()+9*3600000).toISOString().slice(0,10); firstToday=localStorage.getItem("mbti_lastVisit")!==d; localStorage.setItem("mbti_lastVisit",d); }catch(e){}
+log("visit",{new_today:firstToday});

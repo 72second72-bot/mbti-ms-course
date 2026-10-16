@@ -28,7 +28,8 @@ async function load(){
   let P=null; try{P=await (await fetch("/today/post.json?"+Date.now())).json();}catch(e){}
   let E=null; try{E=await (await fetch("/engage/today.json?"+Date.now())).json();}catch(e){}
   let A=null; try{A=await call("get_ads",{pw,period});}catch(e){A={err:e.message};}   // 광고 클릭 (supabase/mbti_update_1.sql 실행 뒤부터)
-  render(S,P,E,A);
+  let V=null; try{V=await call("get_visits",{pw,period});}catch(e){}   // 방문 세 가지 (supabase/mbti_update_2.sql 실행 뒤부터)
+  render(S,P,E,A,V);
 }
 
 // 오늘 들러 볼 게시물: 링크 열어 직접 댓글·팔로우 (자동으로 하지 않음 — 인스타 규칙)
@@ -78,6 +79,15 @@ const hbars=(obj,names={},colorOf=()=>"var(--ink)")=>{
   return `<table class="hb">${rows.map(([k,v])=>`<tr><th>${esc(names[k]||k)}</th><td><i style="width:${v/max*100}%;background:${colorOf(k)}"></i></td><td class="num">${n(v)} <span class="muted">${Math.round(v/tot*100)}%</span></td></tr>`).join("")}</table>`;
 };
 
+// 방문 세 가지 (2026-10-16): 모든 열람 / 같은 기기 하루 1번 / 같은 기기 누적 1번
+function visitCards(V,T){
+  const c=(l,v,sub,cl)=>`<div class="card vc hl-${cl}"><p class="caption">${l}</p><b>${n(v)}</b><small>${sub}</small></div>`;
+  if(!V) return `<p class="muted small">'하루 1번' 숫자는 Supabase에 <b>supabase/mbti_update_2.sql</b>을 실행하면 보여요. 지금은 페이지 본 횟수 ${n(T.visit)} · 처음 온 기기 ${n(T.new_visit)}</p>`;
+  const td=V.today||{};
+  return `<div class="vcs">${c("① 페이지 본 횟수",V.pv,`새로고침·재접속 모두 · 오늘 ${n(td.pv)}`,"y")}${c("② 방문자 (하루 1번)",V.daily,`같은 기기는 하루 1번 · 오늘 ${n(td.daily)}`,"p")}${c("③ 처음 온 기기 (누적 1번)",V.first,`같은 기기는 처음 한 번만 · 오늘 ${n(td.first)}`,"m")}</div>
+  ${V.daily_since?`<p class="muted small">② 하루 1번 기준은 ${kst(V.daily_since)}부터 세기 시작했어요. 휴대폰·PC, 브라우저가 다르면 다른 기기로 세요.</p>`:""}`;
+}
+
 // 광고(쿠팡) 버튼 클릭 (js/outlink.js가 kind='ad'로 기록, 2026-10-16)
 function adSection(A,T,unitLab){
   const head=`<h2><span class="n hl-p">광고</span>광고(쿠팡) 버튼 클릭</h2>`;
@@ -96,7 +106,7 @@ function adSection(A,T,unitLab){
   <p class="muted small">실제 주문·수익은 쿠팡 파트너스 → 리포트에서 확인해요. 여기 숫자는 '버튼을 누른 횟수'예요.</p>`;
 }
 
-function render(S,P,E,A){
+function render(S,P,E,A,V){
   const T=S.totals, unitLab=S.unit==="hour"?r=>r.t.slice(11)+"시":S.unit==="month"?r=>r.t.slice(0,7):r=>r.t.slice(5,10).replace("-","/");
   const ser=k=>S.series.map(r=>({t:r.t,v:r[k]}));
   const rate=T.visit?Math.round(T.test/T.visit*100):0;
@@ -105,13 +115,14 @@ function render(S,P,E,A){
   <div class="tabs">${PERIODS.map(([k,l])=>`<button data-p="${k}" class="${k===period?"on":""}">${l}</button>`).join("")}
     <span class="muted small" style="margin-left:auto">${S.from} ~ ${S.to} · 전체 기록 ${n(S.all.rows)}줄</span></div>
   <div class="kpis">
-    <div class="kpi hl-y">${bub("search","y")}<span>방문</span><b>${n(T.visit)}</b><small>처음 온 기기 ${n(T.new_visit)}</small></div>
+    <div class="kpi hl-y">${bub("search","y")}<span>방문자 (하루 1번)</span><b>${V?n(V.daily):"-"}</b><small>페이지 본 횟수 ${n(V?V.pv:T.visit)} · 처음 온 기기 ${n(V?V.first:T.new_visit)}</small></div>
     <div class="kpi hl-p">${bub("clipboard","p")}<span>자격시험 완료</span><b>${n(T.test)}</b><small>빠른 검사 ${n(T.quick)} · 방문 대비 ${rate}%</small></div>
     <div class="kpi hl-m">${bub("balance","m")}<span>게임 플레이</span><b>${n(T.game)}</b><small>${Object.entries(S.games).map(([g,v])=>`${GAME[g]||g} ${n(v.plays)}`).join(" · ")||"아직 없음"}</small></div>
     <div class="kpi hl-b">${bub("share","b")}<span>공유</span><b>${n(T.share)}</b><small>${Object.entries(S.targets).map(([k,v])=>`${TARGET[k]||k} ${n(v)}`).join(" · ")||"아직 없음"}</small></div>
   </div>
 
-  <h2><span class="n hl-y">1</span>방문 추이</h2>${bars(ser("visit"),{label:unitLab})}
+  <h2><span class="n hl-y">1</span>방문 추이</h2>${visitCards(V,T)}
+  ${V?`<p class="caption">하루 1번 기준 방문자</p>${bars(V.series.map(r=>({t:r.t,v:r.daily})),{label:unitLab,h:110})}<p class="caption">페이지 본 횟수 (새로고침·재접속 모두)</p>`:""}${bars(ser("visit"),{label:unitLab})}
   <h2><span class="n hl-p">2</span>자격시험 완료 추이</h2>${bars(ser("test"),{label:unitLab,color:"var(--stamp)",h:110})}
 
   <h2><span class="n hl-m">3</span>결과 유형 분포 <span class="muted small">(자격시험 ${n(ttot)}건)</span></h2>
