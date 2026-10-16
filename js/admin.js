@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s), dash=$("#dash");
 let pw=""; try{pw=sessionStorage.getItem("mbti_admin")||"";}catch(e){}
 let period="7d";
 const PERIODS=[["today","오늘"],["7d","7일"],["30d","한 달"],["365d","1년"],["all","전체"]];
-const GAME={guess:"상황 퀴즈",dayquest:"하루 생존기",speed:"스피드 감별",balance:"밸런스 게임",match:"궁합"};
+const GAME={guess:"상황 퀴즈",dayquest:"하루 생존기",speed:"스피드 감별",balance:"밸런스 게임",match:"궁합",group:"우리 모임 연구",love:"연애 연구실",career:"진로 연구실",diploma:"학위 수여식"};
 const KIND={visit:"방문",test:"검사",game:"게임",share:"공유"};
 const TARGET={share:"공유하기",copy:"링크 복사",image:"이미지 저장",story:"스토리 저장"};
 const GC={NT:"var(--nt)",NF:"var(--nf)",SJ:"var(--sj)",SP:"var(--sp)"};
@@ -27,7 +27,8 @@ async function load(){
   $("#login").hidden=true; dash.hidden=false;
   let P=null; try{P=await (await fetch("/today/post.json?"+Date.now())).json();}catch(e){}
   let E=null; try{E=await (await fetch("/engage/today.json?"+Date.now())).json();}catch(e){}
-  render(S,P,E);
+  let A=null; try{A=await call("get_ads",{pw,period});}catch(e){A={err:e.message};}   // 광고 클릭 (supabase/mbti_update_1.sql 실행 뒤부터)
+  render(S,P,E,A);
 }
 
 // 오늘 들러 볼 게시물: 링크 열어 직접 댓글·팔로우 (자동으로 하지 않음 — 인스타 규칙)
@@ -77,7 +78,25 @@ const hbars=(obj,names={},colorOf=()=>"var(--ink)")=>{
   return `<table class="hb">${rows.map(([k,v])=>`<tr><th>${esc(names[k]||k)}</th><td><i style="width:${v/max*100}%;background:${colorOf(k)}"></i></td><td class="num">${n(v)} <span class="muted">${Math.round(v/tot*100)}%</span></td></tr>`).join("")}</table>`;
 };
 
-function render(S,P,E){
+// 광고(쿠팡) 버튼 클릭 (js/outlink.js가 kind='ad'로 기록, 2026-10-16)
+function adSection(A,T,unitLab){
+  const head=`<h2><span class="n hl-p">광고</span>광고(쿠팡) 버튼 클릭</h2>`;
+  if(!A||A.err) return head+`<p class="muted small">아직 광고 통계를 볼 수 없어요. Supabase에 <b>supabase/mbti_update_1.sql</b>을 한 번 실행하면 그때부터 세기 시작해요.${A&&A.err?`<br><span class="bad">${esc(A.err)}</span>`:""}</p>`;
+  const rate=A.visit?(A.total/A.visit*100).toFixed(1):"0";
+  return head+`<div class="kpis">
+    <div class="kpi hl-p">${bub("link","p")}<span>광고 클릭</span><b>${n(A.total)}</b><small>방문 ${n(A.visit)}번 중 ${rate}%</small></div>
+    <div class="kpi hl-y">${bub("phone","y")}<span>휴대폰 / PC</span><b>${n(A.device.mobile||0)} / ${n(A.device.pc||0)}</b><small>관리자 등록 기기는 세지 않아요</small></div></div>
+  ${A.total?`${bars(A.series.map(r=>({t:r.t,v:r.n})),{label:unitLab,h:90})}
+  <div class="grid2"><div class="card"><p class="caption">어느 자리에서 눌렀나</p>${hbars(A.place)}</div>
+  <div class="card"><p class="caption">어떤 물건을 눌렀나</p>${hbars(A.item)}</div></div>
+  <div class="grid2" style="margin-top:12px"><div class="card"><p class="caption">누른 페이지</p>${hbars(A.page)}</div>
+  <div class="card"><p class="caption">어디서 온 사람이 눌렀나</p>${hbars(A.src,{direct:"직접·북마크",instagram:"인스타그램",kakao:"카카오톡",naver:"네이버",google:"구글",other:"기타"})}</div></div>
+  <p class="caption" style="margin-top:14px">최근 클릭</p><table class="tbl"><tr><th>시각</th><th>자리</th><th>물건</th><th>기기</th></tr>${A.recent.map(x=>`<tr><td class="num">${kst(x.at)}</td><td>${esc(x.place||"")}</td><td>${esc(x.item||"")}</td><td>${x.device==="mobile"?"휴대폰":x.device==="pc"?"PC":""}</td></tr>`).join("")}</table>`
+  :`<p class="muted small">이 기간에는 아직 광고 클릭이 없어요.</p>`}
+  <p class="muted small">실제 주문·수익은 쿠팡 파트너스 → 리포트에서 확인해요. 여기 숫자는 '버튼을 누른 횟수'예요.</p>`;
+}
+
+function render(S,P,E,A){
   const T=S.totals, unitLab=S.unit==="hour"?r=>r.t.slice(11)+"시":S.unit==="month"?r=>r.t.slice(0,7):r=>r.t.slice(5,10).replace("-","/");
   const ser=k=>S.series.map(r=>({t:r.t,v:r[k]}));
   const rate=T.visit?Math.round(T.test/T.visit*100):0;
@@ -107,6 +126,8 @@ function render(S,P,E){
   <div class="grid2"><div class="card"><p class="caption">유입 경로</p>${hbars(S.src,{direct:"직접·북마크",instagram:"인스타그램",kakao:"카카오톡",naver:"네이버",google:"구글",other:"기타"})}</div>
   <div class="card"><p class="caption">기기 · 브라우저</p>${hbars(S.device,{mobile:"휴대폰",pc:"PC"})}<div style="height:10px"></div>${hbars(S.browser)}</div></div>
   <div class="card" style="margin-top:12px"><p class="caption">많이 본 페이지</p>${hbars(Object.fromEntries((S.pages||[]).map(p=>[p.page||"?",p.n])))}</div>
+
+  ${adSection(A,T,unitLab)}
 
   <h2><span class="n hl-o">6</span>인스타그램</h2>
   ${P?`<div class="card"><p class="caption" style="margin:0">오늘 (${esc(P.date)}) 게시 예정·게시된 세미나</p><h3 style="margin:4px 0 10px">${esc(P.title)}</h3>
