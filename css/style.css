@@ -523,3 +523,9 @@ h2[id]{scroll-margin-top:70px}
 .tnext{margin:26px 0 6px;text-align:center}
 @media print{.tpane[hidden]{display:block}}
 .tpane .eyebrow+h2{margin-top:14px}
+/* 관리자 숨은 문: 등록된 기기에만 보이는 '관리' (2026-10-16) */
+.admin-door{margin:10px 0 0;text-align:right;font-size:12px}
+.admin-door a{color:var(--sub);text-decoration:none;border-bottom:1px dotted var(--sub)}
+.foot-theme{display:flex;align-items:center;gap:10px;margin-top:12px}
+.foot-theme .theme-seg{margin-top:0}
+.foot-theme > .small{color:var(--sub);user-select:none;-webkit-user-select:none;touch-action:manipulation}

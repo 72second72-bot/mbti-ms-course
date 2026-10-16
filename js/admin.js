@@ -1,6 +1,6 @@
 // ===== 관리자 통계 (manage.html): Supabase mbti.get_stats / get_records / purge_before + 인스타 현황 =====
 import {rpc} from "/js/stats.js";
-import {esc,TYPES,GROUPS,group,bub,ic} from "/js/common.js";
+import {esc,TYPES,GROUPS,group,bub,ic,toast} from "/js/common.js";
 const $=s=>document.querySelector(s), dash=$("#dash");
 let pw=""; try{pw=sessionStorage.getItem("mbti_admin")||"";}catch(e){}
 let period="7d";
@@ -18,7 +18,7 @@ async function call(fn,body){
 }
 $("#login").onsubmit=async e=>{
   e.preventDefault(); pw=$("#pw").value; $("#lmsg").textContent="확인 중…";
-  try{ await load(); try{sessionStorage.setItem("mbti_admin",pw);}catch(e){} }catch(err){ $("#lmsg").textContent=/비밀번호/.test(err.message)?"비밀번호가 맞지 않아요.":"연결 실패: "+err.message; }
+  try{ await load(); try{sessionStorage.setItem("mbti_admin",pw); localStorage.setItem("mbti_admin_dev","1");}catch(e){} }catch(err){ $("#lmsg").textContent=/비밀번호/.test(err.message)?"비밀번호가 맞지 않아요.":"연결 실패: "+err.message; }
 };
 if(pw) load().catch(()=>{});
 
@@ -134,11 +134,12 @@ function render(S,P,E){
     <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
     <p class="caption" style="margin:0 0 8px">이 날짜 이전 기록 지우기 <span class="bad">(되돌릴 수 없어요. 먼저 CSV로 백업하세요)</span></p>
     <input type="date" id="d3"> <button class="btn sm ghost" id="purge">정리하기</button> <span class="small" id="pmsg"></span></div>
-  <p style="margin-top:24px"><button class="linkbtn" id="logout">로그아웃</button></p>`;
+  <p style="margin-top:24px"><button class="linkbtn" id="logout">로그아웃</button> · <button class="linkbtn" id="undev">이 기기 등록 해제</button> <span class="small muted">(등록된 기기는 사이트 맨 아래에 “관리” 글자가 보여요)</span></p>`;
 
   dash.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{period=b.dataset.p; load();});
   sectionTabs();
   $("#logout").onclick=()=>{try{sessionStorage.removeItem("mbti_admin");}catch(e){} location.reload();};
+  $("#undev").onclick=()=>{try{localStorage.removeItem("mbti_admin_dev");}catch(e){} toast("이 기기 등록을 해제했어요"); $("#undev").disabled=true;};
   $("#csv").onclick=async()=>{
     const rows=await call("get_records",{pw,d_from:$("#d1").value,d_to:$("#d2").value});
     if(!rows.length) return alert("그 기간에 기록이 없어요.");

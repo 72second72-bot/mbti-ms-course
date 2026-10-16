@@ -42,9 +42,10 @@ export function chrome(){
     <a class="igcard" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener"><span class="igi">${ic("insta")}</span><span><b>@${SITE.insta}</b><small>매일 세미나 · 밸런스 토론 · 릴스</small></span><span class="igf">팔로우</span></a>
     <div>${SITE.name}은 재미로 보는 성격 유형 검사 사이트예요. 공식 MBTI® 검사가 아니며, 결과는 참고용입니다. MBTI는 The Myers-Briggs Company의 등록상표입니다.</div>
     <div style="margin-top:6px">답 하나하나는 서버로 보내지 않고, 결과 유형 같은 익명 통계만 남아요. <a href="/privacy.html">개인정보처리방침</a> · 인스타그램 <a href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener">@${SITE.insta}</a></div>
-    <div class="theme-seg" role="radiogroup" aria-label="화면 테마">${[["light","밝게"],["dark","어둡게"],["system","시스템"]].map(([v,t])=>`<label><input type="radio" name="theme" value="${v}"><span>${t}</span></label>`).join("")}</div>
+    <div class="foot-theme"><span class="small">화면</span><div class="theme-seg" role="radiogroup" aria-label="화면 테마">${[["light","밝게"],["dark","어둡게"],["system","시스템"]].map(([v,t])=>`<label><input type="radio" name="theme" value="${v}"><span>${t}</span></label>`).join("")}</div></div>
   </div>`;
   document.body.append(f);
+  adminDoor(f.querySelector(".foot-theme > .small"),f.querySelector(".wrap"));
   let saved; try{saved=localStorage.getItem("theme");}catch(e){}
   const cur=saved==="dark"||saved==="system"?saved:"light";
   f.querySelector(`input[value=${cur}]`).checked=true;
@@ -52,6 +53,14 @@ export function chrome(){
     if(r.value==="system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",r.value);
     try{localStorage.setItem("theme",r.value);}catch(e){}
   });
+}
+
+// 관리자 숨은 문 (2026-10-16, 내팔내본과 같은 방식): 맨 아래 '화면' 글자를 3초 안에 5번 누르면 관리자 페이지
+// 들어가도 비밀번호가 있어야 하므로 보안 장치가 아니라 바로가기일 뿐. 관리자 로그인한 기기엔 바닥글에 '관리' 글자
+function adminDoor(lab,foot){
+  if(lab){ let n=0,t=0; lab.addEventListener("click",()=>{ const now=Date.now(); n=now-t<3000?n+1:1; if(n===1) t=now; if(n>=5){ n=0; location.href="/manage.html"; } }); }
+  let dev=false; try{dev=localStorage.getItem("mbti_admin_dev")==="1";}catch(e){}
+  if(dev) foot.insertAdjacentHTML("beforeend",`<p class="admin-door"><a href="/manage.html">관리</a></p>`);
 }
 
 export function toast(msg){
