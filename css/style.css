@@ -515,3 +515,11 @@ h2[id]{scroll-margin-top:70px}
 .lres{text-align:center}.lname{font-size:30px;margin:6px 0}.lone{color:var(--sub);margin:0 0 10px}
 .ltags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .dname{display:block;width:100%;max-width:300px;font:inherit;font-size:17px;padding:10px 12px;margin-top:6px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+/* 오늘의 MBTI: 오늘의 세미나 / 토론 탭 (2026-10-15) */
+.ttabs{margin:30px 0 18px;padding-bottom:12px;border-bottom:1.5px solid var(--line)}
+.ttabs button{font-size:15.5px;padding:8px 16px}
+.tpane[hidden]{display:none}
+.tpane h2 small{font-size:.62em;font-weight:700;margin-left:4px}
+.tnext{margin:26px 0 6px;text-align:center}
+@media print{.tpane[hidden]{display:block}}
+.tpane .eyebrow+h2{margin-top:14px}

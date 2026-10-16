@@ -250,6 +250,11 @@ def type_pages(t,head):
     return out
 
 # ---------- 웹 페이지 ----------
+def week_debate(d,today_i):
+    """이번 주 토론 주제 번호 (월요일마다 바뀜, 오늘의 토론과 겹치면 다음 문제)"""
+    mon=d-timedelta(days=d.weekday()); i=(mon.toordinal()//7*11+5)%len(BAL)
+    return (i+1)%len(BAL) if i==today_i else i
+
 def web(d,kind,val,bal,balno):
     ds=f"{d.month}월 {d.day}일 {WEEK[d.weekday()]}요일"
     if kind=="topic":
@@ -260,31 +265,48 @@ def web(d,kind,val,bal,balno):
         x=T[val]; title=f"이번 주 유형 탐구: {val} {x['nick']}"; desc=x["one"]
         main=f'''<p>{md(x["summary"])}</p><p class="caption">관찰 기록</p><ol class="refs">{"".join(f"<li>{esc(f)}</li>" for f in x["facts"])}</ol>
         <p style="margin-top:18px"><a class="btn sm" href="/types/{val}.html">{val} 연구 자료 전체 보기</a></p>'''
+    wk=week_debate(d,balno-1)
+    def deb(q,i): return f'''<div class="debate" data-axis="{q["axis"]}" data-a="{q["a_pole"]}">
+    <button class="dA" data-k="a"><span class="lt">A</span><span class="tx">{esc(q["a"])}</span><span class="ok">선택</span></button>
+    <div class="vsb">VS</div>
+    <button class="dB" data-k="b"><span class="lt">B</span><span class="tx">{esc(q["b"])}</span><span class="ok">선택</span></button>
+  </div>
+  <p class="dres" id="dres{i}">둘 중 하나를 골라 보세요. 고르면 어느 쪽 성향인지 알려 드려요.</p>'''
+    mon=d-timedelta(days=d.weekday()); sun=mon+timedelta(days=6)
     body=f'''<body>
 <main class="wrap" style="max-width:680px">
-  <div class="eyebrow" style="margin-top:34px">오늘의 세미나 · {ds}</div>
+  <div class="tabs ttabs no-print" role="tablist"><button class="on" data-t="sem" role="tab">오늘의 세미나</button><button data-t="deb" role="tab">토론</button></div>
+  <section class="tpane" data-p="sem">
+  <div class="eyebrow">오늘의 세미나 · {ds}</div>
   <h1 style="margin:6px 0 10px">{esc(title)}</h1>
   {main}
   {gear_day(d,"오늘의 연구 장비 추천")}
-  <h2><span class="n hl-p">토론</span>오늘의 토론 주제 No.{balno}</h2>
-  <div class="debate" data-axis="{bal["axis"]}" data-a="{bal["a_pole"]}">
-    <button class="dA" data-k="a"><span class="lt">A</span><span class="tx">{esc(bal["a"])}</span><span class="ok">선택</span></button>
-    <div class="vsb">VS</div>
-    <button class="dB" data-k="b"><span class="lt">B</span><span class="tx">{esc(bal["b"])}</span><span class="ok">선택</span></button>
-  </div>
-  <p class="dres" id="dres">둘 중 하나를 골라 보세요. 고르면 어느 쪽 성향인지 알려 드려요.</p>
+  <p class="tnext no-print"><button class="btn sm ghost" data-go="deb">오늘의 토론 참여하기 →</button></p>
+  </section>
+  <section class="tpane" data-p="deb" hidden>
+  <div class="eyebrow">토론 · {ds}</div>
+  <h2><span class="n hl-p">No.{balno}</span>오늘의 토론 주제</h2>
+  {deb(bal,1)}
+  <h2><span class="n hl-v">주간</span>이번 주 토론 주제 <small class="muted">{mon.month}.{mon.day}~{sun.month}.{sun.day}</small></h2>
+  {deb(BAL[wk],2)}
   <p class="muted small">더 해 보고 싶다면 <a href="/balance.html">밸런스 게임 16문제</a>로!</p>
+  </section>
   <div class="share"><a class="btn sm" href="/test.html">내 유형 검사</a><a class="btn sm ghost" href="/match.html">궁합 보기</a></div>
   <p class="muted small">매일 아침 새 이야기가 올라와요. 인스타그램 <a href="https://www.instagram.com/{SITE["insta"]}/">@{SITE["insta"]}</a></p>
 </main>'''
     script="""<script>
-(()=>{const d=document.querySelector(".debate");if(!d)return;
-const N={E:"외향 E",I:"내향 I",S:"감각 S",N:"직관 N",T:"사고 T",F:"감정 F",J:"판단 J",P:"인식 P"};
-const ax=d.dataset.axis,a=d.dataset.a,b=ax.replace(a,"");
-d.querySelectorAll("button").forEach(x=>x.onclick=()=>{
- d.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));d.classList.add("picked");
- const p=x.dataset.k==="a"?a:b;
- document.getElementById("dres").innerHTML=`<b>${x.dataset.k.toUpperCase()}</b>를 골랐다면 <mark class="c hl-y">${N[p]}</mark> 쪽 연구생! 이 토론은 ${ax[0]}/${ax[1]}를 가르는 주제예요.`;});})();
+(()=>{const N={E:"외향 E",I:"내향 I",S:"감각 S",N:"직관 N",T:"사고 T",F:"감정 F",J:"판단 J",P:"인식 P"};
+document.querySelectorAll(".debate").forEach(d=>{const ax=d.dataset.axis,a=d.dataset.a,b=ax.replace(a,""),r=d.nextElementSibling;
+ d.querySelectorAll("button").forEach(x=>x.onclick=()=>{
+  d.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));d.classList.add("picked");
+  const p=x.dataset.k==="a"?a:b;
+  r.innerHTML=`<b>${x.dataset.k.toUpperCase()}</b>를 골랐다면 <mark class="c hl-y">${N[p]}</mark> 쪽 연구생! 이 토론은 ${ax[0]}/${ax[1]}를 가르는 주제예요.`;});});
+// 탭: 오늘의 세미나 / 토론 (#debate로 들어오면 토론 탭)
+const tb=document.querySelectorAll(".ttabs button"),ps=document.querySelectorAll(".tpane");
+const show=(t,push)=>{tb.forEach(b=>b.classList.toggle("on",b.dataset.t===t));ps.forEach(p=>p.hidden=p.dataset.p!==t);
+ if(push)history.replaceState(null,"",t==="deb"?"#debate":location.pathname);window.scrollTo(0,0);};
+tb.forEach(b=>b.onclick=()=>show(b.dataset.t,1));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go,1));
+if(location.hash==="#debate")show("deb");})();
 </script>"""
     return page(f'{title} - 오늘의 MBTI {ds} | {SITE["name"]}',f'{ds} 오늘의 MBTI: {title}. {desc}',"today/index.html",body,script), title
 
