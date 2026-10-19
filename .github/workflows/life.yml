@@ -1,0 +1,25 @@
+# 생활 연구 넘겨 보기 8장 만들기 (사진은 Pixabay 무료 사진, Secrets PIXABAY_API_KEY)
+# 문장(data/life_topics.json)이나 그림 코드(tools/life_card.py)를 올리면 저절로 실행 → share/life/에 그림을 커밋 (게시는 안 함)
+name: 생활 연구 카드 만들기
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/life_topics.json", "tools/life_card.py"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install pillow==10.4.0
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python tools/life_card.py
+      - run: |
+          git config user.name "황민수"; git config user.email "72second72@gmail.com"
+          git add share/life
+          git diff --cached --quiet || (git commit -m "생활 연구 카드 그림 갱신" && git pull --rebase origin main && git push)
