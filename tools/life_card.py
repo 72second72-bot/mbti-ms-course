@@ -11,6 +11,7 @@ from build_daily import *
 OUT = os.path.join(ROOT, "share", "life"); PH = os.path.join(OUT, "photos")
 GNAME = {"NT": "분석가형", "NF": "외교관형", "SJ": "관리자형", "SP": "탐험가형"}
 WHITE = (255, 255, 255)
+LAB = lambda tp: tp.get("labels", ["새는 곳", "막는 법"])   # 주제마다 왼쪽·오른쪽 꼬리표
 
 def photo(tid, slot, query, size=None):
     """배경 사진 (세로 1080×1350으로 잘라 씀). 받아 온 사진과 작가 이름은 photos/에 남김"""
@@ -111,7 +112,7 @@ def why(tp, no, total):
     # 이 글 읽는 법
     y = max(y + 10, H - 330); dr.rectangle((60, y, W - 60, y + 200), fill=CARD, outline=INK, width=3)
     dr.text((90, y + 24), "이렇게 읽어 보세요", font=font("ExtraBold", 30), fill=INK)
-    for i, (a, b) in enumerate((("3~6장", "기질별 4유형의 새는 곳과 막는 법"), ("7장", "유형 상관없이 이번 주에 할 일"), ("8장", "내 유형 찾기"))):
+    for i, (a, b) in enumerate((("3~6장", "기질별 4유형의 {}{} {}".format(LAB(tp)[0], "과" if (ord(LAB(tp)[0][-1]) - 0xAC00) % 28 else "와", LAB(tp)[1])), ("7장", "유형 상관없이 이번 주에 할 일"), ("8장", "내 유형 찾기"))):
         dr.text((90, y + 74 + i * 38), a, font=font("ExtraBold", 27), fill=STAMP); dr.text((210, y + 74 + i * 38), b, font=font("Regular", 27), fill=SUB)
     return im
 
@@ -123,11 +124,11 @@ def group_slide(tp, g, no, page, total):
         if i: dr.line((60, top, W - 60, top), fill=LINE, width=2)
         f = font("ExtraBold", 38); dr.rectangle((60, top + 24, 60 + 150, top + 78), fill=GHL[g], outline=INK, width=3)
         dr.text((135 - dr.textlength(t, font=f) / 2, top + 28), t, font=f, fill=INK)
-        x = 236; mw = W - x - 60
-        dr.text((x, top + 22), "새는 곳", font=font("ExtraBold", 25), fill=SUB)
-        yy = rich(dr, x + 108, top + 16, leak, 32, mw - 108, col=INK, gap=1.34, base="Bold")
-        dr.text((x, yy + 8), "막는 법", font=font("ExtraBold", 25), fill=STAMP)
-        rich(dr, x + 108, yy + 2, fix, 32, mw - 108, col=SUB, bcol=INK, gap=1.34, bold_hl=MARK)
+        x = 236; mw = W - x - 60; lw = int(max(dr.textlength(l, font=font("ExtraBold", 25)) for l in LAB(tp))) + 22
+        dr.text((x, top + 22), LAB(tp)[0], font=font("ExtraBold", 25), fill=SUB)
+        yy = rich(dr, x + lw, top + 16, leak, 32, mw - lw, col=INK, gap=1.34, base="Bold")
+        dr.text((x, yy + 8), LAB(tp)[1], font=font("ExtraBold", 25), fill=STAMP)
+        rich(dr, x + lw, yy + 2, fix, 32, mw - lw, col=SUB, bcol=INK, gap=1.34, bold_hl=MARK)
     if d.get("tip"):
         dr.rectangle((60, tipy, W - 60, H - 100), fill=CARD, outline=INK, width=3); dr.rectangle((60, tipy, 76, H - 100), fill=GHL[g])
         rich(dr, 100, tipy + 22, d["tip"], 30, W - 200, col=SUB, bcol=INK, gap=1.42)
