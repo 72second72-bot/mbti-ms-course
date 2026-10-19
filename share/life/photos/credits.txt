@@ -4,3 +4,5 @@ money_SJ	tookapic	https://pixabay.com/photos/shopping-carts-store-supermarket-93
 money_SP	Gustav_Nilsson	https://pixabay.com/photos/delivery-man-food-service-order-4756327/
 money_check	OleksandrPidvalnyi	https://pixabay.com/photos/money-saving-money-piggy-bank-6688955/
 money_end	sweetlouise	https://pixabay.com/photos/calculator-calculation-mathematics-7574111/
+money_why	makamuki0	https://pixabay.com/photos/cash-register-ancient-vintage-ncr-978472/
+money_NT	gomiche	https://pixabay.com/photos/telework-e-learning-girl-laptop-5906362/
