@@ -1,6 +1,4 @@
 money_cover	StockSnap	https://pixabay.com/photos/accessories-purse-bag-watch-gadget-2571416/
-money_why	marsjo	https://pixabay.com/photos/bag-green-shopping-bag-woman-4355625/
-money_NT	8268513	https://pixabay.com/photos/burj-khalifa-dubai-architecture-uae-4926555/
 money_NF	shixugang	https://pixabay.com/photos/coffee-milk-coffee-beans-563800/
 money_SJ	tookapic	https://pixabay.com/photos/shopping-carts-store-supermarket-932135/
 money_SP	Gustav_Nilsson	https://pixabay.com/photos/delivery-man-food-service-order-4756327/

@@ -7,13 +7,13 @@
   "save": "저장해 두고 월급날 다시 보기",
   "photo": {
    "cover": "empty wallet coins",
-   "why": "receipt shopping bags",
-   "NT": "laptop online shopping night",
-   "NF": "coffee cafe friends gift",
-   "SJ": "grocery store cart",
-   "SP": "delivery food takeout",
-   "check": "piggy bank savings notebook",
-   "end": "calculator budget planner"
+   "why": "receipts shopping",
+   "NT": "online shopping laptop",
+   "NF": "gift box",
+   "SJ": "supermarket shelf",
+   "SP": "food delivery",
+   "check": "piggy bank",
+   "end": "calculator money"
   },
   "why": {
    "head": "돈이 새는 건 의지가 아니라 **습관의 빈틈** 때문이에요",

@@ -12,7 +12,7 @@ OUT = os.path.join(ROOT, "share", "life"); PH = os.path.join(OUT, "photos")
 GNAME = {"NT": "분석가형", "NF": "외교관형", "SJ": "관리자형", "SP": "탐험가형"}
 WHITE = (255, 255, 255)
 
-def photo(tid, slot, query):
+def photo(tid, slot, query, size=None):
     """배경 사진 (세로 1080×1350으로 잘라 씀). 받아 온 사진과 작가 이름은 photos/에 남김"""
     os.makedirs(PH, exist_ok=True); p = os.path.join(PH, f"{tid}_{slot}.jpg")
     if not os.path.exists(p):
@@ -36,9 +36,10 @@ def photo(tid, slot, query):
         im = Image.new("RGB", (W, H), (120, 116, 106)); d = ImageDraw.Draw(im)
         d.text((60, H // 2 - 60), "사진 자리", font=font("ExtraBold", 70), fill=(150, 146, 136))
         d.text((60, H // 2 + 30), query, font=font("Bold", 40), fill=(150, 146, 136))
-    s = max(W / im.width, H / im.height); im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
-    x, y = (im.width - W) // 2, (im.height - H) // 2
-    return im.crop((x, y, x + W, y + H))
+    w, h = size or (W, H)   # 띠에 넣을 때는 띠 크기에 맞춰 잘라 피사체가 보이게
+    s = max(w / im.width, h / im.height); im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
+    x, y = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h))
 
 def dim(im, box, alpha):
     """사진 위 글씨가 잘 보이게 검정 반투명 덮기"""
@@ -54,14 +55,14 @@ def words(text):
         if part: endsp = part.endswith(" ")
     return out
 
-def rich(dr, x, y, text, size, maxw, col=SUB, bcol=INK, gap=1.45, bold_hl=None, base="Regular"):
+def rich(dr, x, y, text, size, maxw, col=SUB, bcol=INK, gap=1.45, bold_hl=None, base="Regular", full=False):
     """줄바꿈 + 굵게(색 바꿈, 형광펜 밑줄 선택). 마지막 줄 아래 y를 돌려줌"""
     fr, fb = font(base, size), font("ExtraBold", size); sp = dr.textlength(" ", font=fr); cx = x; prev = False
     for w, b, s in words(text):
         f = fb if b else fr; tw = dr.textlength(w, font=f); x0 = cx
         if s and cx > x: cx += sp
         if cx > x and cx + tw > x + maxw: cx = x; y += int(size * gap); x0 = cx
-        if b and bold_hl: dr.rectangle(((x0 if prev else cx) - 2, y + int(size * .62), cx + tw + 2, y + int(size * 1.08)), fill=bold_hl)
+        if b and bold_hl: dr.rectangle(((x0 if prev else cx) - (8 if full else 2), y + int(size * (.12 if full else .62)), cx + tw + (8 if full else 2), y + int(size * (1.22 if full else 1.08))), fill=bold_hl)   # full: 사진 위 제목은 글자 전체를 덮는 상자
         prev = b
         dr.text((cx, y), w, font=f, fill=bcol if b else col); cx += tw
     return y + int(size * gap)
@@ -77,18 +78,18 @@ def chrome(dr, no, page, total, dark=True):
 
 def band(tp, slot, head, no, page, total, bh=440, label=None, lab_col=None):
     """위쪽 사진 띠 + 큰 강조 문장, 아래쪽 종이 영역. (im, dr, 종이 시작 y)"""
-    im = photo(tp["id"], slot, tp["photo"][slot]); im = dim(im, (0, 0, W, bh), 120)
-    dr = ImageDraw.Draw(im); dr.rectangle((0, bh, W, H), fill=PAPER); dr.rectangle((0, bh, W, bh + 6), fill=INK)
+    im = Image.new("RGB", (W, H), PAPER); im.paste(photo(tp["id"], slot, tp["photo"][slot], (W, bh)), (0, 0)); im = dim(im, (0, 0, W, bh), 140)
+    dr = ImageDraw.Draw(im); dr.rectangle((0, bh, W, bh + 6), fill=INK)
     chrome(dr, no, page, total); pnum(dr, page, total, SUB)
     y = bh - 70 - 2 * 74
     if label:
         f = font("ExtraBold", 34); tw = dr.textlength(label, font=f)
         dr.rectangle((60, y - 70, 60 + tw + 28, y - 18), fill=lab_col, outline=INK, width=3); dr.text((74, y - 66), label, font=f, fill=INK)
-    rich(dr, 60, y, head, 58, W - 120, col=WHITE, bcol=INK, gap=1.28, bold_hl=MARK, base="ExtraBold")
+    rich(dr, 60, y, head, 58, W - 120, col=WHITE, bcol=INK, gap=1.32, bold_hl=MARK, base="ExtraBold", full=True)
     return im, dr, bh + 6
 
 def cover(tp, no, total):
-    im = dim(photo(tp["id"], "cover", tp["photo"]["cover"]), (0, 0, W, H), 135); dr = ImageDraw.Draw(im)
+    im = dim(photo(tp["id"], "cover", tp["photo"]["cover"]), (0, 0, W, H), 110); im = dim(im, (0, 560, W, H), 120); dr = ImageDraw.Draw(im)
     chrome(dr, no, 1, total)
     y = 640
     for line, z in ((tp["title"], 92), (tp["title2"], 92)):
@@ -144,7 +145,7 @@ def check(tp, no, total):
 def end(tp, no, total):
     e = tp["end"]; im = dim(photo(tp["id"], "end", tp["photo"]["end"]), (0, 0, W, H), 150); dr = ImageDraw.Draw(im)
     chrome(dr, no, total, total)
-    y = rich(dr, 60, 420, e["head"], 72, W - 120, col=WHITE, bcol=INK, gap=1.3, bold_hl=MARK, base="ExtraBold")
+    y = rich(dr, 60, 420, e["head"], 72, W - 120, col=WHITE, bcol=INK, gap=1.34, bold_hl=MARK, base="ExtraBold", full=True)
     y += 40; dr.rectangle((60, y, W - 60, y + 250), fill=CARD, outline=INK, width=4)
     dr.text((96, y + 34), "저장해 두고 다시 보기", font=font("ExtraBold", 40), fill=INK)
     dr.text((96, y + 96), "친구 유형도 궁금하면 공유하기", font=font("ExtraBold", 40), fill=INK)
