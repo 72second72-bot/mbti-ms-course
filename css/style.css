@@ -536,3 +536,43 @@ h2[id]{scroll-margin-top:70px}
 .vcs .vc b{display:block;font-size:26px;font-weight:900;line-height:1.2}
 .vcs .vc small{color:var(--sub);font-size:12px}
 @media (max-width:600px){.vcs{grid-template-columns:1fr}}
+/* 검사: 고른 강도 글자 (2026-10-20) */
+.scalepick{min-height:1.6em;text-align:center;font-weight:800;font-size:15px;color:var(--sub);margin-top:6px;transition:opacity .15s}
+.scalepick.on{color:var(--ink)}
+.scalepick.on.v0,.scalepick.on.v1,.scalepick.on.v2{color:var(--stamp)}
+/* 유형 페이지: 경계 축 둘 이상이면 혼합 판정 안내 (2026-10-20) */
+.cover .mixnote{margin:6px auto 12px;max-width:520px;padding:10px 14px;border:2px solid var(--ink);background:var(--hl-y);color:#191917;text-align:center;line-height:1.5}
+.cover .mixnote>b{display:block;font-size:18px}
+.cover .mixnote span{font-size:13.5px}
+.cover.mixed .ty{opacity:.82}
+/* 홈: 방문 목적별 세 갈래 (2026-10-20) */
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 26px}
+.path{border:2px solid var(--ink);background:var(--card);padding:16px 16px 14px;box-shadow:5px 5px 0 var(--hl);position:relative}
+.path .pno{display:inline-block;background:var(--hl);color:#191917;font-weight:900;font-size:13px;padding:1px 8px;margin-bottom:6px}
+.path h3{margin:0 0 6px;font-size:20px}
+.path p{margin:0 0 12px;color:var(--sub);font-size:14px;line-height:1.55}
+.path .pbtns{display:flex;flex-direction:column;gap:8px}
+.path .pbtns .btn{display:flex;justify-content:space-between;align-items:center;width:100%}
+.path .pbtns .btn small{opacity:.8;font-weight:600}
+.plinks{list-style:none;margin:0;padding:0}
+.plinks li{padding:7px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.plinks li:first-child{border-top:0}
+.plinks a{font-weight:700}
+@media (max-width:760px){.paths{grid-template-columns:1fr}}
+/* 유형 페이지: 30초 요약·상황별 바로가기·연구실 연결 (2026-10-20) */
+.q30{border:2px solid var(--ink);background:var(--card);padding:16px 18px;margin:18px 0 14px}
+.q30-one{font-size:18px;margin:0 0 12px}
+.q30-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.q30-grid ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.q30-grid p{margin:6px 0 0;font-size:14.5px}
+.q30 .lab{display:inline-block;background:var(--hl);color:#191917;font-weight:800;font-size:13px;padding:1px 7px}
+.q30-go{display:flex;flex-wrap:wrap;gap:8px}
+.q30-go a{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);background:color-mix(in srgb,var(--hl) 60%,var(--card));color:var(--ink);padding:6px 12px;font-weight:800;font-size:14px;text-decoration:none}
+.q30-go a .ic{width:16px;height:16px}
+@media (max-width:640px){.q30-grid{grid-template-columns:1fr}}
+.tocbox{margin:0 0 10px}
+.tocbox summary{cursor:pointer;font-weight:700;color:var(--sub);font-size:14px;padding:6px 0}
+.lablink{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:14px 0 4px;padding:10px 14px;border:1.5px dashed var(--ink);text-decoration:none;color:var(--ink)}
+.lablink span{font-size:12px;font-weight:800;background:var(--hl-y);color:#191917;padding:0 6px}
+.lablink small{color:var(--sub);font-size:13.5px}
+.stamp[hidden]{display:none}   /* 검사 결과가 아닐 때 "심사 통과" 도장이 보이던 것 (2026-10-20) */

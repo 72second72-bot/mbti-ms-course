@@ -1,6 +1,7 @@
 // ===== 성격유형 검사: 한 문항씩 7단계로 답하면 네 축 비율을 계산해 유형 페이지로 이동 =====
 import {data,esc,setMyType,AXES,bub,ic,log} from "/js/common.js";
 const quick=new URLSearchParams(location.search).has("quick");
+if(quick) document.title="빠른 MBTI 검사 (20문항, 약 3분) - MBTI 석사과정";   // 빠른 검사인데 탭 제목이 60문항으로 보이던 것 (2026-10-20)
 const ALL=await data("questions");
 // 빠른 검사: 축마다 앞에서 5문항씩 (늘 같은 문항이라 결과가 일정함)
 const Q=quick?ALL.filter((q,i)=>ALL.slice(0,i).filter(x=>x.axis===q.axis).length<5):ALL;
@@ -43,7 +44,8 @@ function draw(){
       <div class="scale">
         ${[48,40,32,26,32,40,48].map((s,k)=>`<button style="width:${s}px;height:${s}px" class="v${k} ${ans[i]===k+1?"on":""}" data-v="${k+1}" aria-label="${LAB[k]}" title="${LAB[k]}"></button>`).join("")}
       </div>
-      <div class="scalelab"><span class="no">아니다</span><span class="mid">보통</span><span class="yes">그렇다</span></div>
+      <div class="scalelab"><span class="no">전혀 아니다</span><span class="mid">보통</span><span class="yes">매우 그렇다</span></div>
+      <div class="scalepick" id="pick" aria-live="polite">${ans[i]?LAB[ans[i]-1]:"&nbsp;"}</div>
     </div>
     <div class="qnav">
       <button class="linkbtn" id="prev" ${i===0?"disabled":""}>← 이전</button>
@@ -52,11 +54,12 @@ function draw(){
   app.querySelectorAll(".scale button").forEach(b=>b.onclick=()=>{
     ans[i]=+b.dataset.v; try{sessionStorage.setItem(KEY,JSON.stringify(ans));}catch(e){}
     app.querySelectorAll(".scale button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    const pk=app.querySelector("#pick"); pk.textContent=LAB[+b.dataset.v-1]; pk.className="scalepick on v"+(+b.dataset.v-1);   // 고른 강도를 글자로 잠깐 보여 줌
     setTimeout(()=>{
       if(i>=Q.length-1) return finish();
       i++;
       if(i%PER===0) breakTime(); else draw();
-    },200);
+    },380);
   });
   app.querySelector("#prev").onclick=()=>{if(i>0){i--;draw();}};
   const n=app.querySelector("#next"); if(n) n.onclick=()=>{i++;draw();};

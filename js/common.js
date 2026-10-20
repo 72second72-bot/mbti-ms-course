@@ -83,4 +83,5 @@ chrome();
 // 방문 세 가지 (2026-10-16): 모든 열람 / 같은 기기 하루 첫 방문(new_today, 한국 날짜) / 처음 온 기기(revisit=false)
 let firstToday=true;
 try{ const d=new Date(Date.now()+9*3600000).toISOString().slice(0,10); firstToday=localStorage.getItem("mbti_lastVisit")!==d; localStorage.setItem("mbti_lastVisit",d); }catch(e){}
-log("visit",{new_today:firstToday});
+// 검사 페이지는 빠른/정밀을 나눠 기록 → 관리자에서 '검사 페이지 열람 대비 완료율' (2026-10-20)
+log("visit",{new_today:firstToday,...(location.pathname==="/test.html"&&new URLSearchParams(location.search).has("quick")?{page:"/test.html?quick"}:{})});

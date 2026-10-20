@@ -15,6 +15,15 @@ if(m){
       <div class="bar hl-${"ympb"[k]}"><div class="lbl"><span class="${w?"w":""}">${an} ${a} ${p}%</span><span class="${w?"":"w"}">${100-p}% ${b} ${bn}</span></div>
       <div class="track"><i style="width:${w?p:100-p}%" class="${w?"":"r"}"></i></div></div>`}).join("")}</div>
     ${edge(pct)}</div>`;
+  mixed(pct);
+}
+// 경계 축이 둘 이상이면 표지 맨 위부터 '고르게 나타났어요'로 (큰 유형명만 기억하지 않게, 2026-10-20)
+function mixed(pct){
+  const near=AXES.map((ax,k)=>Math.abs(pct[k]-50)<=5?k:-1).filter(k=>k>=0); if(near.length<2) return;
+  const cov=document.querySelector(".cover"); cov.classList.add("mixed");
+  const lead=near.length===4?"네 가지 성향이 모두 고르게 나타났어요":`${near.length}가지 성향이 거의 반반으로 나타났어요`;
+  cov.querySelector(".ty").insertAdjacentHTML("beforebegin",`<div class="mixnote"><b>${lead}</b><span>아래는 그중 <b>가장 가까운 유형</b>이에요. 한 유형으로 딱 잘라 말하기 어려운 결과라, 함께 볼 유형도 꼭 읽어 보세요.</span></div>`);
+  const st=cov.querySelector(".stamp"); if(st) st.innerHTML="혼합<br>판정";
 }
 function edge(pct){
   // 45~55%인 축은 경계형: 그 글자를 뒤집은 유형도 함께 안내

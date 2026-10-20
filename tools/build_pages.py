@@ -19,6 +19,17 @@ FNAME={"N":"직관","S":"감각","T":"사고","F":"감정"}
 SECS=[("개요","summary"),("강점과 한계","sw"),("공감 포인트","facts"),("자주 하는 말","says"),("연애할 때","love"),("일·학교에서","work"),
       ("친구 사이에서","friend"),("일상 스타일","life"),("이렇게 말해 주세요","say"),("반전 매력","hidden"),("하루 시간표","day"),
       ("스트레스 반응","stress"),("제언","tips"),("어울리는 직업","jobs"),("궁합","match")]
+# 30초 요약 + 상황별 바로가기 (2026-10-20: 목차 15개가 첫 방문에 부담이라는 의견 → 요약 먼저, 전체 목차는 접기)
+QUICK=[("연애할 때","love","heart","p"),("친구 사이에서","friend","quote","m"),("일·학교에서","work","pencil","b"),("스트레스 받을 때","stress","bell","o"),("궁합","match","balance","v")]
+def quick30(t):
+    d=T[t]; tip=plain(d["tips"]).split(". ")[0].rstrip(".")+"."
+    return f'''<section class="q30 no-print"><p class="caption" style="margin:0 0 8px">30초 요약</p>
+    <p class="q30-one"><b>{esc(d["one"])}</b></p>
+    <div class="q30-grid"><div><span class="lab hl-m">강점</span><ul>{lis(d["strengths"][:2])}</ul></div><div><span class="lab hl-p">조심할 점</span><ul>{lis(d["weaknesses"][:1])}</ul></div>
+    <div><span class="lab hl-y">기억할 한마디</span><p>{esc(tip)}</p></div></div>
+    <p class="caption" style="margin:14px 0 8px">궁금한 상황부터 읽어 보세요</p>
+    <div class="q30-go">{"".join(f'<a href="#s-{k}" class="hl-{c}"><i class="ic" style="--i:url(/img/i/{i}.svg)"></i>{n}</a>' for n,k,i,c in QUICK)}</div></section>'''
+def lablink(page,name,desc): return f'<a class="lablink no-print" href="/{page}.html"><span>연구실 연결</span><b>{name}</b><small>{desc} →</small></a>'
 def toc(t): return "".join(f'<a class="chip" href="#s-{k}">{i+1}. {n}</a>' for i,(n,k) in enumerate(SECS))
 def icard(icon,c,title,text): return f'<div class="icard hl-{c}"><div class="h"><span class="bub hl-{c}"><i class="ic" style="--i:url(/img/i/{icon}.svg)"></i></span>{title}</div><p>{md(text)}</p></div>'
 def sections(t):
@@ -34,9 +45,11 @@ def sections(t):
     out.append(h2("says")+f'<ol class="refs">{lis("“"+y+"”" for y in d["says"])}</ol>')
     L=x["love_detail"]
     out.append(h2("love")+f'<p>{md(d["love"])}</p><div class="cards4">{icard("heart","p","좋아할 때 신호",L["signal"])}{icard("calendar","y","이상적인 데이트",L["date"])}{icard("spark","o","싸울 때",L["fight"])}{icard("book","m",f"{t}와 연애하는 법",L["how_to"])}</div>')
+    out[-1]+=lablink("love","연애 연구실","12문제로 알아보는 나의 연애 스타일 8가지")
     W=x["work_detail"]
     out.append(h2("work")+f'<p>{md(d["work"])}</p><div class="cards4">{icard("pencil","b","일하는 스타일",W["style"])}{icard("cap","v","상사일 때",W["boss"])}{icard("clipboard","y","후배·신입일 때",W["junior"])}{icard("chat","m","팀에서 맡는 역할",W["role"])}</div>')
-    out.append(h2("friend")+f'<p>{md(d["friend"])}</p>')
+    out[-1]+=lablink("career",f"진로 연구실","{t}에게 맞는 일·환경·동료 처방전".format(t=t))
+    out.append(h2("friend")+f'<p>{md(d["friend"])}</p>'+lablink("group","우리 모임 연구","친구들 유형을 넣으면 팀 이름·역할·제일 잘 맞는 짝이 나와요"))
     F=x["life"]
     out.append(h2("life")+f'<div class="cards4">{icard("diploma","y","돈 쓰는 스타일",F["money"])}{icard("book","b","공부 스타일",F["study"])}{icard("phone","p","SNS·카톡 스타일",F["sns"])}{icard("calendar","m","여행 스타일",F["travel"])}</div>')
     out.append(h2("say")+f'<div class="saybox"><div class="card yes"><p class="caption" style="margin:0">{t}에게 하면 좋은 말</p><ul>{lis("“"+y+"”" for y in x["dos"])}</ul></div><div class="card no"><p class="caption" style="margin:0">피하면 좋은 말</p><ul>{lis("“"+y+"”" for y in x["donts"])}</ul></div></div>')
@@ -71,9 +84,10 @@ def type_page(t):
     <div class="meta">분류: {GROUPS[g]} ({g}) · 키워드 {len(d["keywords"])}개 · 관찰 기록 {len(d["facts"])}건</div>
   </section>
   <div id="mine"></div>
+  {quick30(t)}
   <div class="no-print" id="share"></div>
   {gear(g,top=True)}
-  <nav class="chips toc no-print" aria-label="목차">{toc(t)}</nav>
+  <details class="tocbox no-print"><summary>전체 목차 {len(SECS)}개 보기</summary><nav class="chips toc" aria-label="목차">{toc(t)}</nav></details>
 {sections(t)}
   <h2><span class="n hl-o">부록</span>다른 유형 연구 자료</h2>
   <div class="grid4">{others}</div>

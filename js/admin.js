@@ -106,6 +106,12 @@ function adSection(A,T,unitLab){
   <p class="muted small">실제 주문·수익은 쿠팡 파트너스 → 리포트에서 확인해요. 여기 숫자는 '버튼을 누른 횟수'예요.</p>`;
 }
 
+// 검사 완료율: 검사 페이지 열람(정밀 /test.html, 빠른 /test.html?quick) 대비 완료 (2026-10-20부터 빠른 검사 열람을 따로 셈)
+function testRate(S,T){
+  const pg=Object.fromEntries((S.pages||[]).map(p=>[p.page,p.n])), fv=pg["/test.html"]||0, qv=pg["/test.html?quick"]||0, fd=T.test-T.quick, pc=(a,b)=>b?Math.round(a/b*100)+"%":"-";
+  return `정밀 ${n(fd)}/${n(fv)} 열람 (${pc(fd,fv)}) · 빠른 ${n(T.quick)}/${n(qv)} (${pc(T.quick,qv)})`;
+}
+
 function render(S,P,E,A,V){
   const T=S.totals, unitLab=S.unit==="hour"?r=>r.t.slice(11)+"시":S.unit==="month"?r=>r.t.slice(0,7):r=>r.t.slice(5,10).replace("-","/");
   const ser=k=>S.series.map(r=>({t:r.t,v:r[k]}));
@@ -116,7 +122,7 @@ function render(S,P,E,A,V){
     <span class="muted small" style="margin-left:auto">${S.from} ~ ${S.to} · 전체 기록 ${n(S.all.rows)}줄</span></div>
   <div class="kpis">
     <div class="kpi hl-y">${bub("search","y")}<span>방문자 (하루 1번)</span><b>${V?n(V.daily):"-"}</b><small>페이지 본 횟수 ${n(V?V.pv:T.visit)} · 처음 온 기기 ${n(V?V.first:T.new_visit)}</small></div>
-    <div class="kpi hl-p">${bub("clipboard","p")}<span>자격시험 완료</span><b>${n(T.test)}</b><small>빠른 검사 ${n(T.quick)} · 방문 대비 ${rate}%</small></div>
+    <div class="kpi hl-p">${bub("clipboard","p")}<span>자격시험 완료</span><b>${n(T.test)}</b><small>${testRate(S,T)}</small></div>
     <div class="kpi hl-m">${bub("balance","m")}<span>게임 플레이</span><b>${n(T.game)}</b><small>${Object.entries(S.games).map(([g,v])=>`${GAME[g]||g} ${n(v.plays)}`).join(" · ")||"아직 없음"}</small></div>
     <div class="kpi hl-b">${bub("share","b")}<span>공유</span><b>${n(T.share)}</b><small>${Object.entries(S.targets).map(([k,v])=>`${TARGET[k]||k} ${n(v)}`).join(" · ")||"아직 없음"}</small></div>
   </div>
