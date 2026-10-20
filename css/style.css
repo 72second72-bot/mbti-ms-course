@@ -554,10 +554,14 @@ h2[id]{scroll-margin-top:70px}
 .path .pbtns{display:flex;flex-direction:column;gap:8px}
 .path .pbtns .btn{display:flex;justify-content:space-between;align-items:center;width:100%}
 .path .pbtns .btn small{opacity:.8;font-weight:600}
-.plinks{list-style:none;margin:0;padding:0}
-.plinks li{padding:7px 0;border-top:1px dashed var(--line);font-size:14.5px}
-.plinks li:first-child{border-top:0}
-.plinks a{font-weight:700}
+.plinks{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.plinks li{border-bottom:1px solid var(--line)}
+.plinks a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;color:var(--ink);text-decoration:none}
+.plinks a b{font-weight:800;font-size:15.5px;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--hl) 0%,transparent) 62%);transition:background .15s}
+.plinks a small{display:block;color:var(--sub);font-size:13px;margin-top:1px}
+.plinks a i{font-style:normal;font-weight:800;color:var(--sub);transition:transform .15s}
+.plinks a:hover b,.plinks a:focus-visible b{background:linear-gradient(transparent 58%,var(--hl) 58%)}
+.plinks a:hover i{transform:translateX(3px);color:var(--ink)}
 @media (max-width:760px){.paths{grid-template-columns:1fr}}
 /* 유형 페이지: 30초 요약·상황별 바로가기·연구실 연결 (2026-10-20) */
 .q30{border:2px solid var(--ink);background:var(--card);padding:16px 18px;margin:18px 0 14px}
@@ -576,3 +580,10 @@ h2[id]{scroll-margin-top:70px}
 .lablink span{font-size:12px;font-weight:800;background:var(--hl-y);color:#191917;padding:0 6px}
 .lablink small{color:var(--sub);font-size:13.5px}
 .stamp[hidden]{display:none}   /* 검사 결과가 아닐 때 "심사 통과" 도장이 보이던 것 (2026-10-20) */
+/* 글 속 링크: 파란 밑줄 대신 잉크 + 형광펜 밑줄 (2026-10-20 운영자 의견 '파란 밑줄은 촌스러움') */
+a:not([class]){color:var(--ink);font-weight:700;text-decoration:none;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--hl-y) 75%,transparent) 60%);transition:background .15s}
+a:not([class]):hover{background:linear-gradient(transparent 35%,var(--hl-y) 35%)}
+:root[data-theme="dark"] a:not([class]){background:linear-gradient(transparent 62%,color-mix(in srgb,var(--hl-y) 45%,transparent) 62%)}
+.menu a,footer a,.plinks a,.pairs a,.vs a{background:none!important}
+footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) a:not([class]){background:linear-gradient(transparent 62%,color-mix(in srgb,var(--hl-y) 45%,transparent) 62%)}}
