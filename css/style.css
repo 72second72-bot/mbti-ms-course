@@ -590,3 +590,6 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 /* 홈 빠른 검사 버튼: 형광펜 노랑 (2026-10-21) */
 .btn.quickbtn{background:var(--hl-y);color:#191917;border:2px solid var(--ink)}
 .btn.quickbtn:hover{filter:brightness(.97)}
+.path .pbtns .btn{gap:8px;padding-left:16px;padding-right:16px}
+.path .pbtns .btn span,.path .pbtns .btn small{white-space:nowrap}
+.path .pbtns .btn small{font-size:13px}
