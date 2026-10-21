@@ -28,7 +28,7 @@ export const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.flo
 export function myType(){try{return localStorage.getItem("myType")||"";}catch(e){return ""}}
 export function setMyType(t){try{localStorage.setItem("myType",t);}catch(e){}}
 
-const MENU=[["/","홈"],["/test.html","검사"],["/types/","연구 결과"],["/lab.html","연구실"],["/games.html","게임"],["/match.html","궁합"],["/today/","오늘의 MBTI"]];
+const MENU=[["/","로비"],["/test.html","시험 응시"],["/types/","연구 자료"],["/lab.html","연구실"],["/games.html","과방"],["/match.html","궁합"],["/today/","오늘의 MBTI"]];   // 2026-10-21 대학원 콘셉트 이름
 const GAMES=["/guess.html","/dayquest.html","/speed.html","/balance.html"];   // 이 페이지들에선 '게임' 메뉴에 불
 const LABS=["/group.html","/love.html","/career.html","/diploma.html"];   // 이 페이지들에선 '연구실' 메뉴에 불 (2026-10-15)
 export function chrome(){
