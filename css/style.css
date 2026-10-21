@@ -587,3 +587,6 @@ a:not([class]):hover{background:linear-gradient(transparent 35%,var(--hl-y) 35%)
 .menu a,footer a,.plinks a,.pairs a,.vs a{background:none!important}
 footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) a:not([class]){background:linear-gradient(transparent 62%,color-mix(in srgb,var(--hl-y) 45%,transparent) 62%)}}
+/* 홈 빠른 검사 버튼: 형광펜 노랑 (2026-10-21) */
+.btn.quickbtn{background:var(--hl-y);color:#191917;border:2px solid var(--ink)}
+.btn.quickbtn:hover{filter:brightness(.97)}
