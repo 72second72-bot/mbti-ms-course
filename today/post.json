@@ -1,6 +1,6 @@
 {
- "date": "2026-11-02",
- "title": "MBTI별 배달 음식 주문",
+ "date": "2026-11-03",
+ "title": "MBTI별 혼자 있을 때",
  "images": [
   "p1.jpg",
   "p2.jpg",
@@ -13,18 +13,13 @@
   "story1.jpg",
   "story2.jpg"
  ],
- "caption": "📅 오늘의 세미나 | MBTI별 배달 음식 주문\n배달 앱 켜고 한 시간째 고민 중\n\nISTJ 늘 시키던 집\nISFJ 가족 취향 다 반영\nINFJ 리뷰 정독\nINTJ 가성비 계산 완료\nISTP 최소 주문 맞추기\nISFP 사진 보고 결정\nINFP 장바구니만 30분\nINTP 요청사항 길게 씀\nESTP 제일 빠른 곳\nESFP 사이드 메뉴 추가\nENFP 신메뉴 도전!\nENTP 반반 조합 실험\nESTJ 쿠폰 먼저 적용\nESFJ 다 같이 먹자\nENFJ 뭐 먹고 싶어?\nENTJ 5분 안에 결정\n\n💬 너는 어떤 유형이야? 댓글에 유형이나 '링크'를 남기면 DM으로 연구 자료를 보내 드려요 📩\n👯 찰떡같이 맞는 친구 태그하기\n🎓 무료 MBTI 검사 60문항은 프로필 링크에서\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #배달음식주문 #MBTI궁합 #MBTI짤 #엠비티아이 #공감글 #ENFP #ISFJ #ESTP",
+ "caption": "📅 오늘의 세미나 | MBTI별 혼자 있을 때\n아무도 안 볼 때 진짜 내 모습\n\nISTJ 집 정리 정돈\nISFJ 가족 사진 보기\nINFJ 깊은 생각 여행\nINTJ 공부 또 공부\nISTP 조립하고 고치기\nISFP 그림 그리기\nINFP 혼자 상황극\nINTP 시간이 사라짐\nESTP 못 참고 나감\nESFP 혼자 콘서트\nENFP 영상통화 걸기\nENTP 혼자 토론 중\nESTJ 밀린 일 처리\nESFJ 친구 안부 문자\nENFJ 성장 계획 세우기\nENTJ 사업 구상 중\n\n💬 너는 어떤 유형이야? 댓글에 유형이나 '링크'를 남기면 DM으로 연구 자료를 보내 드려요 📩\n👯 찰떡같이 맞는 친구 태그하기\n🎓 무료 MBTI 검사 60문항은 프로필 링크에서\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #혼자있을때 #MBTI과몰입 #MBTI궁합 #MBTI짤 #엠비티아이 #ISFP #ESTJ #INTJ",
  "balance": {
-  "no": 23,
-  "a": "오늘 메뉴는 랜덤 뽑기로 결정",
-  "b": "미리 찾아 둔 맛집으로 직행"
+  "no": 24,
+  "a": "조용한 독서 모임에서 책 이야기",
+  "b": "시끌벅적 노래방 회식"
  },
  "schedule": [
-  {
-   "date": "2026-11-03",
-   "week": "화",
-   "title": "MBTI별 혼자 있을 때"
-  },
   {
    "date": "2026-11-04",
    "week": "수",
@@ -54,6 +49,11 @@
    "date": "2026-11-09",
    "week": "월",
    "title": "MBTI별 지각할 것 같을 때"
+  },
+  {
+   "date": "2026-11-10",
+   "week": "화",
+   "title": "MBTI별 잠 안 오는 밤"
   }
  ]
 }
