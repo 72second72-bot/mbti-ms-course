@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="icon" href="/favicon.ico?v=3" sizes="48x48"><link rel="icon" href="/icon-192.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#191917">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MBTI 석사과정">
+<meta property="og:image" content="https://mbti-ms-course.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme");}catch(e){}
+if(t==="system")document.documentElement.removeAttribute("data-theme");
+else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
+<title>내 연구 기록 - 지난 MBTI 검사 결과 | MBTI 석사과정</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="이 기기에 저장된 나의 MBTI 검사 결과와 성향 비율을 다시 볼 수 있어요.">
+<meta property="og:title" content="내 연구 기록 | MBTI 석사과정">
+<meta property="og:description" content="지난 검사 결과 다시 보기">
+<meta property="og:url" content="https://mbti-ms-course.vercel.app/records.html">
+<link rel="canonical" href="https://mbti-ms-course.vercel.app/records.html">
+</head>
+<body>
+<main class="wrap" style="max-width:720px">
+  <div class="eyebrow" style="margin-top:34px">MBTI 석사과정 · 교무처 열람실</div>
+  <h1 style="margin-top:4px">내 연구 <mark class="c hl-b">기록</mark> <span class="muted" style="font-size:.5em">(<span id="cnt">0</span>개)</span></h1>
+  <p class="muted">이 기기 브라우저에만 저장된 검사 결과예요. 서버로 보내지 않아서 다른 휴대폰·브라우저에서는 보이지 않아요.</p>
+  <div class="rec-top"><a class="btn" href="/test.html">다시 검사해 보기 <small>60문항</small></a><a class="btn quickbtn" href="/test.html?quick=1">빠른 검사 <small>20문항</small></a></div>
+  <div id="list"></div>
+  <p style="margin-top:20px"><button class="linkbtn" id="clear" hidden>기록 모두 지우기</button></p>
+</main>
+<script type="module" src="/js/records.js"></script>
+</body>
+</html>

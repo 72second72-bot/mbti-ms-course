@@ -1,16 +1,17 @@
 // ===== 유형 페이지(/types/XXXX.html): 검사 직후(#p=비율)면 '내 결과' 막대와 공유 버튼을 보여 줌 =====
-import {AXES,SITE,myType} from "/js/common.js";
+import {AXES,SITE,myType,getHistory,esc} from "/js/common.js";
 import {shareBox} from "/js/card.js";
 const type=document.body.dataset.type, nick=document.body.dataset.nick;
 const box=document.getElementById("mine");
 const m=location.hash.match(/p=(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})/);
 const url=`${SITE.url}/types/${type}.html`;
+const rid=(location.hash.match(/[&#]r=([a-z0-9]+)/)||[])[1], rec=rid?getHistory().find(r=>r.id===rid):null;   // 이 기기에 저장된 내 기록이면 이름·날짜 표시
 if(m){
   const pct=m.slice(1,5).map(Number);
   const mineNow=myType()===type;
   document.querySelector(".cover .stamp")?.removeAttribute("hidden");
   box.innerHTML=`<div class="card" style="margin-top:22px">
-    <p class="caption">표 1. ${mineNow?"나의 성향 비율 (심사 결과)":"공유받은 결과의 성향 비율"}</p>
+    <p class="caption">표 1. ${rec?`<b>${esc(rec.nick)}</b> 님의 성향 비율 · ${new Date(rec.at).toLocaleDateString("ko-KR")} ${rec.quick?"빠른":"정밀"} 검사`:mineNow?"나의 성향 비율 (심사 결과)":"공유받은 결과의 성향 비율"}</p>
     <div class="bars">${AXES.map(([a,b,an,bn],k)=>{const p=pct[k],w=p>=50;return `
       <div class="bar hl-${"ympb"[k]}"><div class="lbl"><span class="${w?"w":""}">${an} ${a} ${p}%</span><span class="${w?"":"w"}">${100-p}% ${b} ${bn}</span></div>
       <div class="track"><i style="width:${w?p:100-p}%" class="${w?"":"r"}"></i></div></div>`}).join("")}</div>
@@ -37,7 +38,7 @@ function edge(pct){
     <b><mark>경계형 판정</mark></b> ${names}로 거의 반반이에요. 이 축은 그날 기분이나 상황에 따라 결과가 바뀔 수 있어요.<br>
     함께 볼 연구 자료: ${alts.map(t=>`<a href="/types/${t}.html"><b>${t}</b></a>`).join(" · ")}</div>`;
 }
-const full=url+(m?location.hash:"");
+const full=url+(m?"#p="+m.slice(1,5).join("-"):"");   // 공유 링크에는 기록 번호(r=)를 빼고 비율만
 const pct=m?m.slice(1,5).map(Number):null;
 shareBox(document.getElementById("share"),{
   title:`나는 ${type} ${nick}`, text:`내 MBTI는 ${type} ${nick}! 너는 뭐야? 무료 검사 👉`, url:full, name:`MBTI_${type}`,
@@ -45,5 +46,5 @@ shareBox(document.getElementById("share"),{
     one:document.querySelector(".cover .one")?.textContent||"",
     bars:pct?AXES.map(([a,b,an,bn],k)=>[`${an} ${a}`,`${b} ${bn}`,pct[k]]):null,
     stamp:pct?["심사","통과"]:null, foot:pct?"나의 MBTI 심사 결과":"너는 어떤 유형이야?"},
-  extra:[...(m?[["diploma","학위증 받기",`/diploma.html#${type}`,"y"]]:[]),["heart","궁합 보기",`/match.html#${type}-${myType()&&myType()!==type?myType():"ENFP"}`,"p"],["refresh",m?"다시 검사":"나도 검사","/test.html","o"]]
+  extra:[...(m?[["diploma","학위증 받기",`/diploma.html#${type}`,"y"]]:[]),...(getHistory().length?[["clipboard","내 기록",`/records.html`,"b"]]:[]),["heart","궁합 보기",`/match.html#${type}-${myType()&&myType()!==type?myType():"ENFP"}`,"p"],["refresh",m?"다시 검사":"나도 검사","/test.html","o"]]
 });

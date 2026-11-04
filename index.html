@@ -80,7 +80,7 @@ else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light
   <div id="types"></div>
 </main>
 <script type="module">
-import {TYPES,GROUPS,group,data,esc,myType,setMyType,bub} from "/js/common.js";
+import {TYPES,GROUPS,group,data,esc,myType,setMyType,bub,getHistory} from "/js/common.js";
 import {gearHTML} from "/js/gear.js";
 document.getElementById("gear").innerHTML=gearHTML();
 document.getElementById("games").innerHTML=[["quote","b","/guess.html","실습 01","상황 퀴즈: 이 반응, 누구일까?","구체적인 상황 속 반응을 보고 유형 맞히기. 글자별 해설까지"],
@@ -96,7 +96,7 @@ const mine=document.getElementById("mine"), AX=[["E","I"],["S","N"],["T","F"],["
 function showMine(){
   const m=myType();
   mine.innerHTML=m&&T[m]
-    ?`내 유형: <a href="/types/${m}.html"><b>${m}</b> ${esc(T[m].nick)}</a> <button class="linkbtn" id="mEdit">바꾸기</button>`
+    ?`내 유형: <a href="/types/${m}.html"><b>${m}</b> ${esc(T[m].nick)}</a> <button class="linkbtn" id="mEdit">바꾸기</button>${getHistory().length?` · <a href="/records.html">내 기록 ${getHistory().length}개</a>`:""}`
     :`이미 내 유형을 안다면 <button class="linkbtn" id="mEdit">내 유형 저장하기</button>`;
   document.getElementById("mEdit").onclick=editMine;
 }

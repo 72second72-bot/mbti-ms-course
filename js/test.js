@@ -1,5 +1,5 @@
 // ===== 성격유형 검사: 한 문항씩 7단계로 답하면 네 축 비율을 계산해 유형 페이지로 이동 =====
-import {data,esc,setMyType,AXES,bub,ic,log} from "/js/common.js";
+import {data,esc,setMyType,AXES,bub,ic,log,getHistory,addHistory,getNick,setNick} from "/js/common.js";
 const quick=new URLSearchParams(location.search).has("quick");
 if(quick) document.title="빠른 MBTI 검사 (20문항, 약 3분) - MBTI 석사과정";   // 빠른 검사인데 탭 제목이 60문항으로 보이던 것 (2026-10-20)
 const ALL=await data("questions");
@@ -26,10 +26,13 @@ function intro(){
       <tr><th>구성</th><td>${[0,1,2,3].map(k=>`<span class="chip hl-${HLC[k]}" style="background:var(--hl)">${k+1}교시</span>`).join(" ")} 각 ${PER}문항</td></tr>
       <tr><th>채점</th><td>네 가지 성향 비율 + 결과 논문 표지 발급</td></tr>
     </table>
+    <label class="nickfield"><span>응시자 이름 <small>(닉네임 가능 · 이 기기에만 저장)</small></span>
+      <input id="nick" maxlength="12" placeholder="예: 민수, 야행성 연구생" value="${esc(getNick())}" autocomplete="nickname"></label>
     <p class="muted small" style="margin:14px 0 18px">정답은 없어요. 되고 싶은 모습보다 <b>평소의 나</b>에 가깝게, 애매하면 가운데를 고르세요.</p>
     <button class="btn" id="go">${ic("pencil")} 시험 시작</button>
+    ${getHistory().length?`<p class="small" style="margin:16px 0 0">이 기기에 남은 내 기록 <b>${getHistory().length}개</b> → <a href="/records.html">지난 결과 보기</a></p>`:""}
   </div>`;
-  app.querySelector("#go").onclick=()=>{started=true;draw();};
+  app.querySelector("#go").onclick=()=>{setNick(app.querySelector("#nick").value.trim().slice(0,12));started=true;draw();};
 }
 
 function draw(){
@@ -85,10 +88,11 @@ function finish(){
   });
   const type=AXES.map(([a,b],k)=>pct[k]>=50?a:b).join("");
   setMyType(type);
-  log("test",{type,pct,quick});
+  log("test",{type,pct,quick});   // 서버에는 이름 없이 유형·비율만
+  const rec=addHistory({id:Date.now().toString(36),at:new Date().toISOString(),nick:getNick()||"익명의 연구생",type,pct,quick});   // 이 기기에만 저장
   try{sessionStorage.removeItem(KEY);}catch(e){}
   app.innerHTML=`<div class="breaktime hl-p"><div class="stamp">채점 중</div><h2 style="border:0;margin:18px 0 6px">답안지 제출 완료</h2><p class="muted">교수님이 채점하고 계세요…</p></div>`;
-  setTimeout(()=>location.href=`/types/${type}.html#p=${pct.join("-")}`,900);
+  setTimeout(()=>location.href=`/types/${type}.html#p=${pct.join("-")}&r=${rec.id}`,900);
 }
 started?draw():intro();
 document.addEventListener("keydown",e=>{

@@ -27,6 +27,13 @@ export const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.flo
 // 내 유형 기억 (이 브라우저에만 저장)
 export function myType(){try{return localStorage.getItem("myType")||"";}catch(e){return ""}}
 export function setMyType(t){try{localStorage.setItem("myType",t);}catch(e){}}
+// 내 검사 기록 (2026-11-04): 이 기기 브라우저에만 저장, 서버로 보내지 않음. 최근 30개
+const HKEY="mbti_history";
+export function getHistory(){try{const h=JSON.parse(localStorage.getItem(HKEY)||"[]");return Array.isArray(h)?h:[];}catch(e){return [];}}
+export function addHistory(r){const h=getHistory(); h.unshift(r); try{localStorage.setItem(HKEY,JSON.stringify(h.slice(0,30)));}catch(e){} return r;}
+export function delHistory(id){const h=id?getHistory().filter(r=>r.id!==id):[]; try{localStorage.setItem(HKEY,JSON.stringify(h));}catch(e){}}
+export function getNick(){try{return localStorage.getItem("mbti_nick")||"";}catch(e){return "";}}
+export function setNick(n){try{n?localStorage.setItem("mbti_nick",n):localStorage.removeItem("mbti_nick");}catch(e){}}
 
 const MENU=[["/","로비"],["/test.html","시험 응시"],["/types/","연구 자료"],["/lab.html","연구실"],["/games.html","과방"],["/match.html","궁합"],["/today/","오늘의 MBTI"]];   // 2026-10-21 대학원 콘셉트 이름
 const GAMES=["/guess.html","/dayquest.html","/speed.html","/balance.html"];   // 이 페이지들에선 '게임' 메뉴에 불

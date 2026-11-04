@@ -600,3 +600,19 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 .qnavbtn.go{background:var(--ink);color:var(--paper)}
 .qnavbtn.go small{display:inline-block;min-width:1.4em;margin-left:4px;padding:0 5px;background:var(--hl-y);color:#191917;font-weight:900}
 .qnavbtn.stop{font-weight:700;color:var(--sub);border-color:var(--line)}
+/* 검사 이름 입력 + 내 연구 기록 (2026-11-04) */
+.nickfield{display:block;margin:16px 0 0;text-align:left}
+.nickfield span{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.nickfield small{font-weight:600;color:var(--sub)}
+.nickfield input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:4px}
+.rec-top{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+.rec-top .btn small{opacity:.8;font-weight:600;margin-left:6px}
+.rec{border:2px solid var(--ink);background:var(--card);padding:14px 16px;margin:0 0 14px;box-shadow:4px 4px 0 var(--ghl,var(--hl-y))}
+.rec.g-NT{--ghl:var(--hl-v)}.rec.g-NF{--ghl:var(--hl-m)}.rec.g-SJ{--ghl:var(--hl-b)}.rec.g-SP{--ghl:var(--hl-o)}
+.rec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.rec-no{font-size:12px;font-weight:800;background:var(--ghl);color:#191917;padding:0 6px}
+.rec-ty{display:flex;align-items:baseline;gap:10px;margin:8px 0 10px}
+.rec-ty .ty{font-size:34px;font-weight:900;letter-spacing:1px}
+.rec-ty .nk{font-weight:800;color:var(--sub)}
+.rec-act{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.rec-empty{text-align:center}
