@@ -547,7 +547,7 @@ h2[id]{scroll-margin-top:70px}
 .cover.mixed .ty{opacity:.82}
 /* 홈: 방문 목적별 세 갈래 (2026-10-20) */
 .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 26px}
-.path{border:2px solid var(--ink);background:var(--card);padding:16px 16px 14px;box-shadow:5px 5px 0 var(--hl);position:relative}
+.path{border:2px solid var(--ink);background:var(--paper);padding:16px 16px 14px;box-shadow:5px 5px 0 var(--hl);position:relative}
 .path .pno{display:inline-block;background:var(--hl);color:#191917;font-weight:900;font-size:13px;padding:1px 8px;margin-bottom:6px}
 .path h3{margin:0 0 6px;font-size:20px}
 .path p{margin:0 0 12px;color:var(--sub);font-size:14px;line-height:1.55}
@@ -564,14 +564,14 @@ h2[id]{scroll-margin-top:70px}
 .plinks a:hover i{transform:translateX(3px);color:var(--ink)}
 @media (max-width:760px){.paths{grid-template-columns:1fr}}
 /* 유형 페이지: 30초 요약·상황별 바로가기·연구실 연결 (2026-10-20) */
-.q30{border:2px solid var(--ink);background:var(--card);padding:16px 18px;margin:18px 0 14px}
+.q30{border:2px solid var(--ink);background:var(--paper);padding:16px 18px;margin:18px 0 14px}
 .q30-one{font-size:18px;margin:0 0 12px}
 .q30-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .q30-grid ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
 .q30-grid p{margin:6px 0 0;font-size:14.5px}
 .q30 .lab{display:inline-block;background:var(--hl);color:#191917;font-weight:800;font-size:13px;padding:1px 7px}
 .q30-go{display:flex;flex-wrap:wrap;gap:8px}
-.q30-go a{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);background:color-mix(in srgb,var(--hl) 60%,var(--card));color:var(--ink);padding:6px 12px;font-weight:800;font-size:14px;text-decoration:none}
+.q30-go a{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);background:color-mix(in srgb,var(--hl) 60%,var(--paper));color:var(--ink);padding:6px 12px;font-weight:800;font-size:14px;text-decoration:none}
 .q30-go a .ic{width:16px;height:16px}
 @media (max-width:640px){.q30-grid{grid-template-columns:1fr}}
 .tocbox{margin:0 0 10px}
@@ -596,7 +596,7 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 /* 상황 퀴즈: 박스 오른쪽 위 이전/다음 버튼 + 자동 넘김 (2026-10-21) */
 .qcard .qtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-4px 0 10px;min-height:34px}
 .qcard .qtop>span{display:flex;gap:6px;margin-left:auto}
-.qnavbtn{font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:5px 11px;cursor:pointer}
+.qnavbtn{font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:5px 11px;cursor:pointer}
 .qnavbtn.go{background:var(--ink);color:var(--paper)}
 .qnavbtn.go small{display:inline-block;min-width:1.4em;margin-left:4px;padding:0 5px;background:var(--hl-y);color:#191917;font-weight:900}
 .qnavbtn.stop{font-weight:700;color:var(--sub);border-color:var(--line)}
@@ -604,10 +604,10 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 .nickfield{display:block;margin:16px 0 0;text-align:left}
 .nickfield span{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
 .nickfield small{font-weight:600;color:var(--sub)}
-.nickfield input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:4px}
+.nickfield input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:4px}
 .rec-top{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
 .rec-top .btn small{opacity:.8;font-weight:600;margin-left:6px}
-.rec{border:2px solid var(--ink);background:var(--card);padding:14px 16px;margin:0 0 14px;box-shadow:4px 4px 0 var(--ghl,var(--hl-y))}
+.rec{border:2px solid var(--ink);background:var(--paper);padding:14px 16px;margin:0 0 14px;box-shadow:4px 4px 0 var(--ghl,var(--hl-y))}
 .rec.g-NT{--ghl:var(--hl-v)}.rec.g-NF{--ghl:var(--hl-m)}.rec.g-SJ{--ghl:var(--hl-b)}.rec.g-SP{--ghl:var(--hl-o)}
 .rec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .rec-no{font-size:12px;font-weight:800;background:var(--ghl);color:#191917;padding:0 6px}
@@ -616,3 +616,52 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 .rec-ty .nk{font-weight:800;color:var(--sub)}
 .rec-act{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
 .rec-empty{text-align:center}
+/* ===== 시각 연출 (2026-11-08) ===== */
+/* 결과 발표 */
+.reveal{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;align-items:center;justify-content:center;overflow:hidden;animation:rvIn .25s ease}
+.reveal.out{opacity:0;transition:opacity .35s}
+.rv-in{position:relative;width:min(92vw,520px);text-align:center;padding:40px 20px 30px;border:3px solid var(--ink);background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
+.rv-eye{font-size:14px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+.rv-ty{display:flex;justify-content:center;gap:6px;margin:18px 0 6px}
+.rv-ty span{position:relative;font-size:clamp(56px,16vw,96px);font-weight:900;line-height:1;opacity:0;transform:translateY(16px);animation:rvUp .35s cubic-bezier(.2,1.4,.4,1) var(--d) forwards}
+.rv-ty span::after{content:"";position:absolute;left:-4px;right:-4px;bottom:6%;height:34%;background:var(--h);z-index:-1;transform:scaleX(0);transform-origin:left;animation:rvHl .3s ease calc(var(--d) + .15s) forwards}
+.rv-nk{font-weight:800;font-size:20px;opacity:0;animation:rvFade .4s ease var(--d) forwards}
+.rv-bars{display:grid;gap:8px;margin:18px auto 6px;max-width:340px}
+.rv-bar{display:grid;grid-template-columns:22px 1fr 42px;align-items:center;gap:8px;font-weight:900}
+.rv-bar small{font-weight:800;font-size:13px;text-align:right}
+.rv-tr{height:12px;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--paper)}
+.rv-tr i{display:block;height:100%;width:0;border-right:1.5px solid var(--ink);animation:rvBar .55s ease-out var(--d) forwards}
+.rv-stamp{position:absolute;right:-18px;top:-46px;width:92px;height:92px;border:4px solid var(--stamp);border-radius:50%;color:var(--stamp);background:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;line-height:1.15;opacity:0;transform:scale(2.4) rotate(-30deg);animation:rvStamp .32s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}
+.rv-skip{margin-top:16px;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 16px;cursor:pointer}
+.rv-cf{position:absolute;top:-20px;left:var(--x);width:10px;height:16px;background:var(--c);border:1px solid var(--ink);opacity:0;animation:rvFall 1.6s ease-in var(--d) forwards}
+@keyframes rvIn{from{opacity:0}to{opacity:1}}
+@keyframes rvUp{to{opacity:1;transform:none}}
+@keyframes rvHl{to{transform:scaleX(1)}}
+@keyframes rvFade{to{opacity:1}}
+@keyframes rvBar{to{width:var(--w)}}
+@keyframes rvStamp{to{opacity:.92;transform:scale(1) rotate(-12deg)}}
+@keyframes rvFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(var(--r))}}
+/* 성향 지도 */
+.pmaps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pmap{margin:0;border:1.5px solid var(--ink);background:var(--paper);padding:8px}
+.pmap figcaption{font-size:12.5px;font-weight:800;margin:0 0 4px}
+.pmap svg{display:block;width:100%;height:auto}
+.pmap .mbg{fill:var(--paper);stroke:var(--ink);stroke-width:.8}
+.pmap .mme{opacity:.55}
+.pmap .mln{stroke:var(--ink);stroke-width:.5;stroke-dasharray:1.5 1.5}
+.pmap .mq{font-size:9px;font-weight:800;fill:var(--sub)}
+.pmap .mq.on{fill:var(--ink);font-size:11px;font-weight:900}
+.pmap .max{font-size:4.6px;font-weight:700;fill:var(--sub)}
+.pmap .mdot{fill:var(--stamp);stroke:var(--paper);stroke-width:1}
+.pmap .mring{fill:none;stroke:var(--stamp);stroke-width:.8;opacity:.6}
+/* 기록 변화 그래프 */
+.trend{margin:0 0 16px}
+.trend svg{display:block;width:100%;height:auto}
+.trend .tgrid{stroke:var(--line);stroke-width:.8}
+.trend .tmid{stroke:var(--ink);stroke-width:.8;stroke-dasharray:3 3}
+.trend .tax{font-size:8.5px;font-weight:700;fill:var(--sub)}
+.trend .tl{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.trend .tp{stroke:var(--ink);stroke-width:1.2}
+.tleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:13px;font-weight:800}
+.tleg i{display:inline-block;width:14px;height:10px;border:1.5px solid var(--ink);margin-right:5px;vertical-align:0}
+.rv-ty span{z-index:0}

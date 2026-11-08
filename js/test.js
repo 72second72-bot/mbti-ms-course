@@ -92,6 +92,7 @@ function finish(){
   const rec=addHistory({id:Date.now().toString(36),at:new Date().toISOString(),nick:getNick()||"익명의 연구생",type,pct,quick});   // 이 기기에만 저장
   try{sessionStorage.removeItem(KEY);}catch(e){}
   app.innerHTML=`<div class="breaktime hl-p"><div class="stamp">채점 중</div><h2 style="border:0;margin:18px 0 6px">답안지 제출 완료</h2><p class="muted">교수님이 채점하고 계세요…</p></div>`;
+  try{sessionStorage.setItem("mbti_reveal",rec.id);}catch(e){}   // 결과 페이지에서 발표 연출 한 번
   setTimeout(()=>location.href=`/types/${type}.html#p=${pct.join("-")}&r=${rec.id}`,900);
 }
 started?draw():intro();

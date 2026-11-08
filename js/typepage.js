@@ -1,6 +1,7 @@
 // ===== 유형 페이지(/types/XXXX.html): 검사 직후(#p=비율)면 '내 결과' 막대와 공유 버튼을 보여 줌 =====
 import {AXES,SITE,myType,getHistory,esc} from "/js/common.js";
 import {shareBox} from "/js/card.js";
+import {reveal,maps} from "/js/viz2.js";
 const type=document.body.dataset.type, nick=document.body.dataset.nick;
 const box=document.getElementById("mine");
 const m=location.hash.match(/p=(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})/);
@@ -15,8 +16,12 @@ if(m){
     <div class="bars">${AXES.map(([a,b,an,bn],k)=>{const p=pct[k],w=p>=50;return `
       <div class="bar hl-${"ympb"[k]}"><div class="lbl"><span class="${w?"w":""}">${an} ${a} ${p}%</span><span class="${w?"":"w"}">${100-p}% ${b} ${bn}</span></div>
       <div class="track"><i style="width:${w?p:100-p}%" class="${w?"":"r"}"></i></div></div>`}).join("")}</div>
+    ${maps(pct,type)}
     ${edge(pct)}</div>`;
   mixed(pct);
+  // 검사를 막 끝내고 들어왔을 때만 발표 연출 (새로고침·공유 링크로는 안 나옴)
+  let fresh=false; try{fresh=sessionStorage.getItem("mbti_reveal")===rid&&!!rid; if(fresh) sessionStorage.removeItem("mbti_reveal");}catch(e){}
+  if(fresh) reveal(type,nick,pct,rec?.nick);
 }
 // 경계 축이 둘 이상이면 표지 맨 위부터 '고르게 나타났어요'로 (큰 유형명만 기억하지 않게, 2026-10-20)
 function mixed(pct){
