@@ -1,6 +1,6 @@
 {
- "date": "2026-11-09",
- "title": "MBTI별 지각할 것 같을 때",
+ "date": "2026-11-10",
+ "title": "MBTI별 잠 안 오는 밤",
  "images": [
   "p1.jpg",
   "p2.jpg",
@@ -13,18 +13,13 @@
   "story1.jpg",
   "story2.jpg"
  ],
- "caption": "📅 오늘의 세미나 | MBTI별 지각할 것 같을 때\n시계를 보는 순간 심장이 쿵\n\nISTJ 그럴 일 없음\nISFJ 미리 죄송 문자\nINFJ 머릿속 시뮬레이션\nINTJ 최단 경로 재계산\nISTP 그냥 뛰면 됨\nISFP 이미 늦었으니 천천히\nINFP 핑계 고민 중\nINTP 시간 착각했네\nESTP 택시 바로 잡음\nESFP 화장하면서 이동\nENFP 가는 중이야 ㅋㅋ\nENTP 늦는 이유 창작\nESTJ 도착 예정 시간 공지\nESFJ 커피 사 갈게!\nENFJ 기다리게 해서 미안\nENTJ 회의 순서 변경 요청\n\n💬 너는 어떤 유형이야? 댓글에 유형이나 '링크'를 남기면 DM으로 연구 자료를 보내 드려요 📩\n👯 찰떡같이 맞는 친구 태그하기\n🎓 무료 MBTI 검사 60문항은 프로필 링크에서\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #지각할것같을때 #엠비티아이 #공감글 #성격테스트 #MBTI특징 #ISTJ #INTP #ENFJ",
+ "caption": "📅 오늘의 세미나 | MBTI별 잠 안 오는 밤\n양 백 마리를 세도 눈이 말똥말똥\n\nISTJ 내일 일정 다시 확인\nISFJ 오늘 실수 되새김\nINFJ 우주와 인생 고민\nINTJ 미래 계획 수정\nISTP 그냥 게임 함\nISFP 새벽 감성 음악\nINFP 상상 속 세계로\nINTP 갑자기 궁금증 폭발\nESTP 야식 먹으러 감\nESFP 친구한테 전화\nENFP 새벽 쇼핑 시작\nENTP 사업 아이디어 구상\nESTJ 억지로라도 잠\nESFJ 단톡방 정주행\nENFJ 친구 걱정 중\nENTJ 일어나서 일함\n\n💬 너는 어떤 유형이야? 댓글에 유형이나 '링크'를 남기면 DM으로 연구 자료를 보내 드려요 📩\n👯 찰떡같이 맞는 친구 태그하기\n🎓 무료 MBTI 검사 60문항은 프로필 링크에서\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #잠안오는밤 #심리테스트 #공감 #MBTI과몰입 #MBTI궁합 #ENTP #INFJ #ESFP",
  "balance": {
-  "no": 30,
-  "a": "모두가 기분 좋은 결정",
-  "b": "가장 효율적인 결정"
+  "no": 31,
+  "a": "발길 닿는 대로 동네 산책",
+  "b": "코스를 미리 짜 둔 등산"
  },
  "schedule": [
-  {
-   "date": "2026-11-10",
-   "week": "화",
-   "title": "MBTI별 잠 안 오는 밤"
-  },
   {
    "date": "2026-11-11",
    "week": "수",
@@ -54,6 +49,11 @@
    "date": "2026-11-16",
    "week": "월",
    "title": "MBTI별 배터리 5%일 때"
+  },
+  {
+   "date": "2026-11-17",
+   "week": "화",
+   "title": "MBTI별 이사할 때 모습"
   }
  ]
 }
