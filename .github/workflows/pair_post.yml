@@ -1,0 +1,23 @@
+# 수·일 한국 21:00 궁합 관찰 기록 넘겨 보기 5장 게시. 정시 실행은 Vercel Cron(api/cron.js job=pair), 아래 예약은 예비
+name: 인스타 궁합 관찰 기록 올리기
+on:
+  schedule:
+    - cron: "0 12 * * 0,3"   # 수·일 한국 21:00
+    - cron: "0 14 * * 0,3"   # 23:00 (빠질 때 대비, 이미 올렸으면 건너뜀)
+  workflow_dispatch:
+    inputs:
+      now: { description: "요일·시간과 상관없이 지금 올리기(true/false)", default: "false" }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install pillow==10.4.0
+      - name: 궁합 관찰 기록 게시
+        env:
+          PYTHONUNBUFFERED: "1"
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python tools/post_pair.py ${{ github.event.inputs.now == 'true' && '--now' || '' }}

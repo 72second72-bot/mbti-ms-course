@@ -12,6 +12,7 @@ const JOBS = {
   threads_card: { wf: "threads.yml", inputs: { mode: "card", dry: "false" } }, // 20:35 쓰레드 저녁 카드
   engage:     { wf: "engage.yml", inputs: { mode: "build", commit: "true" } },  // 07:10 오늘 들러 볼 게시물 목록
   life:       { wf: "life_post.yml" },                                        // 화·금 21:00 생활 연구 넘겨 보기
+  pair:       { wf: "pair_post.yml" },                                        // 수·일 21:00 궁합 관찰 기록
 };
 module.exports = async (req, res) => {
   if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) return res.status(401).send("unauthorized");
