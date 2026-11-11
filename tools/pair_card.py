@@ -80,7 +80,8 @@ def nametag(im, text, nick, x, y, color, angle):
     t = t.rotate(angle, expand=True, resample=Image.BICUBIC); im.paste(t, (int(x), int(y)), t)
     return t.width
 
-HEAT = [(255, 236, 140), (255, 210, 140), (255, 184, 196), (255, 150, 160), (240, 110, 110)]   # 단계가 오를수록 진해지는 색
+HEAT = [(255, 236, 140), (255, 210, 140), (255, 184, 196), (255, 150, 160), (240, 110, 110)]   # 단계 칸 색 (오를수록 진해짐)
+HEAT_HL = [(255, 238, 150), (255, 220, 170), (255, 206, 214), (255, 192, 204), (255, 178, 188)]   # 대사 형광펜: 글자가 잘 보이게 연하게 (2026-11-11 운영자)
 
 def meter(dr, x, y, lv, label):
     dr.text((x, y), f"{lv}단계", font=font("ExtraBold", 30), fill=PEN)
@@ -117,7 +118,7 @@ def build(d, out):
         need = [sum(len(wrap_rich(dr, ln, 34, W - 60 - 160)) for ln in it) for it in grp]
         spare = max(0, slots - sum(need)) // max(1, len(grp))   # 장면 사이 빈 줄
         for j, it in enumerate(grp):
-            n0 += 1; top = y; hl = HEAT[pi - 1] if stages else (ga if n0 % 2 else gb)
+            n0 += 1; top = y; hl = HEAT_HL[pi - 1] if stages else (ga if n0 % 2 else gb)
             num = str(n0); fn = font("ExtraBold", 30); nw = dr.textlength(num, font=fn)
             dr.ellipse((70, top + 2, 112, top + 44), outline=PEN, width=3); dr.text((91 - nw / 2, top + 5), num, font=fn, fill=PEN)
             yy = top
