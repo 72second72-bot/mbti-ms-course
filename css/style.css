@@ -665,3 +665,39 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 .tleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:13px;font-weight:800}
 .tleg i{display:inline-block;width:14px;height:10px;border:1.5px solid var(--ink);margin-right:5px;vertical-align:0}
 .rv-ty span{z-index:0}
+/* ===== 상단 메뉴 정리 (2026-11-11): 큰 메뉴 5개 + 아래 줄 작은 탭 ===== */
+.menu a{display:inline-flex;align-items:center;gap:5px}
+.menu a .ic{width:16px;height:16px;opacity:.75}
+.menu a[aria-current=page] .ic{opacity:1}
+.subnav{border-top:1px solid var(--line);background:var(--paper)}
+.subnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;height:auto;padding-top:0;padding-bottom:0}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{flex:none;color:var(--sub);text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 10px 8px;white-space:nowrap;border-bottom:2.5px solid transparent;background:none!important}
+.subnav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--hl-y);box-shadow:inset 0 -2.5px 0 var(--hl-y)}
+@media (max-width:600px){.subnav .wrap{flex-direction:row;align-items:center}}
+/* ===== 연구 노트 (블로그) ===== */
+.nchips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px}
+.nchip{cursor:pointer;border:1.5px solid var(--ink);padding:6px 12px;font-weight:800;font-size:14px;color:var(--ink);background:var(--paper)!important;text-decoration:none}
+.nchip small{color:var(--sub);font-weight:700;margin-left:2px}
+.nchip.on{background:var(--hl-y)!important;color:#191917}
+.nlist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ncard{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;border:2px solid var(--ink);background:var(--paper)!important;padding:10px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s}
+.ncard:hover{transform:translate(-1px,-1px)}
+.ncard[hidden]{display:none}
+.ncard img,.ncard .nph{width:96px;height:120px;object-fit:cover;border:1.5px solid var(--ink);display:block}
+.ncard .nph{display:flex;align-items:center;justify-content:center;background:var(--hl);font-weight:900;font-size:14px;text-align:center;color:#191917}
+.ncard b{display:block;font-size:16px;line-height:1.4;margin:6px 0 4px}
+.ncard small{display:block;color:var(--sub);font-size:13px;line-height:1.45}
+.ncard time{display:block;color:var(--sub);font-size:12px;margin-top:6px}
+.nser{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 6px;background:var(--hl);color:#191917}
+@media (max-width:640px){.nlist{grid-template-columns:1fr}}
+.ngal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px 0 8px;padding-bottom:8px}
+.ngal img{flex:none;width:min(78vw,420px);height:auto;border:2px solid var(--ink);scroll-snap-align:start}
+.note .pairlist li{margin-bottom:10px;line-height:1.6}
+/* 휴대폰: 큰 메뉴 5개를 한 줄에 똑같이 (아이콘 위·글자 아래) */
+@media (max-width:600px){
+  .menu{justify-content:space-between;gap:0;overflow:visible}
+  .menu a{flex:1 1 0;flex-direction:column;gap:3px;font-size:12px;padding:6px 0 7px;letter-spacing:-.3px}
+  .menu a .ic{width:18px;height:18px}
+  .subnav a{font-size:13px;padding:9px 8px 8px}
+}

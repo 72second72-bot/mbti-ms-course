@@ -80,8 +80,18 @@ def nametag(im, text, nick, x, y, color, angle):
     t = t.rotate(angle, expand=True, resample=Image.BICUBIC); im.paste(t, (int(x), int(y)), t)
     return t.width
 
+HEAT = [(255, 236, 140), (255, 210, 140), (255, 184, 196), (255, 150, 160), (240, 110, 110)]   # 단계가 오를수록 진해지는 색
+
+def meter(dr, x, y, lv, label):
+    dr.text((x, y), f"{lv}단계", font=font("ExtraBold", 30), fill=PEN)
+    bx = x + dr.textlength(f"{lv}단계", font=font("ExtraBold", 30)) + 14
+    for i in range(5):
+        dr.rectangle((bx + i * 34, y + 6, bx + i * 34 + 26, y + 32), fill=HEAT[i] if i < lv else (251, 249, 242), outline=INK, width=2)
+    dr.text((bx + 5 * 34 + 10, y), label, font=font("ExtraBold", 30), fill=INK)
+
 def build(d, out):
     os.makedirs(out, exist_ok=True)
+    stages = d.get("stages")
     TY = json.load(open(os.path.join(ROOT, "data", "types.json"), encoding="utf-8"))
     items = d["items"]; groups = [items[0:3], items[3:7], items[7:10], items[10:13], items[13:16]]
     ga, gb = GHL[group(d["a"])], GHL[group(d["b"])]
@@ -94,17 +104,20 @@ def build(d, out):
         y = TOP0
         if pi == 1:   # 이름표 두 장 + 제목
             w1 = nametag(im, d["a"], TY[d["a"]]["nick"], 150, 150, ga, 4)
-            dr.text((150 + w1 + 6, 222), "×", font=font("ExtraBold", 70), fill=PEN)
+            dr.text((150 + w1 + 6, 222), "→" if stages else "×", font=font("ExtraBold", 70), fill=PEN)
             nametag(im, d["b"], TY[d["b"]]["nick"], 150 + w1 + 70, 160, gb, -3)
-            dr.text((150, 372), "서로 최애인 이유", font=font("ExtraBold", 72), fill=INK)
-            dr.text((150, 462), "현장 관찰 16건", font=font("Bold", 28), fill=PEN)
+            dr.text((150, 372), d.get("head", "서로 최애인 이유"), font=font("ExtraBold", 66 if stages else 72), fill=INK)
+            dr.text((150, 462), "현장 관찰 16건 · 갈수록 진해짐" if stages else "현장 관찰 16건", font=font("Bold", 28), fill=PEN)
             y = TOP0 + PITCH * 8
         else: y = TOP0 + PITCH
+        if stages:   # 장마다 단계 = 페이지 번호, 형광펜도 그 단계 색
+            meter(dr, 160, y - (PITCH if pi > 1 else 0) - 4 if pi > 1 else 510 - 0, pi, stages[pi - 1]) if pi > 1 else meter(dr, 560, 470, 1, stages[0])
+            if pi > 1: y += PITCH
         slots = (H - 110 - y) // PITCH
         need = [sum(len(wrap_rich(dr, ln, 34, W - 60 - 160)) for ln in it) for it in grp]
         spare = max(0, slots - sum(need)) // max(1, len(grp))   # 장면 사이 빈 줄
         for j, it in enumerate(grp):
-            n0 += 1; top = y; hl = ga if n0 % 2 else gb
+            n0 += 1; top = y; hl = HEAT[pi - 1] if stages else (ga if n0 % 2 else gb)
             num = str(n0); fn = font("ExtraBold", 30); nw = dr.textlength(num, font=fn)
             dr.ellipse((70, top + 2, 112, top + 44), outline=PEN, width=3); dr.text((91 - nw / 2, top + 5), num, font=fn, fill=PEN)
             yy = top

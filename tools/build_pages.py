@@ -120,6 +120,7 @@ def sitemap():
     urls=["","test.html","types/","games.html","match.html","guess.html","dayquest.html","speed.html","balance.html","today/","lab.html","group.html","love.html","career.html","diploma.html","privacy.html"]+[f"types/{t}.html" for t in TYPES]
     urls+=sorted(os.path.relpath(p,ROOT).replace(os.sep,"/") for p in glob.glob(os.path.join(ROOT,"today","20*.html")))
     urls+=["rank/"]+sorted("rank/"+os.path.basename(p) for p in glob.glob(os.path.join(ROOT,"rank","[rw]*.html")))   # 순위·이유 페이지
+    urls+=["notes/"]+sorted("notes/"+os.path.basename(p) for p in glob.glob(os.path.join(ROOT,"notes","*-*.html")))   # 연구 노트 (2026-11-11)
     write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
         "".join(f'  <url><loc>{SITE["url"]}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+"</urlset>\n")
     feed()
