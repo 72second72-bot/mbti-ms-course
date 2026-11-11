@@ -701,3 +701,30 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
   .menu a .ic{width:18px;height:18px}
   .subnav a{font-size:13px;padding:9px 8px 8px}
 }
+/* ===== 연구실 05: MBTI × 사주 (saju.html, 2026-11-11) ===== */
+.sj-in{margin-top:18px}
+.sj-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sj-l{font-weight:800;font-size:15px}
+.sj-cal{display:flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.sj-cal input{position:absolute;opacity:0;pointer-events:none}.sj-cal span{display:block;padding:4px 12px;font-size:13.5px;font-weight:700;cursor:pointer}
+.sj-cal input:checked+span{background:var(--ink);color:var(--paper)}
+.sj-birth{width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:20px;font-weight:800;letter-spacing:.08em;padding:12px 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+.sj-leap{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-size:14px}
+.sj-cover{margin-top:26px}
+.sj-pair{display:flex;justify-content:center;align-items:center;gap:14px;margin:6px 0 4px}
+.sj-h,.sj-t{display:flex;flex-direction:column;align-items:center;justify-content:center;width:104px;height:104px;border:2px solid var(--ink);border-radius:4px;font-weight:900;line-height:1;box-shadow:4px 4px 0 var(--ink)}
+.sj-h{font-family:"Noto Serif KR","Apple SD Gothic Neo",serif;font-size:50px;transform:rotate(-3deg)}
+.sj-t{font-size:28px;letter-spacing:.03em;transform:rotate(3deg)}
+.sj-h small,.sj-t small{font-family:inherit;font-size:12.5px;font-weight:800;margin-top:6px;letter-spacing:0}
+.sj-h small{font-family:Pretendard,sans-serif}
+.sj-x{font-size:28px;font-weight:900}
+.sj-sync{max-width:360px;margin:16px auto 0;text-align:center}
+.sj-sync>span{font-size:13px;font-weight:800;color:var(--sub)}
+.sj-sync>b{display:block;font-size:54px;font-weight:900;line-height:1.05}
+.sj-bar{height:12px;border:1.5px solid var(--ink);border-radius:2px;margin:6px 0 8px;background:var(--paper)}.sj-bar i{display:block;height:100%;background:var(--hl-y)}
+.sj-sync p{margin:0;font-weight:800}
+.sj-cover .stamp{position:absolute;right:-8px;top:-22px;width:74px;height:74px;font-size:14.5px;background:var(--paper)}
+.sj-tbl td{vertical-align:middle}.sj-tbl .sj-c{font-size:20px;font-weight:900;text-align:center;width:60px}
+.sj-tbl th:nth-child(2),.sj-tbl th:nth-child(3){text-align:center}
+.sj-next{margin-top:24px}
+.sj-h,.sj-t{background:var(--hl,var(--paper));color:#191917}

@@ -33,7 +33,8 @@ import {bub} from "/js/common.js";
 document.getElementById("labs").innerHTML=[["chat","b","/group.html","연구실 01","우리 모임 연구","친구 3~10명의 유형으로 모임 케미 점수, 각자 역할, 찰떡 짝과 단체 여행 시나리오"],
  ["heart","p","/love.html","연구실 02","연애 연구실","12문항 연애 성향 테스트로 나의 연애 유형과 찰떡 연애 상대 찾기"],
  ["clipboard","m","/career.html","연구실 03","진로 연구실","유형별 일하는 방식, 잘 맞는 직무, 공부법, 면접 어필 포인트"],
- ["diploma","y","/diploma.html","연구실 04","학위 수여식","내 이름과 유형이 들어간 MBTI 석사 학위증 발급"]]
+ ["diploma","y","/diploma.html","연구실 04","학위 수여식","내 이름과 유형이 들어간 MBTI 석사 학위증 발급"],
+ ["calendar","o","/saju.html","연구실 05","MBTI × 사주","생년월일과 유형으로 보는 운명 싱크로율, 160가지 조합과 숨은 모습"]]
   .map(([i,c,h,no,t,d])=>`<a class="game" style="--gc:var(--hl-${c})" href="${h}">${bub(i,c)}<div><div class="no">${no}</div><b>${t}</b><span>${d}</span></div></a>`).join("");
 </script>
 </body>

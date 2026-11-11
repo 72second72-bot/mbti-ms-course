@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="icon" href="/favicon.ico?v=3" sizes="48x48"><link rel="icon" href="/icon-192.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#191917">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MBTI 석사과정">
+<meta property="og:image" content="https://mbti-ms-course.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme");}catch(e){}
+if(t==="system")document.documentElement.removeAttribute("data-theme");
+else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
+<title>MBTI 사주 - 내 MBTI와 사주 비교, 운명 싱크로율 | MBTI 석사과정</title>
+<meta name="description" content="생년월일과 MBTI로 보는 MBTI × 사주 연구. 태어난 날의 기운(일간)과 내 유형을 겹쳐 운명 싱크로율, 160가지 조합 이름, 숨은 모습까지 무료로.">
+<meta property="og:title" content="MBTI × 사주 연구실 | MBTI 석사과정">
+<meta property="og:description" content="내 MBTI와 사주는 같은 말을 할까? 운명 싱크로율 확인하기">
+<meta property="og:url" content="https://mbti-ms-course.vercel.app/saju.html">
+<link rel="canonical" href="https://mbti-ms-course.vercel.app/saju.html">
+</head>
+<body>
+<main class="wrap" style="max-width:680px">
+  <div class="eyebrow" style="margin-top:34px;display:flex;align-items:center;gap:8px"><span class="bub hl-o" style="width:34px;height:34px"><i class="ic" style="--i:url(/img/i/calendar.svg);width:20px;height:20px"></i></span>연구실 05 · 공동 연구</div>
+  <h1 style="margin-top:4px">MBTI × <mark class="c hl-o">사주</mark> 연구실</h1>
+  <p class="muted">사주는 태어날 때 받은 기운, MBTI는 지금 내가 쓰는 방식이에요. 생년월일과 유형을 넣으면 둘이 얼마나 같은 말을 하는지 연구해 드려요.</p>
+  <div class="card sj-in" id="inputs">
+    <div class="sj-row"><label class="sj-l" for="sjBirth">생년월일</label>
+      <div class="sj-cal" role="radiogroup" aria-label="양력·음력"><label><input type="radio" name="sjCal" value="s" checked><span>양력</span></label><label><input type="radio" name="sjCal" value="l"><span>음력</span></label></div></div>
+    <input type="text" id="sjBirth" class="sj-birth" inputmode="numeric" placeholder="20050314" maxlength="10" autocomplete="bday">
+    <label class="sj-leap" id="sjLeapW" hidden><input type="checkbox" id="sjLeap"> 윤달</label>
+    <div class="sj-row" style="margin-top:16px"><span class="sj-l">내 유형</span><a class="small" href="/test.html?quick=1">모르면 빠른 검사 →</a></div>
+    <div class="mypick" id="pick" style="max-width:none;margin-top:6px"></div>
+    <button class="btn" id="sjGo" style="width:100%;margin-top:16px">연구 결과 보기</button>
+    <p class="err" id="sjErr" role="alert" style="color:var(--stamp);margin:8px 0 0"></p>
+    <p class="muted small" style="margin:10px 0 0">태어난 시간은 필요 없어요. 계산은 이 화면 안에서만 하고 생년월일은 어디에도 보내거나 저장하지 않아요.</p>
+  </div>
+  <div id="out"></div>
+  <p class="muted small" style="margin-top:28px">* 사주 계산은 자매 사이트 <a href="https://naepalnaebon.vercel.app/" target="_blank" rel="noopener">내팔내본</a>과 같은 방식이에요. 재미로 보는 연구예요. 다른 연구실도 둘러보세요 → <a href="/lab.html">연구실</a></p>
+</main>
+<script type="module" src="/js/saju.js"></script>
+</body>
+</html>

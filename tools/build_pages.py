@@ -49,7 +49,7 @@ def sections(t):
     W=x["work_detail"]
     out.append(h2("work")+f'<p>{md(d["work"])}</p><div class="cards4">{icard("pencil","b","일하는 스타일",W["style"])}{icard("cap","v","상사일 때",W["boss"])}{icard("clipboard","y","후배·신입일 때",W["junior"])}{icard("chat","m","팀에서 맡는 역할",W["role"])}</div>')
     out[-1]+=lablink("career",f"진로 연구실","{t}에게 맞는 일·환경·동료 처방전".format(t=t))
-    out.append(h2("friend")+f'<p>{md(d["friend"])}</p>'+lablink("group","우리 모임 연구","친구들 유형을 넣으면 팀 이름·역할·제일 잘 맞는 짝이 나와요"))
+    out.append(h2("friend")+f'<p>{md(d["friend"])}</p>'+lablink("group","우리 모임 연구","친구들 유형을 넣으면 팀 이름·역할·제일 잘 맞는 짝이 나와요")+lablink("saju","MBTI × 사주",f"생년월일만 넣으면 {t}와 내 사주의 운명 싱크로율이 나와요"))
     F=x["life"]
     out.append(h2("life")+f'<div class="cards4">{icard("diploma","y","돈 쓰는 스타일",F["money"])}{icard("book","b","공부 스타일",F["study"])}{icard("phone","p","SNS·카톡 스타일",F["sns"])}{icard("calendar","m","여행 스타일",F["travel"])}</div>')
     out.append(h2("say")+f'<div class="saybox"><div class="card yes"><p class="caption" style="margin:0">{t}에게 하면 좋은 말</p><ul>{lis("“"+y+"”" for y in x["dos"])}</ul></div><div class="card no"><p class="caption" style="margin:0">피하면 좋은 말</p><ul>{lis("“"+y+"”" for y in x["donts"])}</ul></div></div>')
@@ -117,7 +117,7 @@ def index_page():
 
 def sitemap():
     today=date.today().isoformat()
-    urls=["","test.html","types/","games.html","match.html","guess.html","dayquest.html","speed.html","balance.html","today/","lab.html","group.html","love.html","career.html","diploma.html","privacy.html"]+[f"types/{t}.html" for t in TYPES]
+    urls=["","test.html","types/","games.html","match.html","guess.html","dayquest.html","speed.html","balance.html","today/","lab.html","group.html","love.html","career.html","diploma.html","saju.html","privacy.html"]+[f"types/{t}.html" for t in TYPES]
     urls+=sorted(os.path.relpath(p,ROOT).replace(os.sep,"/") for p in glob.glob(os.path.join(ROOT,"today","20*.html")))
     urls+=["rank/"]+sorted("rank/"+os.path.basename(p) for p in glob.glob(os.path.join(ROOT,"rank","[rw]*.html")))   # 순위·이유 페이지
     urls+=["notes/"]+sorted("notes/"+os.path.basename(p) for p in glob.glob(os.path.join(ROOT,"notes","*-*.html")))   # 연구 노트 (2026-11-11)

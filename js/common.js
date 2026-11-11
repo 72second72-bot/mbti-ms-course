@@ -40,7 +40,7 @@ const NAV=[
   ["시험 응시","/test.html","pencil",[["/test.html","정밀 검사 60문항"],["/test.html?quick=1","빠른 검사 20문항"],["/records.html","내 연구 기록"]]],
   ["연구 자료","/types/","book",[["/types/","16유형 연구 자료"],["/today/","오늘의 세미나"],["/rank/","순위·이유 발표"]],["/types/","/today/","/rank/"]],
   ["궁합","/match.html","heart",[["/match.html","1:1 궁합"],["/group.html","우리 모임 연구"],["/love.html","연애 연구실"]]],
-  ["과방","/games.html","spark",[["/games.html","실습 모음"],["/guess.html","상황 퀴즈"],["/dayquest.html","하루 생존기"],["/speed.html","스피드 감별"],["/balance.html","밸런스 게임"],["/career.html","진로 연구실"],["/diploma.html","학위 수여식"],["/lab.html","연구실 전체"]]],
+  ["과방","/games.html","spark",[["/games.html","실습 모음"],["/guess.html","상황 퀴즈"],["/dayquest.html","하루 생존기"],["/speed.html","스피드 감별"],["/balance.html","밸런스 게임"],["/career.html","진로 연구실"],["/diploma.html","학위 수여식"],["/saju.html","MBTI × 사주"],["/lab.html","연구실 전체"]]],
   ["연구 노트","/notes/","clipboard",[["/notes/","전체"],["/notes/?s=seminar","오늘의 세미나"],["/notes/?s=rank","순위·이유"],["/notes/?s=life","생활 연구"],["/notes/?s=pair","궁합 관찰 기록"]],["/notes/"]],
 ];
 function navNow(path){
