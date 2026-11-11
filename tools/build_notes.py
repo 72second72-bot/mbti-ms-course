@@ -83,12 +83,16 @@ def life_page(p):
 
 def pair_page(p):
     tp = p["tp"]; base = f"/share/pair/{tp['id']}"
-    items = "".join(f'<li><b>{esc(a)}</b><br>{bq(b)}<br><span class="muted">{esc(c)}</span></li>' for a, b, c in tp["items"])
+    li = lambda it, st: f'<ol class="refs pairlist" start="{st}">' + "".join(f'<li><b>{esc(a)}</b><br>{bq(b)}<br><span class="muted">{esc(c)}</span></li>' for a, b, c in it) + "</ol>"
+    if tp.get("stages"):   # 단계형 (2026-11-11): 3·4·3·3·3장면씩
+        cut = [0, 3, 7, 10, 13, 16]
+        items = "".join(f'<h3>{k + 1}단계 · {esc(sn)}</h3>' + li(tp["items"][cut[k]:cut[k + 1]], cut[k] + 1) for k, sn in enumerate(tp["stages"]))
+    else: items = li(tp["items"], 1)
     body = f'''<body><main class="wrap note" style="max-width:720px">
   <div class="eyebrow" style="margin-top:30px"><a href="/notes/?s=pair">궁합 관찰 기록</a> · {dstr(p["d"])}</div>
   <h1 style="margin:6px 0 8px">{esc(p["t"])}</h1><p class="muted">{esc(tp["caption_head"])}</p>
   {gallery(base, 5, p["t"])}
-  <h2><span class="n hl-b">16</span>현장 관찰 16건</h2><ol class="refs pairlist">{items}</ol>
+  <h2><span class="n hl-b">16</span>현장 관찰 16건{" · " + " → ".join(tp["stages"]) if tp.get("stages") else ""}</h2>{items}
   <p class="small">두 유형 궁합 점수와 싸움 TOP3는 <a href="/match.html#{tp["a"]}-{tp["b"]}">{tp["a"]} × {tp["b"]} 궁합</a>에서 볼 수 있어요.</p>
   <p class="muted small">* 경향일 뿐, 사람마다 달라요. 인스타그램 @{SITE["insta"]}에 먼저 올라간 글이에요.</p>{cta()}
 </main>'''

@@ -22,6 +22,7 @@ pick = [tp["items"][i] for i in (0, 6, 15)]
 lines = "\n\n".join(f"{i}. {x[0]}\n{x[1]}" for i, x in zip((1, 7, 16), pick))
 cap = f"""{head}
 {tp['caption_head']}
+{' → '.join(tp['stages']) if tp.get('stages') else ''}
 
 {lines}
 
