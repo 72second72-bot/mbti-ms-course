@@ -58,7 +58,7 @@ def posts():
 def dstr(d): return f"{d.year}.{d.month}.{d.day} ({WEEK[d.weekday()]})"
 
 def cta():
-    return '''<div class="share" style="margin-top:22px"><a class="btn sm" href="/test.html">내 유형 검사하기</a><a class="btn sm ghost" href="/match.html">궁합 보기</a><a class="btn sm ghost" href="/notes/">연구 노트 목록</a></div>'''
+    return '''<div class="share" style="margin-top:22px"><a class="btn sm" href="/test.html">내 유형 검사하기</a><a class="btn sm ghost" href="/match.html">궁합 보기</a><a class="btn sm ghost" href="/notes/">학술지 목록</a></div>'''
 
 def gallery(base, n, alt):
     return '<div class="ngal">' + "".join(f'<img src="{base}/{i}.jpg" alt="{esc(alt)} {i}/{n}" loading="{"eager" if i == 1 else "lazy"}">' for i in range(1, n + 1)) + "</div>"
@@ -79,7 +79,7 @@ def life_page(p):
   <h2><span class="n hl-p">할 일</span>{bb(tp["check"]["head"])}</h2><ul class="dots">{chk}</ul>
   <p class="muted small">* 경향일 뿐, 개인차가 커요. 인스타그램 @{SITE["insta"]}에 먼저 올라간 글이에요.</p>{cta()}
 </main>'''
-    return page(f'{p["t"]} | {SITE["name"]} 연구 노트', f'{p["t"]}: {tp["sub"]}', f'notes/life-{tp["id"]}.html', body, og_image=f'share/life/{tp["id"]}/1.jpg')
+    return page(f'{p["t"]} | {SITE["name"]} 학술지', f'{p["t"]}: {tp["sub"]}', f'notes/life-{tp["id"]}.html', body, og_image=f'share/life/{tp["id"]}/1.jpg')
 
 def pair_page(p):
     tp = p["tp"]; base = f"/share/pair/{tp['id']}"
@@ -96,15 +96,15 @@ def pair_page(p):
   <p class="small">두 유형 궁합 점수와 싸움 TOP3는 <a href="/match.html#{tp["a"]}-{tp["b"]}">{tp["a"]} × {tp["b"]} 궁합</a>에서 볼 수 있어요.</p>
   <p class="muted small">* 경향일 뿐, 사람마다 달라요. 인스타그램 @{SITE["insta"]}에 먼저 올라간 글이에요.</p>{cta()}
 </main>'''
-    return page(f'{p["t"]} | {SITE["name"]} 연구 노트', f'{p["t"]}: {tp["caption_head"]}', f'notes/pair-{tp["id"]}.html', body, og_image=f'share/pair/{tp["id"]}/1.jpg')
+    return page(f'{p["t"]} | {SITE["name"]} 학술지', f'{p["t"]}: {tp["caption_head"]}', f'notes/pair-{tp["id"]}.html', body, og_image=f'share/pair/{tp["id"]}/1.jpg')
 
 def index_page(ps):
     chips = '<a class="nchip on" data-s="">전체 <small>' + str(len(ps)) + '</small></a>' + "".join(f'<a class="nchip" data-s="{k}">{v[0]} <small>{sum(1 for p in ps if p["s"] == k)}</small></a>' for k, v in SER.items())
     cards = "".join(f'''<a class="ncard" data-s="{p["s"]}" href="{p["u"]}">{f'<img src="{p["img"]}" alt="" loading="lazy">' if p["img"] else f'<div class="nph hl-{SER[p["s"]][1]}"><span>오늘의<br>세미나</span></div>'}
       <div><span class="nser hl-{SER[p["s"]][1]}">{SER[p["s"]][0]}</span><b>{esc(p["t"])}</b><small>{esc(p["desc"])}</small><time>{dstr(p["d"])}</time></div></a>''' for p in ps)
     body = f'''<body><main class="wrap" style="max-width:820px">
-  <div class="eyebrow" style="margin-top:34px">MBTI 석사과정 · 연구 노트</div>
-  <h1 style="margin:4px 0 6px">연구 <mark class="c hl-y">노트</mark></h1>
+  <div class="eyebrow" style="margin-top:34px">MBTI 석사과정 · 학술지 편집실</div>
+  <h1 style="margin:4px 0 6px">MBTI <mark class="c hl-y">학술지</mark></h1>
   <p class="muted">인스타그램 @{SITE["insta"]}에 올린 세미나·발표·생활 연구·관찰 기록을 글로 모았어요.</p>
   <nav class="nchips" id="nchips">{chips}</nav>
   <div class="nlist" id="nlist">{cards}</div>
@@ -113,7 +113,7 @@ def index_page(ps):
 (()=>{const q=new URLSearchParams(location.search).get("s")||"";const set=s=>{document.querySelectorAll("#nchips .nchip").forEach(c=>c.classList.toggle("on",c.dataset.s===s));document.querySelectorAll("#nlist .ncard").forEach(c=>c.hidden=!!s&&c.dataset.s!==s);document.querySelectorAll(".subnav a").forEach(a=>{const m=(a.getAttribute("href").split("?s=")[1]||"");a.toggleAttribute("aria-current",m===s);if(m===s)a.setAttribute("aria-current","page");});};
 document.querySelectorAll("#nchips .nchip").forEach(c=>c.onclick=e=>{e.preventDefault();const s=c.dataset.s;history.replaceState(null,"",s?"?s="+s:location.pathname);set(s);});set(q);document.addEventListener("DOMContentLoaded",()=>set(q));})();
 </script>'''
-    return page(f'연구 노트 - 세미나·순위 발표·생활 연구·궁합 관찰 기록 | {SITE["name"]}', "MBTI 석사과정 인스타그램에 올린 오늘의 세미나, 순위·이유 발표, 생활 연구, 궁합 관찰 기록을 글로 모아 봤어요.", "notes/index.html", body, script)
+    return page(f'MBTI 학술지 - 세미나·순위 발표·생활 연구·궁합 관찰 기록 | {SITE["name"]}', "MBTI 석사과정 인스타그램에 올린 오늘의 세미나, 순위·이유 발표, 생활 연구, 궁합 관찰 기록을 글로 모아 봤어요.", "notes/index.html", body, script)
 
 def run():
     ps = posts()

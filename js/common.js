@@ -36,13 +36,15 @@ export function getNick(){try{return localStorage.getItem("mbti_nick")||"";}catc
 export function setNick(n){try{n?localStorage.setItem("mbti_nick",n):localStorage.removeItem("mbti_nick");}catch(e){}}
 
 // 상단 메뉴 (2026-11-11 정리, 내팔내본 B안처럼): 큰 메뉴 5개 + 아래 줄 작은 탭. 로고 = 로비(홈)
+// 2026-11-11 운영자 요청 '대학원·석사과정에 어울리게': 입학시험·도서관·공동 연구·과방·학술지 + 작은 탭 앞에 건물 이름(DEPT)
 const NAV=[
-  ["시험 응시","/test.html","pencil",[["/test.html","정밀 검사 60문항"],["/test.html?quick=1","빠른 검사 20문항"],["/records.html","내 연구 기록"]]],
-  ["연구 자료","/types/","book",[["/types/","16유형 연구 자료"],["/today/","오늘의 세미나"],["/rank/","순위·이유 발표"]],["/types/","/today/","/rank/"]],
-  ["궁합","/match.html","heart",[["/match.html","1:1 궁합"],["/group.html","우리 모임 연구"],["/love.html","연애 연구실"]]],
-  ["과방","/games.html","spark",[["/games.html","실습 모음"],["/guess.html","상황 퀴즈"],["/dayquest.html","하루 생존기"],["/speed.html","스피드 감별"],["/balance.html","밸런스 게임"],["/career.html","진로 연구실"],["/diploma.html","학위 수여식"],["/saju.html","MBTI × 사주"],["/lab.html","연구실 전체"]]],
-  ["연구 노트","/notes/","clipboard",[["/notes/","전체"],["/notes/?s=seminar","오늘의 세미나"],["/notes/?s=rank","순위·이유"],["/notes/?s=life","생활 연구"],["/notes/?s=pair","궁합 관찰 기록"]],["/notes/"]],
+  ["입학시험","/test.html","pencil",[["/test.html","정규 시험 60문항"],["/test.html?quick=1","수시 시험 20문항"],["/records.html","내 성적 기록부"]]],
+  ["도서관","/types/","book",[["/types/","16유형 학위논문"],["/today/","오늘의 세미나"],["/rank/","학회 발표 (순위·이유)"]],["/types/","/today/","/rank/"]],
+  ["공동 연구","/match.html","heart",[["/match.html","1:1 궁합 연구"],["/group.html","우리 모임 연구"],["/love.html","연애 연구실"],["/saju.html","사주학과 공동 연구"]]],
+  ["과방","/games.html","spark",[["/games.html","실습 모음"],["/guess.html","상황 퀴즈"],["/dayquest.html","하루 생존기"],["/speed.html","스피드 감별"],["/balance.html","밸런스 토론"],["/career.html","진로 상담실"],["/diploma.html","학위 수여식"],["/lab.html","연구실 전체"]]],
+  ["학술지","/notes/","clipboard",[["/notes/","전체 호"],["/notes/?s=seminar","오늘의 세미나"],["/notes/?s=rank","순위·이유"],["/notes/?s=life","생활 연구"],["/notes/?s=pair","궁합 관찰 기록"]],["/notes/"]],
 ];
+const DEPT=["입학처","중앙도서관","공동연구소","학생회관","학술지 편집실"];
 function navNow(path){
   const full=path+location.search;
   const g=NAV.findIndex(([,,,sub,pre])=>sub.some(([h])=>h.split("?")[0]===path)||(pre||[]).some(p=>path.startsWith(p)));
@@ -56,13 +58,13 @@ export function chrome(){
   const [gi,si]=navNow(path);
   top.innerHTML=`<div class="wrap"><a class="logo" href="/">${ic("cap")}${SITE.name}<small>M.S. in Personality</small></a><nav class="menu">${
     NAV.map(([t,h,i],k)=>`<a href="${h}"${k===gi?' aria-current="page"':""}>${ic(i)}<span>${t}</span></a>`).join("")}</nav><a class="igbtn" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener" aria-label="인스타그램 @${SITE.insta}" title="인스타그램 @${SITE.insta}">${ic("insta")}</a></div>${
-    gi>=0?`<nav class="subnav"><div class="wrap">${NAV[gi][3].map(([h,t],k)=>`<a href="${h}"${k===si?' aria-current="page"':""}>${t}</a>`).join("")}</div></nav>`:""}`;
+    gi>=0?`<nav class="subnav"><div class="wrap"><span class="sn-dept">${DEPT[gi]}</span>${NAV[gi][3].map(([h,t],k)=>`<a href="${h}"${k===si?' aria-current="page"':""}>${t}</a>`).join("")}</div></nav>`:""}`;
   document.body.prepend(top);
   const f=document.createElement("footer");
   f.innerHTML=`<div class="wrap">
     <a class="igcard" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener"><span class="igi">${ic("insta")}</span><span><b>@${SITE.insta}</b><small>매일 세미나 · 밸런스 토론 · 릴스</small></span><span class="igf">팔로우</span></a>
     <div>${SITE.name}은 재미로 보는 성격 유형 검사 사이트예요. 공식 MBTI® 검사가 아니며, 결과는 참고용입니다. MBTI는 The Myers-Briggs Company의 등록상표입니다.</div>
-    <div style="margin-top:6px">답 하나하나는 서버로 보내지 않고, 결과 유형 같은 익명 통계만 남아요. <a href="/notes/">연구 노트</a> · <a href="/privacy.html">개인정보처리방침</a> · 인스타그램 <a href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener">@${SITE.insta}</a></div>
+    <div style="margin-top:6px">답 하나하나는 서버로 보내지 않고, 결과 유형 같은 익명 통계만 남아요. <a href="/notes/">학술지</a> · <a href="/privacy.html">개인정보처리방침</a> · 인스타그램 <a href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener">@${SITE.insta}</a></div>
     <div class="foot-theme"><span class="small">화면</span><div class="theme-seg" role="radiogroup" aria-label="화면 테마">${[["light","밝게"],["dark","어둡게"],["system","시스템"]].map(([v,t])=>`<label><input type="radio" name="theme" value="${v}"><span>${t}</span></label>`).join("")}</div></div>
   </div>`;
   document.body.append(f);
