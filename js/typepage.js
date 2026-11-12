@@ -53,3 +53,7 @@ shareBox(document.getElementById("share"),{
     stamp:pct?["심사","통과"]:null, foot:pct?"나의 MBTI 심사 결과":"너는 어떤 유형이야?"},
   extra:[...(m?[["diploma","학위증 받기",`/diploma.html#${type}`,"y"]]:[]),...(getHistory().length?[["clipboard","내 기록",`/records.html`,"b"]]:[]),["calendar","사주와 비교",`/saju.html?t=${type}`,"y"],["heart","궁합 보기",`/match.html#${type}-${myType()&&myType()!==type?myType():"ENFP"}`,"p"],["refresh",m?"다시 검사":"나도 검사","/test.html","o"]]
 });
+// 공감 포인트 체크 (2026-11-12): 눌러서 표시, 몇 개 해당하는지 판정
+(()=>{const ul=document.querySelector(".checks"); if(!ul) return; const res=document.querySelector(".chk-res"), n=+ul.dataset.n, ty=document.body.dataset.type;
+  ul.querySelectorAll("button").forEach(b=>b.onclick=()=>{ b.classList.toggle("on"); const k=ul.querySelectorAll("button.on").length, r=k/n;
+    res.innerHTML=k?`<b>${k}/${n}</b> 해당 · ${r>=.8?`<mark class="c">빼박 ${ty}</mark> 판정!`:r>=.5?`<mark class="c">꽤 ${ty}</mark>스러운 편`:`살짝 ${ty} 맛 정도`}`:""; });})();

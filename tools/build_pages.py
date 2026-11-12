@@ -40,9 +40,9 @@ def sections(t):
     fstack="".join(f'<div class="f hl-{HLS[k]}"><div class="code">{f}<small>{RANK[k]}</small></div><div><b>{esc(MP["functions"][f]["nick"])}</b> <span>{FNAME[f[0]]}({"외향" if f[1]=="e" else "내향"})</span><div class="lvl"><i style="width:{LV[k]}%"></i></div><span>{esc(MP["functions"][f]["desc"])}</span></div></div>' for k,f in enumerate(fs))
     out.append(h2("summary")+f'<p>{md(d["summary"])}</p><div class="vizrow" style="margin-top:14px"><div class="card"><p class="caption" style="margin:0">그림 1. {t} 능력치</p>{viz.radar(x["stats"],f"var(--hl-{hc})")}</div>'
                f'<div class="card"><p class="caption">그림 2. 인지 기능 순서 <span class="muted">({" → ".join(fs)})</span></p><div class="fstack">{fstack}</div></div></div>')
-    out.append(h2("sw")+f'<div class="grid2"><div class="card"><p class="caption">강점</p><ul class="dots">{lis(d["strengths"])}</ul></div><div class="card"><p class="caption">한계 (귀엽게 봐 주세요)</p><ul class="dots">{lis(d["weaknesses"])}</ul></div></div>')
-    out.append(h2("facts")+f'<ol class="refs">{lis(d["facts"])}</ol>')
-    out.append(h2("says")+f'<ol class="refs">{lis("“"+y+"”" for y in d["says"])}</ol>')
+    out.append(h2("sw")+f'<div class="grid2 swbox"><div class="card sw-plus"><p class="caption">강점</p><ul class="pm">{lis(d["strengths"])}</ul></div><div class="card sw-minus"><p class="caption">한계 (귀엽게 봐 주세요)</p><ul class="pm">{lis(d["weaknesses"])}</ul></div></div>')
+    out.append(h2("facts")+f'<p class="muted small no-print">나도 그렇다 싶은 걸 눌러 보세요.</p><ul class="checks" data-n="{len(d["facts"])}">{"".join(f"<li><button type=button><i></i>{esc(f)}</button></li>" for f in d["facts"])}</ul><p class="chk-res no-print" aria-live="polite"></p>')
+    out.append(h2("says")+f'<div class="bubbles">{"".join(f"<p class=b{k%2}><span>{t}</span>{esc(y)}</p>" for k,y in enumerate(d["says"]))}</div>')
     L=x["love_detail"]
     out.append(h2("love")+f'<p>{md(d["love"])}</p><div class="cards4">{icard("heart","p","좋아할 때 신호",L["signal"])}{icard("calendar","y","이상적인 데이트",L["date"])}{icard("spark","o","싸울 때",L["fight"])}{icard("book","m",f"{t}와 연애하는 법",L["how_to"])}</div>')
     out[-1]+=lablink("love","연애 연구실","12문제로 알아보는 나의 연애 스타일 8가지")
@@ -57,7 +57,7 @@ def sections(t):
     out.append(h2("day")+type_viz.day_chart(t,x["day"]))
     out.append(h2("stress")+f'<p>{md(d["stress"])}</p>')
     out.append(h2("tips")+f'<p>{md(d["tips"])}</p>')
-    out.append(h2("jobs")+f'<div class="chips">{"".join(f"<span class=chip>{esc(j)}</span>" for j in d["jobs"])}</div>')
+    out.append(h2("jobs")+f'<div class="jobcards">{"".join(f"<div class=jobc><small>{t} 연구생 추천 진로 No.{k+1}</small><b>{esc(j)}</b></div>" for k,j in enumerate(d["jobs"]))}</div>')
     row=sorted(((u,viz.score(T,t,u)) for u in TYPES),key=lambda z:TYPES.index(z[0]))
     # 궁합 지도 칸 (파이썬 3.11은 f-string 안 역슬래시를 못 써서 따로 만듦)
     heat="".join('<a class="%s %s" href="/match.html#%s-%s" title="%s × %s: %s점">%s<b>%s</b></a>'%(viz.heat_class(v),"me" if u==t else "",t,u,t,u,v,u,v) for u,v in row)

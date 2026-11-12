@@ -900,3 +900,60 @@ body[data-sec=jnl] .ncard{border-left:6px solid var(--sec-d)}
 .cs-leg{display:flex;justify-content:center;gap:16px;font-size:12.5px;color:var(--sub);margin-top:4px}
 .cs-leg i{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:5px}
 .cs-leg .lb{border-top:3px solid var(--stamp)}.cs-leg .lw{border-top:2px dashed var(--ink)}.cs-leg .lm{border-top:1px solid var(--line)}
+/* ===== 유형 페이지 섹션 모양 다양하게 (2026-11-12 운영자 '단조로움') ===== */
+.swbox .card{position:relative;padding-top:22px}
+.swbox .card::after{position:absolute;right:14px;top:10px;font-size:34px;font-weight:900;line-height:1;opacity:.9}
+.sw-plus::after{content:"+";color:#1F9D6B}.sw-minus::after{content:"−";color:var(--stamp)}
+.sw-plus{box-shadow:4px 4px 0 var(--hl-m)}.sw-minus{box-shadow:4px 4px 0 var(--hl-p)}
+ul.pm{list-style:none;padding:0;margin:0}
+ul.pm li{padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--line)}
+ul.pm li:last-child{border-bottom:0}
+.sw-plus ul.pm li::before{content:"✓";position:absolute;left:2px;font-weight:900;color:#1F9D6B}
+.sw-minus ul.pm li::before{content:"!";position:absolute;left:6px;font-weight:900;color:var(--stamp)}
+ul.checks{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+ul.checks button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:11px 14px;cursor:pointer;transition:transform .12s,background .15s}
+ul.checks button i{flex:none;width:20px;height:20px;border:2px solid var(--ink);border-radius:3px;margin-top:2px;position:relative;background:var(--paper)}
+ul.checks button.on{background:color-mix(in srgb,var(--hl) 45%,var(--paper))}
+ul.checks button.on i::after{content:"";position:absolute;left:4px;top:-1px;width:7px;height:13px;border:solid var(--stamp);border-width:0 3px 3px 0;transform:rotate(40deg)}
+ul.checks button:hover{transform:translateX(3px)}
+.chk-res{min-height:24px;margin:10px 0 0;font-size:16px}
+.bubbles{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.bubbles p{position:relative;max-width:80%;margin:0;padding:11px 15px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper);font-weight:600}
+.bubbles p span{display:block;font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--sub);margin-bottom:2px}
+.bubbles .b0{align-self:flex-start;border-bottom-left-radius:3px}
+.bubbles .b1{align-self:flex-end;border-bottom-right-radius:3px;background:color-mix(in srgb,var(--hl) 55%,var(--paper))}
+.jobcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:6px}
+.jobc{background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:12px 14px 14px;box-shadow:3px 3px 0 var(--hl);position:relative}
+.jobc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--hl);border-right:1.5px solid var(--ink)}
+.jobc small{display:block;font-size:10.5px;color:var(--sub);font-weight:700;padding-left:6px}.jobc b{display:block;font-size:17px;margin-top:3px;padding-left:6px}
+/* 학생증·그래프·별자리 2차 (2026-11-12 '단조로움') */
+.idcard{transform:rotate(-1.2deg);background:linear-gradient(135deg,var(--paper) 60%,color-mix(in srgb,var(--hl) 35%,var(--paper)))}
+.id-top{background:repeating-linear-gradient(-45deg,#191917 0 14px,#2a2a27 14px 28px)}
+.id-sign{display:flex;flex-direction:column;align-items:flex-end;color:var(--ink)}
+.id-sign i{font-style:normal;font-size:10.5px;color:var(--sub)}.id-sign svg{width:84px;height:24px}
+.id-foot span{display:none}
+.id-holo{position:absolute;right:86px;top:50px;width:38px;height:38px;border-radius:50%;background:conic-gradient(#FFE45A,#FFB8CC,#D3C2FF,#AFD6FF,#A6E8CC,#FFE45A);opacity:.75;border:1.5px solid var(--ink)}
+.id-hole{position:absolute;left:50%;top:-1px;width:44px;height:9px;margin-left:-22px;border-radius:0 0 8px 8px;background:var(--bg);border:1.5px solid var(--ink);border-top:0}
+.dc-b{opacity:.5}.dc-b.m{fill:#FFF3B8}.dc-b.d{fill:#FFE6CC}.dc-b.e{fill:#FFD6E0}.dc-b.n{fill:#DCD8F5}
+.dc-bt{font-size:11px;font-weight:800;fill:var(--sub);text-anchor:middle}
+.dc-sun circle{fill:#FFD43B;stroke:#191917;stroke-width:1.5}.dc-sun line{stroke:#191917;stroke-width:1.5}
+.dc-moon{fill:#D3C2FF;stroke:#191917;stroke-width:1.5}
+.dc-pk rect{fill:#191917}.dc-pk text{fill:#fff;font-size:11px;font-weight:800;text-anchor:middle}
+.cs-card{background:#14151F;border-color:#14151F;color:#E8E6F5}
+.cs-card .caption,.cs-card .muted{color:#B9B6D3!important}
+.cs-sky{fill:#14151F}
+.cs-orbit{fill:none;stroke:rgba(255,255,255,.12);stroke-dasharray:2 6}
+.cs-tw{fill:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.cs-tw{animation:none}}
+.cs-card .cs-mid{stroke:rgba(255,255,255,.14)}.cs-card .cs-worst{stroke:rgba(255,255,255,.55)}.cs-card .cs-best{stroke:#FF6B5E;filter:drop-shadow(0 0 4px #FF6B5E)}
+.cs-card .cs-s circle{stroke:#14151F;filter:drop-shadow(0 0 5px rgba(255,255,255,.35))}
+.cs-card .cs-s text{fill:#B9B6D3}.cs-card .cs-s.b text{fill:#fff}
+.cs-card .cs-me{stroke:#fff;filter:drop-shadow(0 0 10px rgba(255,255,255,.5))}
+.cs-card .cs-leg{color:#B9B6D3}.cs-card .cs-leg .lb{border-top-color:#FF6B5E}.cs-card .cs-leg .lw{border-top-color:rgba(255,255,255,.6)}.cs-card .cs-leg .lm{border-top-color:rgba(255,255,255,.25)}
+/* 사이트 전반: 스크롤 나타남 + 카드 들림 (2026-11-12) */
+.rv{opacity:0;transform:translateY(16px)}
+.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+@media print{.rv{opacity:1!important;transform:none!important}}
+main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shadow .18s}
+@media (hover:hover){main .icard:hover,main .jobc:hover,main .bldg:hover{transform:translate(-2px,-2px)}}

@@ -25,7 +25,8 @@ def student_card(t, nick, func, no):
       <div><dt>주무기</dt><dd>{func}</dd></div>
     </dl>
   </div>
-  <div class="id-foot"><svg viewBox="0 0 220 34" class="id-bar" aria-hidden="true">{bars}</svg><span>유효기간: 평생 · 재발급 불가</span></div>
+  <div class="id-foot"><svg viewBox="0 0 220 34" class="id-bar" aria-hidden="true">{bars}</svg><div class="id-sign"><i>MBTI 석사과정 대학원장</i><svg viewBox="0 0 90 26" aria-hidden="true"><path d="M3 18c8-14 12 4 18-6s6 10 14 0 8-10 12 2 10-6 16-4 8 6 20-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
+  <span class="id-holo" aria-hidden="true"></span><span class="id-hole" aria-hidden="true"></span>
   <div class="stamp id-st">재학<br>인증</div>
 </div>'''
 
@@ -44,7 +45,7 @@ def energy(t,hour):
     return max(14,min(94,e))
 
 def day_chart(t,day):
-    W,H,L,R,TOP,BOT=640,230,44,20,22,46
+    W,H,L,R,TOP,BOT=640,250,44,20,34,46
     hrs=[int(a.split(":")[0])+int(a.split(":")[1])/60 for a,_ in day]
     X=lambda hr:L+(hr-6)/18*(W-L-R); Y=lambda e:TOP+(100-e)/100*(H-TOP-BOT)
     pts=[(X(hr),Y(energy(t,hr))) for hr in hrs]
@@ -55,9 +56,14 @@ def day_chart(t,day):
     area=d+f" L{pts[-1][0]:.1f},{H-BOT} L{pts[0][0]:.1f},{H-BOT} Z"
     grid="".join(f'<line x1="{X(h)}" y1="{TOP}" x2="{X(h)}" y2="{H-BOT}" class="dc-g"/><text x="{X(h)}" y="{H-BOT+18}" class="dc-t">{h}시</text>' for h in (6,9,12,15,18,21,24))
     dots="".join(f'<g class="dc-p"><circle cx="{x:.1f}" cy="{y:.1f}" r="13"/><text x="{x:.1f}" y="{y+4.5:.1f}">{i+1}</text></g>' for i,(x,y) in enumerate(pts))
+    bands="".join(f'<rect x="{X(a)}" y="{TOP}" width="{X(b)-X(a)}" height="{H-TOP-BOT}" class="dc-b {c}"/><text x="{(X(a)+X(b))/2}" y="{TOP+14}" class="dc-bt">{n}</text>' for a,b,c,n in ((6,12,"m","아침"),(12,18,"d","낮"),(18,21,"e","저녁"),(21,24,"n","밤")))
+    sun=f'<g class="dc-sun" transform="translate({X(12)},{TOP-2})"><circle r="9"/>{"".join(f'<line x1="0" y1="-13" x2="0" y2="-17" transform="rotate({a})"/>' for a in range(0,360,45))}</g>'
+    moon=f'<path class="dc-moon" d="M{X(23)} {TOP-12}a10 10 0 1 0 9 14a8 8 0 1 1 -9 -14z"/>'
+    pk=max(range(len(pts)),key=lambda i:-pts[i][1]); px,py=pts[pk]; px=min(max(px,L+40),W-R-40)
+    peak=f'<g class="dc-pk"><rect x="{px-38}" y="{py+18}" width="76" height="20" rx="3"/><text x="{px}" y="{py+32}">에너지 최고</text></g>'
     svg=f'''<svg class="daychart" viewBox="0 0 {W} {H}" role="img" aria-label="{t} 하루 에너지 그래프">
   <text x="6" y="{TOP+8}" class="dc-y">높음</text><text x="6" y="{H-BOT}" class="dc-y">낮음</text>
-  {grid}<path d="{area}" class="dc-a"/><path d="{d}" class="dc-l"/>{dots}</svg>'''
+  {bands}{grid}{sun}{moon}<path d="{area}" class="dc-a"/><path d="{d}" class="dc-l"/>{dots}{peak}</svg>'''
     lst="".join(f'<li><span class="dc-n">{i+1}</span><time>{esc(a)}</time>{esc(b)}</li>' for i,(a,b) in enumerate(day))
     return f'<div class="card dc-card g-{group(t)}"><p class="caption" style="margin:0 0 8px">그림 3. {t}의 하루 에너지 그래프 <span class="muted">(시간표의 번호와 같아요)</span></p>{svg}<ol class="dc-list">{lst}</ol></div>'
 
@@ -73,6 +79,8 @@ def constellation(t,score,best,worst,T):
     for u in order:
         x,y=pos[u]; s=score(T,t,u); r=6+(s-50)/50*9; cls="b" if u in best else "w" if u in worst else ""
         stars+=f'<a href="/match.html#{t}-{u}" class="cs-s {cls}"><title>{t} × {u}: {s}점</title><circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" style="fill:{GC[group(u)]}"/><text x="{x:.1f}" y="{y+(r+13 if y>c else -r-6):.1f}">{u}</text></a>'
+    import random; rnd=random.Random(t)
+    tw="".join(f'<circle cx="{rnd.uniform(4,S-4):.0f}" cy="{rnd.uniform(4,S-4):.0f}" r="{rnd.choice([.6,.8,1,1.4])}" class="cs-tw" style="animation-delay:{rnd.uniform(0,4):.1f}s"/>' for _ in range(70))
     return f'''<div class="card cs-card"><p class="caption" style="margin:0 0 6px">그림 4. {t}의 궁합 별자리 <span class="muted">(별이 클수록 잘 맞아요 · 누르면 자세한 궁합)</span></p>
-<svg class="constel" viewBox="0 0 {S} {S}" role="img" aria-label="{t} 궁합 별자리">{lines}{stars}<circle cx="{c}" cy="{c}" r="30" class="cs-me" style="fill:{GC[group(t)]}"/><text x="{c}" y="{c+6}" class="cs-mt">{t}</text></svg>
+<svg class="constel" viewBox="0 0 {S} {S}" role="img" aria-label="{t} 궁합 별자리"><rect width="{S}" height="{S}" rx="10" class="cs-sky"/>{tw}<circle cx="{c}" cy="{c}" r="{R}" class="cs-orbit"/>{lines}{stars}<circle cx="{c}" cy="{c}" r="30" class="cs-me" style="fill:{GC[group(t)]}"/><text x="{c}" y="{c+6}" class="cs-mt">{t}</text></svg>
 <div class="cs-leg"><span><i class="lb"></i>찰떡</span><span><i class="lw"></i>삐걱</span><span><i class="lm"></i>보통</span></div></div>'''

@@ -84,7 +84,7 @@ export function shareBox(el,o){
   on("c",()=>copy(o.url));
   const img=story=>async e=>{const b=e.currentTarget; b.disabled=true; const t=b.innerHTML; b.innerHTML=`${bub("pencil","y")}만드는 중…`;
     log("share",{target:story?"story":"image"});
-    try{await saveBlob(await drawCard(o.card,story),`${o.name}${story?"_story":""}.png`); if(story) storyGuide(o.url);}finally{b.disabled=false;b.innerHTML=t;}};
+    try{await saveBlob(await (o.draw?o.draw(story):drawCard(o.card,story)),`${o.name}${story?"_story":""}.png`); if(story) storyGuide(o.url);}finally{b.disabled=false;b.innerHTML=t;}};
   on("i",img(false)); on("st",img(true));
 }
 
