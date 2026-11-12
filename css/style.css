@@ -957,3 +957,7 @@ ul.checks button:hover{transform:translateX(3px)}
 @media print{.rv{opacity:1!important;transform:none!important}}
 main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shadow .18s}
 @media (hover:hover){main .icard:hover,main .jobc:hover,main .bldg:hover{transform:translate(-2px,-2px)}}
+/* 깜빡임 방지 (2026-11-12): 나타남은 투명도만, 아이콘 마스크는 따로 레이어 */
+.rv{transform:none}
+.rv.in{transition:opacity .45s ease}
+.ic,.bub{backface-visibility:hidden;-webkit-backface-visibility:hidden}
