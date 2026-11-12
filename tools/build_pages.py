@@ -117,7 +117,7 @@ def index_page():
 
 def sitemap():
     today=date.today().isoformat()
-    urls=["","test.html","types/","games.html","match.html","guess.html","dayquest.html","speed.html","balance.html","today/","lab.html","group.html","love.html","career.html","diploma.html","saju.html","privacy.html"]+[f"types/{t}.html" for t in TYPES]
+    urls=["","test.html","types/","games.html","match.html","guess.html","dayquest.html","speed.html","balance.html","today/","group.html","love.html","career.html","diploma.html","saju.html","privacy.html"]+[f"types/{t}.html" for t in TYPES]
     urls+=sorted(os.path.relpath(p,ROOT).replace(os.sep,"/") for p in glob.glob(os.path.join(ROOT,"today","20*.html")))
     urls+=["rank/"]+sorted("rank/"+os.path.basename(p) for p in glob.glob(os.path.join(ROOT,"rank","[rw]*.html")))   # 순위·이유 페이지
     urls+=["notes/"]+sorted("notes/"+os.path.basename(p) for p in glob.glob(os.path.join(ROOT,"notes","*-*.html")))   # 연구 노트 (2026-11-11)

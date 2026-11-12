@@ -39,14 +39,16 @@ export function setNick(n){try{n?localStorage.setItem("mbti_nick",n):localStorag
 // 2026-11-11 운영자 요청 '대학원·석사과정에 어울리게': 입학시험·도서관·공동 연구·과방·학술지 + 작은 탭 앞에 건물 이름(DEPT)
 const NAV=[
   ["입학시험","/test.html","pencil",[["/test.html","정규 시험 60문항"],["/test.html?quick=1","수시 시험 20문항"],["/records.html","내 성적 기록부"]]],
-  ["도서관","/types/","book",[["/types/","16유형 학위논문"],["/today/","오늘의 세미나"],["/rank/","학회 발표 (순위·이유)"]],["/types/","/today/","/rank/"]],
+  ["도서관","/types/","book",[["/types/","16유형 학위논문"],["/today/","오늘의 세미나"],["/today/#debate","오늘의 토론"],["/rank/","학회 발표 (순위·이유)"]],["/types/","/today/","/rank/"]],
   ["공동 연구","/match.html","heart",[["/match.html","1:1 궁합 연구"],["/group.html","우리 모임 연구"],["/love.html","연애 연구실"],["/saju.html","사주학과 공동 연구"]]],
-  ["과방","/games.html","spark",[["/games.html","실습 모음"],["/guess.html","상황 퀴즈"],["/dayquest.html","하루 생존기"],["/speed.html","스피드 감별"],["/balance.html","밸런스 토론"],["/career.html","진로 상담실"],["/diploma.html","학위 수여식"],["/lab.html","연구실 전체"]]],
+  ["연구실","/games.html","spark",[["/games.html","전체 연구실"],["/guess.html","상황 퀴즈"],["/dayquest.html","하루 생존기"],["/speed.html","스피드 감별"],["/balance.html","밸런스 토론"],["/career.html","진로 상담실"],["/diploma.html","학위 수여식"]],["/games.html","/lab.html"]],
   ["학술지","/notes/","clipboard",[["/notes/","전체 호"],["/notes/?s=seminar","오늘의 세미나"],["/notes/?s=rank","순위·이유"],["/notes/?s=life","생활 연구"],["/notes/?s=pair","궁합 관찰 기록"]],["/notes/"]],
 ];
-const DEPT=["입학처","중앙도서관","공동연구소","학생회관","학술지 편집실"];
+const DEPT=["입학처","중앙도서관","공동연구소","대학원 연구동","학술지 편집실"];
+// 건물마다 다른 분위기 (2026-11-12 운영자 '다 똑같아 단조로움'): body[data-sec]로 색·배경 무늬·머리 모양이 달라짐 (css 맨 끝)
+const SEC=["exam","lib","co","lab","jnl"];
 function navNow(path){
-  const full=path+location.search;
+  const full=path+location.search+(location.hash==="#debate"?"#debate":"");
   const g=NAV.findIndex(([,,,sub,pre])=>sub.some(([h])=>h.split("?")[0]===path)||(pre||[]).some(p=>path.startsWith(p)));
   if(g<0) return [-1,-1];
   const sub=NAV[g][3]; let s=sub.findIndex(([h])=>h===full); if(s<0) s=sub.findIndex(([h])=>h.split("?")[0]===path&&!h.includes("?")); if(s<0&&g===1) s=sub.findIndex(([h])=>path.startsWith(h));
@@ -60,6 +62,13 @@ export function chrome(){
     NAV.map(([t,h,i],k)=>`<a href="${h}"${k===gi?' aria-current="page"':""}>${ic(i)}<span>${t}</span></a>`).join("")}</nav><a class="igbtn" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener" aria-label="인스타그램 @${SITE.insta}" title="인스타그램 @${SITE.insta}">${ic("insta")}</a></div>${
     gi>=0?`<nav class="subnav"><div class="wrap"><span class="sn-dept">${DEPT[gi]}</span>${NAV[gi][3].map(([h,t],k)=>`<a href="${h}"${k===si?' aria-current="page"':""}>${t}</a>`).join("")}</div></nav>`:""}`;
   document.body.prepend(top);
+  if(gi>=0) document.body.dataset.sec=SEC[gi];
+  // 오늘의 세미나/토론: 위 작은 탭으로 바꿈 (페이지 안 탭 버튼은 숨김, #debate면 토론)
+  const tt=document.querySelector(".ttabs");
+  if(tt){ const sync=()=>{ const d=location.hash==="#debate"; tt.querySelector(`[data-t="${d?"deb":"sem"}"]`)?.click(); if(d) history.replaceState(null,"","#debate");
+      top.querySelectorAll(".subnav a").forEach(a=>{ const on=a.getAttribute("href")===(d?"/today/#debate":"/today/"); on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"); }); };
+    addEventListener("hashchange",sync); if(location.hash==="#debate") setTimeout(sync,0);
+    top.querySelectorAll('.subnav a[href="/today/"]').forEach(a=>a.onclick=e=>{ if(location.pathname.startsWith("/today/")){ e.preventDefault(); history.replaceState(null,"",location.pathname); sync(); } }); }
   const f=document.createElement("footer");
   f.innerHTML=`<div class="wrap">
     <a class="igcard" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener"><span class="igi">${ic("insta")}</span><span><b>@${SITE.insta}</b><small>매일 세미나 · 밸런스 토론 · 릴스</small></span><span class="igf">팔로우</span></a>

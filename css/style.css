@@ -730,3 +730,40 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 .sj-h,.sj-t{background:var(--hl,var(--paper));color:#191917}
 .subnav .sn-dept{flex:none;align-self:center;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--paper);background:var(--ink);border-radius:3px;padding:3px 7px;margin-right:6px}
 .top .subnav .wrap{justify-content:flex-start}
+/* ===== 건물마다 다른 분위기 (2026-11-12 운영자 '탭·내용은 많은데 디자인이 다 똑같아 단조로움') =====
+   common.js가 body[data-sec]를 붙임: exam 입학처(노랑·답안지) / lib 도서관(하늘·줄 노트) / co 공동연구소(분홍·점 모눈) / lab 연구동(민트·모눈종이) / jnl 학술지(보라·잡지 머리) */
+body[data-sec=exam]{--sec:var(--hl-y);--sec-d:#D9B400}
+body[data-sec=lib]{--sec:var(--hl-b);--sec-d:#3F86D6}
+body[data-sec=co]{--sec:var(--hl-p);--sec-d:#E0587F}
+body[data-sec=lab]{--sec:var(--hl-m);--sec-d:#22A274}
+body[data-sec=jnl]{--sec:var(--hl-v);--sec-d:#7F5FD6}
+body[data-sec] .subnav{background:color-mix(in srgb,var(--sec) 30%,var(--paper))}
+body[data-sec] .subnav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--sec-d);box-shadow:inset 0 -3px 0 var(--sec-d)}
+body[data-sec] .sn-dept{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--sec-d)}
+body[data-sec] .menu a[aria-current=page]{border-bottom-color:var(--sec-d)}
+body[data-sec] main h1 mark.c{--hl:var(--sec)}
+/* 배경 무늬 */
+body[data-sec=exam]{background-image:linear-gradient(90deg,transparent calc(50% - 431px),color-mix(in srgb,#E5484D 45%,transparent) calc(50% - 431px),color-mix(in srgb,#E5484D 45%,transparent) calc(50% - 429px),transparent calc(50% - 429px))}
+body[data-sec=lib]{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--line) 70%,transparent) 0 1px,transparent 1px 32px)}
+body[data-sec=co]{background-image:radial-gradient(color-mix(in srgb,var(--grid) 55%,transparent) 1.1px,transparent 1.3px);background-size:18px 18px}
+body[data-sec=lab]{background-image:linear-gradient(color-mix(in srgb,var(--line) 75%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 75%,transparent) 1px,transparent 1px);background-size:24px 24px}
+body[data-sec] footer{background:var(--bg)}
+/* 입학처: 답안지 — 카드 위에 시험지 머리띠 */
+body[data-sec=exam] main .card{border-top:6px solid var(--sec-d)}
+/* 도서관: 청구기호 라벨 같은 eyebrow + 파란 표 머리 */
+body[data-sec=lib] main .eyebrow:first-of-type,body[data-sec=lib] main>.eyebrow{display:inline-block;background:var(--paper);border:1.5px solid var(--ink);border-left:8px solid var(--sec-d);padding:4px 10px;border-radius:2px}
+body[data-sec=lib] table.tbl th{background:color-mix(in srgb,var(--sec) 35%,var(--paper))}
+/* 공동연구소: 카드 그림자가 분홍 두 겹 */
+body[data-sec=co] main .card{box-shadow:4px 4px 0 var(--sec),8px 8px 0 color-mix(in srgb,var(--sec) 45%,transparent)}
+/* 연구동: 층 표시 */
+h2.floor{display:flex;align-items:center;gap:10px;margin:30px 0 12px;font-size:20px}
+h2.floor span{display:inline-grid;place-items:center;min-width:44px;height:30px;padding:0 6px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:900;border-radius:3px;box-shadow:3px 3px 0 var(--sec-d,var(--hl-m))}
+h2.floor small{font-size:13.5px;color:var(--sub);font-weight:700}
+body[data-sec=lab] .game{box-shadow:4px 4px 0 var(--gc,var(--hl)),0 0 0 4px var(--bg)}
+/* 학술지: 잡지 머리 (굵은 줄 + 가는 줄) */
+body[data-sec=jnl] main h1{border-top:5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:10px 0 8px;letter-spacing:-.02em}
+body[data-sec=jnl] main h1::after{content:"VOL. 1 · ISSN MBTI-2026";display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--sub);margin-top:6px}
+body[data-sec=jnl] .note h1::after{content:none}
+body[data-sec=jnl] .ncard{border-left:6px solid var(--sec-d)}
+.ttabs{display:none!important}
+@media (max-width:900px){body[data-sec=exam]{background-image:none}}
