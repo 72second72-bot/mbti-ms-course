@@ -120,7 +120,7 @@ try{ const d=new Date(Date.now()+9*3600000).toISOString().slice(0,10); firstToda
 // 검사 페이지는 빠른/정밀을 나눠 기록 → 관리자에서 '검사 페이지 열람 대비 완료율' (2026-10-20)
 log("visit",{new_today:firstToday,...(location.pathname==="/test.html"&&new URLSearchParams(location.search).has("quick")?{page:"/test.html?quick"}:{})});
 // 스크롤하면 카드·제목이 살짝 떠오르며 나타남 (2026-11-12 운영자 '사이트 전반 단조로움'). 움직임 줄이기 설정이면 안 함
-(()=>{ if(matchMedia("(prefers-reduced-motion: reduce)").matches||matchMedia("(hover: none), (pointer: coarse)").matches||!("IntersectionObserver" in window)) return;   // 휴대폰은 끔 (2026-11-12 운영자: 스크롤할 때 아이콘 깜빡임)
+(()=>{ if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)) return;   // 휴대폰 깜빡임(2026-11-12 제보) → 움직임 없이 투명도만 + 아이콘 레이어 분리로 고침
   const sel="main h2, main .card, main .game, main .tile, main .note-pin, main .bldg, main .jobc, main .bubbles p, main ul.checks li, main .icard, main .ncard, main .pt-row, main .idcard";
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{rootMargin:"0px 0px -6% 0px"});
   const go=()=>{ const vh=innerHeight; document.querySelectorAll(sel).forEach((el,i)=>{ if(el.classList.contains("rv")) return; if(el.getBoundingClientRect().top<vh) return; el.classList.add("rv"); el.style.transitionDelay=(i%4)*60+"ms"; io.observe(el); }); };

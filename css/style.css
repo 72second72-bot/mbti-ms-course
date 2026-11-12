@@ -961,3 +961,5 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 .rv{transform:none}
 .rv.in{transition:opacity .45s ease}
 .ic,.bub{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* 휴대폰 깜빡임 2차: 나타나는 카드 안 아이콘은 처음부터 별도 레이어 */
+.rv .ic,.rv .bub{will-change:opacity;transform:translateZ(0)}
