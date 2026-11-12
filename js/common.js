@@ -63,6 +63,7 @@ export function chrome(){
     gi>=0?`<nav class="subnav"><div class="wrap"><span class="sn-dept">${DEPT[gi]}</span>${NAV[gi][3].map(([h,t],k)=>`<a href="${h}"${k===si?' aria-current="page"':""}>${t}</a>`).join("")}</div></nav>`:""}`;
   document.body.prepend(top);
   if(gi>=0) document.body.dataset.sec=SEC[gi];
+  if(document.querySelector(".debate")) import("/js/debate.js");
   // 오늘의 세미나/토론: 위 작은 탭으로 바꿈 (페이지 안 탭 버튼은 숨김, #debate면 토론)
   const tt=document.querySelector(".ttabs");
   if(tt){ const sync=()=>{ const d=location.hash==="#debate"; tt.querySelector(`[data-t="${d?"deb":"sem"}"]`)?.click(); if(d) history.replaceState(null,"","#debate");

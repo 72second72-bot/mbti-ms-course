@@ -8,7 +8,7 @@ import os, sys, glob
 from datetime import date
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
-import viz
+import viz, type_viz
 T=load("types"); P=load("types_plus"); MP=load("match_plus")
 lis=lambda a:"".join(f"<li>{esc(x)}</li>" for x in a)
 
@@ -54,7 +54,7 @@ def sections(t):
     out.append(h2("life")+f'<div class="cards4">{icard("diploma","y","돈 쓰는 스타일",F["money"])}{icard("book","b","공부 스타일",F["study"])}{icard("phone","p","SNS·카톡 스타일",F["sns"])}{icard("calendar","m","여행 스타일",F["travel"])}</div>')
     out.append(h2("say")+f'<div class="saybox"><div class="card yes"><p class="caption" style="margin:0">{t}에게 하면 좋은 말</p><ul>{lis("“"+y+"”" for y in x["dos"])}</ul></div><div class="card no"><p class="caption" style="margin:0">피하면 좋은 말</p><ul>{lis("“"+y+"”" for y in x["donts"])}</ul></div></div>')
     out.append(h2("hidden")+f'<div class="icard hl-{hc}"><div class="h"><span class="bub hl-{hc}"><i class="ic" style="--i:url(/img/i/spark.svg)"></i></span>알고 보면 반전</div><p>{md(x["hidden"])}</p></div>')
-    out.append(h2("day")+f'<ul class="timeline hl-{hc}">{"".join(f"<li><time>{esc(a)}</time>{esc(b)}</li>" for a,b in x["day"])}</ul>')
+    out.append(h2("day")+type_viz.day_chart(t,x["day"]))
     out.append(h2("stress")+f'<p>{md(d["stress"])}</p>')
     out.append(h2("tips")+f'<p>{md(d["tips"])}</p>')
     out.append(h2("jobs")+f'<div class="chips">{"".join(f"<span class=chip>{esc(j)}</span>" for j in d["jobs"])}</div>')
@@ -63,7 +63,7 @@ def sections(t):
     heat="".join('<a class="%s %s" href="/match.html#%s-%s" title="%s × %s: %s점">%s<b>%s</b></a>'%(viz.heat_class(v),"me" if u==t else "",t,u,t,u,v,u,v) for u,v in row)
     pair=lambda arr:"".join(f'<a href="/match.html#{t}-{u}">{u} <span class="muted small">{esc(T[u]["nick"])}</span></a>' for u in arr)
     out.append(h2("match")+f'<p class="caption">잘 맞는 유형</p><div class="pairs" style="margin-bottom:16px">{pair(d["best"])}</div><p class="caption">삐걱대기 쉬운 유형</p><div class="pairs">{pair(d["worst"])}</div>'
-               f'<p class="caption" style="margin-top:18px">그림 3. {t}의 16유형 궁합 지도 <span class="muted">(누르면 자세한 궁합)</span></p><div class="heat">{heat}</div>'
+               +type_viz.constellation(t,viz.score,d["best"],d["worst"],T)+f'<p class="caption" style="margin-top:18px">그림 5. {t}의 16유형 궁합 지도 <span class="muted">(누르면 자세한 궁합)</span></p><div class="heat">{heat}</div>'
                f'<div class="heatlegend">낮음 <i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i> 높음</div>')
     return "\n".join("  "+o for o in out)
 
@@ -85,6 +85,7 @@ def type_page(t):
   </section>
   <div id="mine"></div>
   {quick30(t)}
+  {type_viz.student_card(t,d["nick"],MP["functions"][viz.functions(t)[0]]["nick"],no)}
   <div class="no-print" id="share"></div>
   {gear(g,top=True)}
   <details class="tocbox no-print"><summary>전체 목차 {len(SECS)}개 보기</summary><nav class="chips toc" aria-label="목차">{toc(t)}</nav></details>
