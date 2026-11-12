@@ -19,10 +19,11 @@ jobs:
       - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)   # 릴스 영상용
       - run: python tools/build_daily.py
       - run: python tools/build_notes.py   # 연구 노트: 그날 올라간 생활 연구·궁합 관찰 기록 글 추가 (2026-11-11)
+      - run: python tools/build_blogkit.py   # 티스토리 올릴 글 목록: 오늘 줄 표시 (2026-11-12)
       - name: 커밋·푸시
         run: |
           git config user.name "황민수"
           git config user.email "72second72@gmail.com"
-          git add today notes sitemap.xml feed.xml
+          git add today notes blogkit sitemap.xml feed.xml
           git diff --cached --quiet || git commit -m "오늘의 MBTI $(TZ=Asia/Seoul date +%F)"
           git pull --rebase && git push
