@@ -839,3 +839,21 @@ body[data-sec=jnl] .ncard{border-left:6px solid var(--sec-d)}
 .pt-el small{font-size:10px;-webkit-line-clamp:2;word-break:keep-all}
 .board .bd-notes{align-items:start}
 .bldg a b{white-space:nowrap}
+/* 첫 화면 2차 (2026-11-12 운영자: '나' 표시 별로·두 상자 바닥 안 맞음·수시만 튐) */
+.home .h-hero{align-items:stretch}
+.home .h-left{display:flex;flex-direction:column}
+.home .h-left .mine{margin:0 0 14px}
+.home .ticket{margin-top:auto;box-shadow:5px 5px 0 var(--ink)}
+.tk-go,.tk-go.q{background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);position:relative;padding:12px 14px 12px}
+.tk-go em{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.04em;align-self:flex-start;background:var(--hl-y);padding:1px 6px;border-radius:2px;margin-bottom:4px;color:#191917}
+.tk-go+.tk-go em{background:var(--hl-m)}
+.tk-go small{opacity:1;color:var(--sub)}
+.tk-go:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.pt-el.me{outline:0;border-width:2.5px;box-shadow:3px 3px 0 var(--ink);background:var(--hl)}
+.pt-me{left:auto;right:-2px;top:-2px;width:auto;height:auto;border:0;border-radius:0 3px 0 4px;background:#191917;color:#fff;font-size:9.5px;letter-spacing:.08em;padding:2px 5px;transform:none}
+@media (max-width:860px){.home .ticket{margin-top:0}}
+.home .ptable{display:flex;flex-direction:column}
+.home .pt-row{flex:1}
+.pt-el.me b{background:linear-gradient(transparent 55%,var(--hl-y) 55%);align-self:flex-start;padding:0 2px;margin-left:-2px}
+@media (max-width:860px){.home .pt-row{flex:none}}
+@media (max-width:420px){.home .pt-el{min-height:58px}}
