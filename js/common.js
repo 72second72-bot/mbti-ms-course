@@ -39,19 +39,19 @@ export function setNick(n){try{n?localStorage.setItem("mbti_nick",n):localStorag
 // 2026-11-11 운영자 요청 '대학원·석사과정에 어울리게': 입학시험·도서관·공동 연구·과방·학술지 + 작은 탭 앞에 건물 이름(DEPT)
 const NAV=[
   ["입학시험","/test.html","pencil",[["/test.html","정규 시험 60문항"],["/test.html?quick=1","수시 시험 20문항"],["/records.html","내 성적 기록부"]]],
-  ["도서관","/types/","book",[["/types/","16유형 학위논문"],["/today/","오늘의 세미나"],["/today/#debate","오늘의 토론"],["/rank/","학회 발표 (순위·이유)"]],["/types/","/today/","/rank/"]],
   ["공동 연구","/match.html","heart",[["/match.html","1:1 궁합 연구"],["/group.html","우리 모임 연구"],["/love.html","연애 연구실"],["/saju.html","사주학과 공동 연구"]]],
   ["연구실","/games.html","spark",[["/games.html","전체 연구실"],["/guess.html","상황 퀴즈"],["/dayquest.html","하루 생존기"],["/speed.html","스피드 감별"],["/balance.html","밸런스 토론"],["/career.html","진로 상담실"],["/diploma.html","학위 수여식"]],["/games.html","/lab.html"]],
+  ["도서관","/types/","book",[["/types/","16유형 학위논문"],["/today/","오늘의 세미나"],["/today/#debate","오늘의 토론"],["/rank/","학회 발표 (순위·이유)"]],["/types/","/today/","/rank/"]],
   ["학술지","/notes/","clipboard",[["/notes/","전체 호"],["/notes/?s=seminar","오늘의 세미나"],["/notes/?s=rank","순위·이유"],["/notes/?s=life","생활 연구"],["/notes/?s=pair","궁합 관찰 기록"]],["/notes/"]],
 ];
-const DEPT=["입학처","중앙도서관","공동연구소","대학원 연구동","학술지 편집실"];
+const DEPT=["입학처","공동연구소","대학원 연구동","중앙도서관","학술지 편집실"];
 // 건물마다 다른 분위기 (2026-11-12 운영자 '다 똑같아 단조로움'): body[data-sec]로 색·배경 무늬·머리 모양이 달라짐 (css 맨 끝)
-const SEC=["exam","lib","co","lab","jnl"];
+const SEC=["exam","co","lab","lib","jnl"];
 function navNow(path){
   const full=path+location.search+(location.hash==="#debate"?"#debate":"");
   const g=NAV.findIndex(([,,,sub,pre])=>sub.some(([h])=>h.split("?")[0]===path)||(pre||[]).some(p=>path.startsWith(p)));
   if(g<0) return [-1,-1];
-  const sub=NAV[g][3]; let s=sub.findIndex(([h])=>h===full); if(s<0) s=sub.findIndex(([h])=>h.split("?")[0]===path&&!h.includes("?")); if(s<0&&g===1) s=sub.findIndex(([h])=>path.startsWith(h));
+  const sub=NAV[g][3]; let s=sub.findIndex(([h])=>h===full); if(s<0) s=sub.findIndex(([h])=>h.split("?")[0]===path&&!h.includes("?")); if(s<0&&g===3) s=sub.findIndex(([h])=>path.startsWith(h));
   return [g,s];
 }
 export function chrome(){
