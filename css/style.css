@@ -743,7 +743,10 @@ body[data-sec] .sn-dept{background:var(--ink);color:var(--paper);box-shadow:3px 
 body[data-sec] .menu a[aria-current=page]{border-bottom-color:var(--sec-d)}
 body[data-sec] main h1 mark.c{--hl:var(--sec)}
 /* 배경 무늬 */
-body[data-sec=exam]{background-image:linear-gradient(90deg,transparent calc(50% - 431px),color-mix(in srgb,#E5484D 45%,transparent) calc(50% - 431px),color-mix(in srgb,#E5484D 45%,transparent) calc(50% - 429px),transparent calc(50% - 429px))}
+/* 입학처: 답안지 — 옅은 가로줄 + 왼쪽 빨간 두 줄 여백선 (2026-11-12 운영자 '한 줄이 얇아 깨진 것 같음' → 두 줄·굵게·가로줄과 한 세트로) */
+body[data-sec=exam]{--mx:calc(50% - 440px);background-image:
+  linear-gradient(90deg,transparent var(--mx),color-mix(in srgb,#E5484D 55%,transparent) var(--mx),color-mix(in srgb,#E5484D 55%,transparent) calc(var(--mx) + 2px),transparent calc(var(--mx) + 2px),transparent calc(var(--mx) + 6px),color-mix(in srgb,#E5484D 55%,transparent) calc(var(--mx) + 6px),color-mix(in srgb,#E5484D 55%,transparent) calc(var(--mx) + 8px),transparent calc(var(--mx) + 8px)),
+  repeating-linear-gradient(0deg,color-mix(in srgb,#9DB6E8 30%,transparent) 0 1px,transparent 1px 30px)}
 body[data-sec=lib]{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--line) 70%,transparent) 0 1px,transparent 1px 32px)}
 body[data-sec=co]{background-image:radial-gradient(color-mix(in srgb,var(--grid) 55%,transparent) 1.1px,transparent 1.3px);background-size:18px 18px}
 body[data-sec=lab]{background-image:linear-gradient(color-mix(in srgb,var(--line) 75%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 75%,transparent) 1px,transparent 1px);background-size:24px 24px}
@@ -766,4 +769,4 @@ body[data-sec=jnl] main h1::after{content:"VOL. 1 · ISSN MBTI-2026";display:blo
 body[data-sec=jnl] .note h1::after{content:none}
 body[data-sec=jnl] .ncard{border-left:6px solid var(--sec-d)}
 .ttabs{display:none!important}
-@media (max-width:900px){body[data-sec=exam]{background-image:none}}
+@media (max-width:960px){body[data-sec=exam]{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,#9DB6E8 30%,transparent) 0 1px,transparent 1px 30px)}}
