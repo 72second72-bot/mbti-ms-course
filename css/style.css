@@ -857,3 +857,8 @@ body[data-sec=jnl] .ncard{border-left:6px solid var(--sec-d)}
 .pt-el.me b{background:linear-gradient(transparent 55%,var(--hl-y) 55%);align-self:flex-start;padding:0 2px;margin-left:-2px}
 @media (max-width:860px){.home .pt-row{flex:none}}
 @media (max-width:420px){.home .pt-el{min-height:58px}}
+/* 유형 페이지 그림 1·2 상자 (2026-11-12 운영자 '여백이 달라 어색'): 높이·위쪽 맞춤, 레이더는 남는 높이 가운데 */
+.vizrow{align-items:stretch}
+.vizrow>.card{display:flex;flex-direction:column}
+.vizrow .caption{margin:0 0 12px!important}
+.vizrow>.card:first-child>svg,.vizrow>.card:first-child>.radar{margin:auto 0}
