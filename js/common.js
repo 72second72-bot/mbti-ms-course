@@ -68,6 +68,7 @@ export function chrome(){
   if(tt){ const sync=()=>{ const d=location.hash==="#debate"; tt.querySelector(`[data-t="${d?"deb":"sem"}"]`)?.click(); if(d) history.replaceState(null,"","#debate");
       top.querySelectorAll(".subnav a").forEach(a=>{ const on=a.getAttribute("href")===(d?"/today/#debate":"/today/"); on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"); }); };
     addEventListener("hashchange",sync); if(location.hash==="#debate") setTimeout(sync,0);
+    document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>setTimeout(sync,0)));
     top.querySelectorAll('.subnav a[href="/today/"]').forEach(a=>a.onclick=e=>{ if(location.pathname.startsWith("/today/")){ e.preventDefault(); history.replaceState(null,"",location.pathname); sync(); } }); }
   const f=document.createElement("footer");
   f.innerHTML=`<div class="wrap">

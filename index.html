@@ -26,75 +26,63 @@ else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MBTI 석사과정","alternateName":["MBTI석사과정","엠비티아이 석사과정","mbti_ms.course"],"url":"https://mbti-ms-course.vercel.app/","inLanguage":"ko","description":"무료 MBTI 검사와 상황 퀴즈·밸런스 게임·16유형 궁합. MBTI를 연구하는 가상의 대학원","publisher":{"@type":"Organization","name":"MBTI 석사과정","url":"https://mbti-ms-course.vercel.app/","logo":"https://mbti-ms-course.vercel.app/icon-512.png","sameAs":["https://www.instagram.com/mbti_ms.course/","https://www.threads.net/@mbti_ms.course"]}}</script>
 </head>
 <body>
-<main class="wrap">
-  <section class="hero">
-    <div>
+<main class="wrap home">
+  <!-- 첫 화면 (2026-11-12 운영자 '정돈되고 한눈에, 시각적으로 흥미롭게'): 왼쪽 입학 안내 + 오른쪽 16유형 주기율표 -->
+  <section class="h-hero">
+    <div class="h-left">
       <div class="eyebrow">2026학년도 · 신입 연구생 상시 모집</div>
       <h1>당신의 유형을<br><mark class="c hl-y">연구</mark>해 드립니다</h1>
-      <p>퀴즈·밸런스 게임으로 놀고, 궁합과 16유형 연구 자료로 파고드는 MBTI 대학원.<br>내 유형을 모른다면 무료 자격시험부터!</p>
+      <p class="muted">게임으로 놀고, 궁합을 보고, 16유형 논문으로 파고드는 MBTI 대학원.</p>
+      <div class="ticket">
+        <div class="tk-h"><span>수험표</span><b>MBTI 석사과정 입학 자격시험</b></div>
+        <div class="tk-b"><a class="tk-go" href="/test.html"><b>정규 시험</b><small>60문항 · 약 7분</small></a><a class="tk-go q" href="/test.html?quick=1"><b>수시 시험</b><small>20문항 · 약 3분</small></a></div>
+        <div class="stamp tk-st">무료<br>응시</div>
+      </div>
       <div class="mine muted" id="mine"></div>
     </div>
-    <svg class="art" viewBox="0 0 280 230" role="img" aria-label="학사모와 학위증, 월계수 그림">
-      <circle class="f-b" cx="140" cy="124" r="98" opacity=".55"/>
-      <g class="laurel"><path class="lf" d="M78 196C46 170 36 128 56 88"/>
-        <ellipse class="lv" cx="56" cy="176" rx="12" ry="6" transform="rotate(-55 56 176)"/><ellipse class="lv" cx="45" cy="153" rx="12" ry="6" transform="rotate(-35 45 153)"/>
-        <ellipse class="lv" cx="42" cy="129" rx="12" ry="6" transform="rotate(-12 42 129)"/><ellipse class="lv" cx="46" cy="106" rx="12" ry="6" transform="rotate(12 46 106)"/>
-        <ellipse class="lv" cx="70" cy="168" rx="11" ry="5.5" transform="rotate(-100 70 168)"/><ellipse class="lv" cx="60" cy="140" rx="11" ry="5.5" transform="rotate(-80 60 140)"/></g>
-      <g class="laurel" transform="translate(280 0) scale(-1 1)"><path class="lf" d="M78 196C46 170 36 128 56 88"/>
-        <ellipse class="lv" cx="56" cy="176" rx="12" ry="6" transform="rotate(-55 56 176)"/><ellipse class="lv" cx="45" cy="153" rx="12" ry="6" transform="rotate(-35 45 153)"/>
-        <ellipse class="lv" cx="42" cy="129" rx="12" ry="6" transform="rotate(-12 42 129)"/><ellipse class="lv" cx="46" cy="106" rx="12" ry="6" transform="rotate(12 46 106)"/>
-        <ellipse class="lv" cx="70" cy="168" rx="11" ry="5.5" transform="rotate(-100 70 168)"/><ellipse class="lv" cx="60" cy="140" rx="11" ry="5.5" transform="rotate(-80 60 140)"/></g>
-      <g transform="rotate(-14 140 184)">
-        <rect class="scroll" x="78" y="171" width="124" height="26" rx="4"/>
-        <ellipse class="scroll" cx="78" cy="184" rx="7" ry="13"/><ellipse class="scroll" cx="202" cy="184" rx="7" ry="13"/>
-        <rect class="f-p s2" x="133" y="169" width="14" height="30" rx="2"/>
-        <path class="f-p s2" d="M140 184l-16-10v20zM140 184l16-10v20z"/></g>
-      <path class="capk" d="M86 98v32c0 16 108 16 108 0V98l-54 20z"/>
-      <path class="capk" d="M140 42l100 40-100 40-100-40z"/>
-      <path class="shine" d="M58 82l82-33 82 33"/>
-      <path class="cord" d="M140 82c28 4 52 8 74 8v34"/>
-      <circle class="btn-y" cx="140" cy="82" r="6.5"/>
-      <path class="btn-y" d="M206 122h16l5 28h-26z"/><path class="tl" d="M210 128l-2 18M214 128v18M218 128l2 18"/>
-      <path class="spk f-y" d="M40 46c2 8 4 10 12 12-8 2-10 4-12 12-2-8-4-10-12-12 8-2 10-4 12-12z"/>
-      <path class="spk f-p" d="M244 30c1.5 6 3 7.5 9 9-6 1.5-7.5 3-9 9-1.5-6-3-7.5-9-9 6-1.5 7.5-3 9-9z"/>
-      <path class="spk f-y" d="M252 150c1 4 2 5 6 6-4 1-5 2-6 6-1-4-2-5-6-6 4-1 5-2 6-6z"/>
-      <path class="spk f-m" d="M26 186c1 4 2 5 6 6-4 1-5 2-6 6-1-4-2-5-6-6 4-1 5-2 6-6z"/>
-    </svg>
+    <div class="ptable" id="ptable" aria-label="16유형 주기율표"></div>
   </section>
 
-  <!-- 방문 목적별 세 갈래 (2026-10-20) -->
-  <section class="paths">
-    <div class="path hl-y"><div class="pno">01</div><h3>내 유형 알아보기</h3><p>정답 없는 자격시험. 평소의 나대로 고르면 네 가지 성향 비율까지 나와요.</p>
-      <div class="pbtns"><a class="btn" href="/test.html"><span>정밀 검사</span><small>60문항 · 약 7분</small></a><a class="btn quickbtn" href="/test.html?quick=1"><span>빠른 검사</span><small>20문항 · 약 3분</small></a></div></div>
-    <div class="path hl-p"><div class="pno">02</div><h3>내 유형으로 놀기</h3><p>이미 유형을 안다면 실습부터. 퀴즈·생존기로 내 유형을 확인해요.</p>
-      <ul class="plinks"><li><a href="/types/"><span><b>16유형 연구 자료</b><small>유형별 풀이 전체</small></span><i>→</i></a></li><li><a href="/guess.html"><span><b>상황 퀴즈</b><small>이 반응, 누구일까?</small></span><i>→</i></a></li><li><a href="/dayquest.html"><span><b>석사과정 하루 생존기</b><small>12번의 선택으로 유형 찾기</small></span><i>→</i></a></li><li><a href="/love.html"><span><b>연애 연구실</b><small>나의 연애 스타일 8가지</small></span><i>→</i></a></li></ul></div>
-    <div class="path hl-m"><div class="pno">03</div><h3>친구와 함께하기</h3><p>링크 하나로 같이 해요. 단톡방에 올리기 좋은 것만 모았어요.</p>
-      <ul class="plinks"><li><a href="/group.html"><span><b>우리 모임 연구</b><small>팀 이름·역할·찰떡 짝</small></span><i>→</i></a></li><li><a href="/match.html"><span><b>MBTI 궁합</b><small>둘의 점수와 싸움 TOP3</small></span><i>→</i></a></li><li><a href="/diploma.html"><span><b>학위 수여식</b><small>학위증 받아서 자랑하기</small></span><i>→</i></a></li><li><a href="/balance.html"><span><b>밸런스 게임</b><small>같이 골라 보고 비교하기</small></span><i>→</i></a></li></ul></div>
+  <!-- 오늘의 캠퍼스 게시판 -->
+  <section class="board" id="board">
+    <h2 class="bd-h">오늘의 캠퍼스 게시판</h2>
+    <div class="bd-notes">
+      <a class="note-pin n1" href="/today/" id="bdSem"><span class="tape"></span><small>오늘의 세미나</small><b>…</b><em></em><i>세미나 들어가기 →</i></a>
+      <a class="note-pin n2" href="/today/#debate" id="bdDeb"><span class="tape"></span><small>오늘의 토론</small><b class="vs"><span>A</span>…</b><em></em><i>한 표 던지기 →</i></a>
+      <a class="note-pin n3" href="/notes/"><span class="tape"></span><small>학술지 최신호</small><b>인스타에 올린 세미나·생활 연구·관찰 기록</b><em>지난 글을 모아 읽어요</em><i>학술지 펼치기 →</i></a>
+    </div>
+  </section>
+
+  <!-- 캠퍼스 안내도: 메뉴의 네 건물과 같은 색 -->
+  <section class="campus">
+    <h2 class="bd-h">캠퍼스 안내도</h2>
+    <div class="bldgs">
+      <div class="bldg b-co"><div class="bg-h"><span>공동연구소</span><small>친구·연인과 함께</small></div>
+        <a href="/match.html"><b>1:1 궁합 연구</b><small>점수와 싸움 TOP3</small></a><a href="/group.html"><b>우리 모임 연구</b><small>팀 이름·역할·찰떡 짝</small></a><a href="/love.html"><b>연애 연구실</b><small>나의 연애 스타일 8가지</small></a><a href="/saju.html"><b>사주학과 공동 연구</b><small>MBTI × 사주 싱크로율</small></a></div>
+      <div class="bldg b-lab"><div class="bg-h"><span>대학원 연구동</span><small>놀면서 유형 감 잡기</small></div>
+        <a href="/guess.html"><b>상황 퀴즈</b><small>이 반응, 누구일까?</small></a><a href="/dayquest.html"><b>하루 생존기</b><small>12번의 선택으로 유형 찾기</small></a><a href="/speed.html"><b>스피드 감별</b><small>5초 안에 글자 고르기</small></a><a href="/diploma.html"><b>학위 수여식</b><small>학위증 받아서 자랑하기</small></a></div>
+      <div class="bldg b-lib"><div class="bg-h"><span>중앙도서관</span><small>깊게 읽고 싶을 때</small></div>
+        <a href="/types/"><b>16유형 학위논문</b><small>유형별 풀이 전체</small></a><a href="/rank/"><b>학회 발표</b><small>순위·이유 30편</small></a><a href="/career.html"><b>진로 상담실</b><small>잘 맞는 일과 면접 팁</small></a><a href="/records.html"><b>내 성적 기록부</b><small>지난 검사 결과 모아 보기</small></a></div>
+    </div>
   </section>
 
   <div id="gear" class="no-print"></div>
-  <h2><span class="n hl-p">1</span>실습 과목</h2>
-  <div class="grid2" id="games"></div>
-
-  <h2><span class="n hl-m">2</span>16가지 유형 연구 자료</h2>
-  <div id="types"></div>
 </main>
 <script type="module">
-import {TYPES,GROUPS,group,data,esc,myType,setMyType,bub,getHistory} from "/js/common.js";
+import {TYPES,GROUPS,group,data,esc,myType,setMyType,getHistory} from "/js/common.js";
 import {gearHTML} from "/js/gear.js";
 document.getElementById("gear").innerHTML=gearHTML();
-document.getElementById("games").innerHTML=[["quote","b","/guess.html","실습 01","상황 퀴즈: 이 반응, 누구일까?","구체적인 상황 속 반응을 보고 유형 맞히기. 글자별 해설까지"],
- ["book","v","/dayquest.html","실습 02","석사과정 하루 생존기","12번의 선택으로 사는 대학원생의 하루, 생존 칭호와 논문 제목 발급"],
- ["spark","o","/speed.html","실습 03","스피드 감별","5초 안에 E/I·S/N·T/F·J/P 고르기, 감별 속도 등급"],
- ["balance","m","/balance.html","실습 04","밸런스 게임","둘 중 하나! 16번 고르면 내 유형이 보여요"],
- ["heart","p","/match.html","실습 05","MBTI 궁합","두 유형의 공동 연구 적합도와 잘 지내는 법"],
- ["calendar","y","/today/","세미나","오늘의 MBTI","매일 바뀌는 상황별 16유형 반응 기록"]]
-  .map(([i,c,h,no,t,d])=>`<a class="game" style="--gc:var(--hl-${c})" href="${h}">${bub(i,c)}<div><div class="no">${no}</div><b>${t}</b><span>${d}</span></div></a>`).join("");
 const T=await data("types");
+// 16유형 주기율표: 기질별 한 줄, 내 유형은 도장
+const ORDER={NT:["INTJ","INTP","ENTJ","ENTP"],NF:["INFJ","INFP","ENFJ","ENFP"],SJ:["ISTJ","ISFJ","ESTJ","ESFJ"],SP:["ISTP","ISFP","ESTP","ESFP"]};
+function table(){ const m=myType(); let n=0;
+  document.getElementById("ptable").innerHTML=`<div class="pt-h"><b>16유형 주기율표</b><small>칸을 누르면 논문이 열려요</small></div>`+Object.entries(ORDER).map(([g,ts])=>
+    `<div class="pt-row g-${g}"><span class="pt-g">${GROUPS[g].replace("형","")}</span>${ts.map(t=>{n++;return `<a class="pt-el g-${g}${t===m?" me":""}" href="/types/${t}.html"><i>${String(n).padStart(2,"0")}</i><b>${t}</b><small>${esc(T[t].nick)}</small>${t===m?'<span class="pt-me">나</span>':""}</a>`;}).join("")}</div>`).join("");
+}
 // 내 유형: 지난 결과를 보여 주고, 직접 바꾸거나 지울 수 있음 (브라우저에만 저장)
 const mine=document.getElementById("mine"), AX=[["E","I"],["S","N"],["T","F"],["J","P"]];
 function showMine(){
-  const m=myType();
+  const m=myType(); table();
   mine.innerHTML=m&&T[m]
     ?`내 유형: <a href="/types/${m}.html"><b>${m}</b> ${esc(T[m].nick)}</a> <button class="linkbtn" id="mEdit">바꾸기</button>${getHistory().length?` · <a href="/records.html">내 기록 ${getHistory().length}개</a>`:""}`
     :`이미 내 유형을 안다면 <button class="linkbtn" id="mEdit">내 유형 저장하기</button>`;
@@ -115,9 +103,13 @@ function editMine(){
   draw();
 }
 showMine();
-document.getElementById("types").innerHTML=Object.entries(GROUPS).map(([g,name])=>
-  `<div class="grouphead g-${g}"><b>${name}</b><span class="muted small">${g}</span></div><div class="grid4">${
-  TYPES.filter(t=>group(t)===g).map(t=>`<a class="tile g-${g}" href="/types/${t}.html"><div class="ty"><span>${t}</span></div><div class="nk">${esc(T[t].nick)}</div></a>`).join("")}</div>`).join("");
+// 오늘의 게시판: today/post.json (매일 00시 생성)
+try{ const P=await (await fetch("/today/post.json",{cache:"no-cache"})).json();
+  const sub=(P.caption||"").split("\n")[1]||"";
+  const s=document.getElementById("bdSem"); s.querySelector("b").textContent=P.title; s.querySelector("em").textContent=sub;
+  const d=document.getElementById("bdDeb"), B=P.balance||{};
+  if(B.a){ d.querySelector("b").innerHTML=`<span>A</span>${esc(B.a)}<span class="v">vs</span><span>B</span>${esc(B.b)}`; d.querySelector("em").textContent=`토론 No.${B.no} · 고르면 어느 쪽 성향인지 알려 드려요`; }
+}catch(e){ document.getElementById("bdSem").querySelector("b").textContent="오늘의 세미나"; document.getElementById("bdDeb").querySelector("b").textContent="오늘의 토론 주제"; }
 </script>
 </body>
 </html>
