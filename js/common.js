@@ -4,7 +4,7 @@ import "/js/outlink.js";
 import {watchStamps} from "/js/stamp.js";
 export {log};
 // 사이트 이름·주소를 바꾸려면 여기 SITE와 tools/site.json 두 곳만 고치면 됨
-export const SITE={name:"MBTI 석사과정",url:"https://mbti-ms-course.vercel.app",insta:"mbti_ms.course",mail:""};
+export const SITE={name:"MBTI 석사과정",url:"https://mbti-ms-course.vercel.app",insta:"mbti_ms.course",blog:"https://mbti-ms.tistory.com",mail:""};
 
 export const TYPES=["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
 export const GROUPS={NT:"분석가형",NF:"외교관형",SJ:"관리자형",SP:"탐험가형"};
@@ -60,7 +60,7 @@ export function chrome(){
   const top=document.createElement("header"); top.className="top";
   const [gi,si]=navNow(path);
   top.innerHTML=`<div class="wrap"><a class="logo" href="/">${ic("cap")}${SITE.name}<small>M.S. in Personality</small></a><nav class="menu">${
-    NAV.map(([t,h,i],k)=>`<a href="${h}"${k===gi?' aria-current="page"':""}>${ic(i)}<span>${t}</span></a>`).join("")}</nav><a class="igbtn" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener" aria-label="인스타그램 @${SITE.insta}" title="인스타그램 @${SITE.insta}">${ic("insta")}</a></div>${
+    NAV.map(([t,h,i],k)=>`<a href="${h}"${k===gi?' aria-current="page"':""}>${ic(i)}<span>${t}</span></a>`).join("")}</nav><div class="sns"><a class="igbtn" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener" aria-label="인스타그램 @${SITE.insta}" title="인스타그램 @${SITE.insta}">${ic("insta")}</a><a class="igbtn blogbtn" href="${SITE.blog}/" target="_blank" rel="noopener" aria-label="블로그 · MBTI 석사과정 연구 노트" title="블로그 · MBTI 석사과정 연구 노트">${ic("blog")}</a></div></div>${
     gi>=0?`<nav class="subnav"><div class="wrap"><span class="sn-dept">${DEPT[gi]}</span>${NAV[gi][3].map(([h,t],k)=>`<a href="${h}"${k===si?' aria-current="page"':""}>${t}</a>`).join("")}</div></nav>`:""}`;
   document.body.prepend(top);
   if(gi>=0) document.body.dataset.sec=SEC[gi];
@@ -74,9 +74,10 @@ export function chrome(){
     top.querySelectorAll('.subnav a[href="/today/"]').forEach(a=>a.onclick=e=>{ if(location.pathname.startsWith("/today/")){ e.preventDefault(); history.replaceState(null,"",location.pathname); sync(); } }); }
   const f=document.createElement("footer");
   f.innerHTML=`<div class="wrap">
-    <a class="igcard" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener"><span class="igi">${ic("insta")}</span><span><b>@${SITE.insta}</b><small>매일 세미나 · 밸런스 토론 · 릴스</small></span><span class="igf">팔로우</span></a>
+    <div class="snscards"><a class="igcard" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener"><span class="igi">${ic("insta")}</span><span><b>@${SITE.insta}</b><small>매일 세미나 · 밸런스 토론 · 릴스</small></span><span class="igf">팔로우</span></a>
+    <a class="igcard blogcard" href="${SITE.blog}/" target="_blank" rel="noopener"><span class="igi">${ic("blog")}</span><span><b>연구 노트 블로그</b><small>순위 · 16유형 · 궁합 · 생활 연구</small></span><span class="igf">구독</span></a></div>
     <div>${SITE.name}은 재미로 보는 성격 유형 검사 사이트예요. 공식 MBTI® 검사가 아니며, 결과는 참고용입니다. MBTI는 The Myers-Briggs Company의 등록상표입니다.</div>
-    <div style="margin-top:6px">답 하나하나는 서버로 보내지 않고, 결과 유형 같은 익명 통계만 남아요. <a href="/notes/">학술지</a> · <a href="/privacy.html">개인정보처리방침</a> · 인스타그램 <a href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener">@${SITE.insta}</a></div>
+    <div style="margin-top:6px">답 하나하나는 서버로 보내지 않고, 결과 유형 같은 익명 통계만 남아요. <a href="/notes/">학술지</a> · <a href="/privacy.html">개인정보처리방침</a> · 인스타그램 <a href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener">@${SITE.insta}</a> · <a href="${SITE.blog}/" target="_blank" rel="noopener">블로그</a></div>
     <div class="foot-theme"><span class="small">화면</span><div class="theme-seg" role="radiogroup" aria-label="화면 테마">${[["light","밝게"],["dark","어둡게"],["system","시스템"]].map(([v,t])=>`<label><input type="radio" name="theme" value="${v}"><span>${t}</span></label>`).join("")}</div></div>
   </div>`;
   document.body.append(f);

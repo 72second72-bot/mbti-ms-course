@@ -999,3 +999,13 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 .rv-stamp svg{width:100%;height:100%;display:block;overflow:visible}
 :root[data-theme="dark"] .pt-el{background:var(--hl)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pt-el{background:var(--hl)}}
+/* 블로그 버튼 (2026-11-13 운영자 '인스타 버튼 옆에 블로그로 바로') */
+.sns{flex:none;display:flex;gap:6px}
+.blogbtn{background:var(--hl-y)}
+.snscards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.snscards .igcard{margin:0}
+.blogcard{box-shadow:3px 3px 0 var(--hl-y)}.blogcard .igi{background:var(--hl-y)}
+@media (max-width:600px){.sns{position:absolute;right:16px;top:9px}.sns .igbtn{position:static}.snscards{grid-template-columns:1fr}}
+@media (max-width:380px){.logo small{display:none}}
+:root[data-theme="dark"] .blogcard .igi{color:#191917}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .blogcard .igi{color:#191917}}
