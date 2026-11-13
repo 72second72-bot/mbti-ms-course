@@ -970,3 +970,19 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 .pt-el.me .pt-face{top:13px}
 .home .pt-el small{display:none}   /* 얼굴이 별명 자리를 대신 (별명은 칸에 마우스를 올리면 title로) */
 @media (max-width:420px){.pt-face{width:30px;height:30px;right:3px;top:3px}.pt-el.me .pt-face{top:12px}}
+.tile img.mini.face{top:8px;right:8px;width:64px;height:64px}
+.tile .tf{position:absolute;right:6px;top:6px;width:40px;height:40px;pointer-events:none}
+.vs-ch{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:26px auto -14px;max-width:440px}
+.vs-ch a{background:none!important;line-height:0}
+.vs-ch img{width:clamp(120px,34vw,180px);height:auto}
+.vs-ch img.flip{transform:scaleX(-1)}
+.vs-h{font-size:40px;font-weight:900;color:var(--stamp);align-self:center;margin:0 -6px;line-height:1}
+.vs-h svg{width:40px;height:36px;display:block;transform:rotate(-8deg)}
+.grole{position:relative}.gface{position:absolute;right:6px;top:6px;width:42px;height:42px}
+.grole>div:first-of-type{padding-right:40px}
+.rv-ch{position:absolute;left:-14px;top:-92px;width:118px;height:auto;opacity:0;transform:scale(.4) rotate(-20deg);animation:rvPop .45s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}
+@keyframes rvPop{to{opacity:1;transform:scale(1) rotate(-6deg)}}
+.rv-in{margin-top:60px}
+/* 어두운 화면: 검은 낙서 선이 보이게 캐릭터 뒤에 밝은 종이 */
+:root[data-theme="dark"] img[src*="/img/char/"]{background:#FFFEF9;border-radius:10px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) img[src*="/img/char/"]{background:#FFFEF9;border-radius:10px}}

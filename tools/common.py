@@ -22,7 +22,7 @@ def short(desc,n=80):
 OG_BY_PATH=[("types/index","og/lib.png"),("rank/index","og/lib.png"),("today/","og/today.png"),("notes/index","og/notes.png")]   # 링크 미리보기 카드(tools/og_cards.py, 2026-11-13 통일)
 def page(title,desc,path,body,script="",og_image="og.png"):
     if og_image=="og.png": og_image=next((o for k,o in OG_BY_PATH if path.startswith(k)),"og.png")
-    og_image+=("&" if "?" in og_image else "?")+("v=4" if og_image=="og.png" or re.fullmatch(r"og/[EI][SN][TF][JP]\.png",og_image) else "v=3")  # 카톡 캐시 갱신용, 카드 바꾸면 올리기(og.png는 2026-11-13 A안, 유형 카드는 낙서 캐릭터로 v=4)
+    og_image+=("&" if "?" in og_image else "?")+("v=4" if og_image in ("og.png","og/lib.png","og/match.png") or re.fullmatch(r"og/[EI][SN][TF][JP]\.png",og_image) else "v=3")  # 카톡 캐시 갱신용, 카드 바꾸면 올리기(og.png는 2026-11-13 A안, 유형·도서관·궁합 카드는 낙서 캐릭터로 v=4)
     desc=short(desc)
     url=f'{SITE["url"]}/{path}'.replace("/index.html","/")
     return f'''<!DOCTYPE html>

@@ -92,7 +92,7 @@ function analyze(){
     <div class="gbars">${AX.map(([a,b],k)=>`<div class="gbar"><span>${a} ${cnt[k]}</span><div class="track"><i style="width:${cnt[k]/n*100}%"></i></div><span>${n-cnt[k]} ${b}</span></div>`).join("")}</div>
   </section>
   <h2><span class="n hl-y">1</span>각자의 역할</h2>
-  <div class="groles">${R.map(r=>`<div class="grole g-${group(r.t)}"><div><b>${nm(r,r.i)}</b> <span class="muted small">${r.t}</span></div><div class="rn">${ROLES[role[r.i]][0]}</div><div class="muted small">${ROLES[role[r.i]][1]}</div></div>`).join("")}</div>
+  <div class="groles">${R.map(r=>`<div class="grole g-${group(r.t)}"><img class="gface" src="/img/char/face/${r.t}.svg" alt="" width="44" height="44"><div><b>${nm(r,r.i)}</b> <span class="muted small">${r.t}</span></div><div class="rn">${ROLES[role[r.i]][0]}</div><div class="muted small">${ROLES[role[r.i]][1]}</div></div>`).join("")}</div>
   <h2><span class="n hl-m">2</span>찰떡 짝 · 조심할 짝</h2>
   <div class="grid2">
     <div class="card"><p class="caption">찰떡 짝 ${best.s}점</p><b>${nm(R[best.a],best.a)} × ${nm(R[best.b],best.b)}</b><p class="muted small">${R[best.a].t} × ${R[best.b].t} · 둘이 붙어 있으면 모임이 편안해져요</p><a class="small" href="/match.html#${R[best.a].t}-${R[best.b].t}-friend">자세한 궁합 →</a></div>

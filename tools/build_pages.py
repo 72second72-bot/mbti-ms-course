@@ -70,7 +70,7 @@ def sections(t):
 def type_page(t):
     d=T[t]; g=group(t); no=TYPES.index(t)+1
     pair=lambda arr:"".join(f'<a href="/match.html#{t}-{x}">{x} <span class="muted small">{esc(T[x]["nick"])}</span></a>' for x in arr)
-    others="".join(f'<a class="tile g-{group(x)}" href="/types/{x}.html"><div class="ty">{x}</div><div class="nk">{esc(T[x]["nick"])}</div></a>' for x in TYPES if x!=t)
+    others="".join(f'<a class="tile g-{group(x)}" href="/types/{x}.html"><img class="tf" src="/img/char/face/{x}.svg" alt="" width="44" height="44" loading="lazy"><div class="ty">{x}</div><div class="nk">{esc(T[x]["nick"])}</div></a>' for x in TYPES if x!=t)
     body=f'''<body data-type="{t}" data-nick="{esc(d["nick"])}">
 <main class="wrap g-{g}">
   <section class="cover">
@@ -99,7 +99,7 @@ def type_page(t):
 
 def index_page():
     blocks="".join(f'<div class="grouphead g-{g}"><b>{n}</b><span class="muted small">{g}</span></div><div class="grid4">'+
-        "".join(f'<a class="tile g-{g}" href="/types/{x}.html"><span class="no">No.{TYPES.index(x)+1:02d}</span>{viz.radar_mini(P[x]["stats"])}'
+        "".join(f'<a class="tile g-{g}" href="/types/{x}.html"><span class="no">No.{TYPES.index(x)+1:02d}</span><img class="mini face" src="/img/char/face/{x}.svg" alt="" width="64" height="64" loading="lazy">'
                 f'<div class="ty"><span>{x}</span></div><div class="nk">{esc(T[x]["nick"])}</div>'
                 f'<div class="kw">{" ".join("#"+esc(k) for k in T[x]["keywords"][:2])}<em>{viz.functions(x)[0]} 주기능</em></div></a>' for x in TYPES if group(x)==g)+"</div>"
         for g,n in GROUPS.items())

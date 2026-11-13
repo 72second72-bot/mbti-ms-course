@@ -61,6 +61,7 @@ h1 mark{{background:linear-gradient(transparent 56%,var(--acc) 56%);color:inheri
 .pt div{{height:80px;border:2px solid #191917;border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}}
 .pt div i{{position:absolute;left:8px;top:5px;font-style:normal;font-size:12px;font-weight:800;opacity:.6}}
 .pt div b{{font-size:24px;font-weight:900;letter-spacing:.01em}}
+.pt div img{{position:absolute;right:3px;top:2px;width:44px;height:44px}}
 /* 유형 타일 */
 .tile{{width:330px;height:330px;border:3px solid #191917;border-radius:6px;box-shadow:9px 9px 0 #191917;padding:22px 26px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}}
 .tile i{{position:absolute;left:26px;top:18px;font-style:normal;font-size:24px;font-weight:900;opacity:.55}}
@@ -72,6 +73,11 @@ h1 mark{{background:linear-gradient(transparent 56%,var(--acc) 56%);color:inheri
 .chf img{{position:absolute;left:10px;top:12px;width:330px;height:374px}}
 .chf em{{position:absolute;right:14px;top:14px;font-style:normal;font-size:17px;font-weight:800;background:#191917;color:#fff;padding:4px 9px;border-radius:3px}}
 .chf i{{position:absolute;left:16px;top:14px;font-style:normal;font-size:20px;font-weight:900;opacity:.5}}
+.chf2{{width:470px;height:380px;background:#fff;border:3px solid #191917;border-radius:6px;box-shadow:9px 9px 0 #191917;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:34px}}
+.chf2 img{{width:210px;height:238px}}.chf2 img.flip{{transform:scaleX(-1)}}
+.chf2 span{{font-size:54px;font-weight:900;color:#C8382B;align-self:center;margin:0 -10px}}
+.chf2 em{{position:absolute;left:22px;bottom:14px;font-style:normal;font-size:26px;font-weight:900;background:linear-gradient(transparent 55%,#D3C2FF 55%);padding:0 4px}}
+.chf2 em.r{{left:auto;right:22px;background:linear-gradient(transparent 55%,#A6E8CC 55%)}}
 /* 순위 */
 .rk{{width:470px;background:#fff;border:2.5px solid #191917;box-shadow:7px 7px 0 #191917;padding:8px 20px}}
 .rk div{{display:flex;align-items:center;gap:16px;padding:13px 4px;border-bottom:1.5px solid #DCD6C6}}
@@ -135,7 +141,7 @@ def ptable(me=None):
     for g, ts in ORDER.items():
         for t in ts:
             n += 1; on = ' style="background:%s;box-shadow:4px 4px 0 #191917;border-width:3px"' % GHL[g] if t == me else f' style="background:{GHL[g]}"'
-            cells += f'<div{on}><i>{n:02d}</i><b>{t}</b></div>'
+            cells += f'<div{on}><i>{n:02d}</i><img src="file://{os.path.join(ROOT, "img", "char", "face", t + ".svg")}"><b>{t}</b></div>'
     return f'<div class="pt">{cells}</div>'
 
 def tile(t, big=True):
@@ -160,7 +166,8 @@ def c_test():
 def c_match():
     return card(HL["p"], '<i>공동연구소</i>1:1 궁합 연구',
         '<div class="ey">MBTI 궁합</div><h1>우리 둘,<br><mark>궁합 점수</mark>는?</h1><div class="sub">케미 그래프 · 싸움 TOP3 · 하면 좋은 말<br>연인 · 친구 · 직장 동료별로</div>',
-        f'<div class="duo">{tile("INTJ")}<span class="heart">♥</span>{tile("ENFP")}</div>', rw=480)
+        '<div class="chf2">' + f'<img src="file://{os.path.join(ROOT, "img", "char", "INTJ.svg")}"><span>♥</span><img class="flip" src="file://{os.path.join(ROOT, "img", "char", "ENFP.svg")}">'
+        + '<em>INTJ</em><em class="r">ENFP</em></div>', rw=480)
 
 def c_lab():
     return card(HL["m"], '<i>대학원 연구동</i>실습실 · 전공 연구실',
