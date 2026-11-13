@@ -93,7 +93,7 @@ def p_rank(i):
     tp = R[i]; key = f"r{i+1:02d}"; rows = tp["rows"]
     title = f"{tp['title']} MBTI 순위 TOP5 (1위는 {rows[0][0]})"
     body = (f"<p>{esc(RANK_INTRO[i % 3].format(tt=tp['title']))}</p>"
-            + img(f"/share/rank/{key}.jpg", title)
+            + img(f"/og/rank/{key}.png?v=3", title)
             + "<h2>1위부터 5위까지</h2>"
             + "".join(f'<h3>{k+1}위. {nick(t)}</h3><p>{bold(x)}</p>' for k, (t, x) in enumerate(rows))
             + box(f"<b>왜 이런 순위가 나올까?</b><br>{esc(rank_pattern(rows))}")
@@ -112,7 +112,7 @@ def p_why(i):
     title = f"MBTI별 {tp['title']} 16유형 총정리"
     intro = WHY_INTRO[i % 3].format(tt=esc(tp["title"]), j=eul(tp["title"]), y=ye(tp["title"]))
     body = (f"<p>{intro} 공감 가는 답이 있으면 댓글로 내 유형을 남겨 주세요.</p>"
-            + img(f"/share/rank/{key}.jpg", title)
+            + img(f"/og/rank/{key}.png?v=3", title)
             + "<h2>16유형 한눈에 보기</h2>" + table([(t, rows[t]) for t in TYPES], ("유형", "답"))
             + (box(f"<b>연구진 픽: {pk}</b><br>‘{esc(rows[pk])}’ — 원본 카드에서 빨간 칸으로 표시한, 연구진 최다 득표 답이에요. 여러분 유형의 답은 어땠나요?") if pk else "")
             + "<h2>내 유형 답이 안 맞는다면?</h2><p>MBTI는 경향이라 같은 유형도 상황마다 다르게 반응해요. 네 글자 중 한두 글자가 애매하다면 옆 유형의 답이 더 맞을 수도 있어요.</p>"
@@ -131,7 +131,7 @@ def p_life(i):
                   + (f'<p>💡 {bold(tp["groups"][g]["tip"])}</p>' if tp["groups"][g].get("tip") else "") for g in ("NT", "NF", "SJ", "SP"))
     checks = "".join(f"<li>{bold(x.replace('오늘 화면', '이 글'))}</li>" for x in tp["check"]["items"])
     body = (f"<p>{esc(dot(tp['sub']))} 이번 글에서는 <b>{esc(full)}</b>{eul(full)} 네 기질로 나눠, 바로 써먹을 수 있게 정리했어요.</p>"
-            + img(f"{base}/1.jpg", title)
+            + img(f"/og/life/{tp['id']}.png?v=3", title)
             + f"<h2>왜 그럴까? {bold(tp['why']['head'])}</h2><ul>{why}</ul>" + "<h2>기질별 정리</h2>" + grp
             + box(f"<p style=\"margin:0 0 6px\">{bold(tp['check']['head'])}</p><ul>{checks}</ul>", "#E9FBF2")
             + (f"<p>{bold(tp['end']['head'])}</p>" if tp.get("end", {}).get("head") else "")
@@ -149,7 +149,7 @@ def p_pair(i):
     title = f"{tp['title']} ({a}·{b} 궁합 관찰 기록)"
     secs = "".join(f"<h3>{k+1}단계 · {esc(n)}</h3><ul>" + "".join(f"<li>{esc(x)} <b>{esc(y)}</b> <span style=\"opacity:.7\">{esc(z)}</span></li>" for x, y, z in tp["items"][cut[k]:cut[k+1]]) + "</ul>" for k, n in enumerate(st))
     body = (f"<p><b>{a}</b>({esc(T[a]['nick'])}){wa(T[a]['nick'])} <b>{b}</b>({esc(T[b]['nick'])}). 처음엔 안 맞아 보이던 두 유형이 {REL[rel]} 사이에서 어떻게 가까워지는지, 있을 법한 장면 16개로 따라가 봤어요. {esc(dot(tp['caption_head']))}</p>"
-            + img(f"/share/pair/{tp['id']}/1.jpg", title)
+            + img(f"/og/pair/{tp['id']}.png?v=3", title)
             + box("단계: " + " → ".join(esc(x) for x in st), "#FFE1EA")
             + f"<h2>{esc(tp['title'])}</h2>" + secs
             + f"<h2>{a} × {b} 궁합 점수는 {s}점</h2>"
@@ -169,7 +169,7 @@ def p_type(i):
     best = ", ".join(f'<a href="{URL}/match.html#{t}-{u}">{nick(u)}</a>' for u in d["best"])
     worst = "·".join(d["worst"])
     body = (f"<p><b>{t} {esc(d['nick'])}</b>. {esc(dot(d['one']))} {t}를 한마디로 하면 <b>{' · '.join(esc(k) for k in d['keywords'][:4])}</b>{ye(d['keywords'][:4][-1])}. {GN[g]}({g}) 안에서도 어떤 점이 다른지, 성격·연애·궁합·직업을 짧게 정리했어요.</p>"
-            + img(f"/og/{t}.png", title)
+            + img(f"/og/{t}.png?v=3", title)
             + f"<h2>{t}는 어떤 사람?</h2><p>{bold(sents(d['summary'], 2))}</p>"
             + box("<b>강점</b><ul>" + "".join(f"<li>{esc(v)}</li>" for v in d["strengths"][:3]) + "</ul><b>한계</b><ul>" + "".join(f"<li>{esc(v)}</li>" for v in d["weaknesses"][:3]) + "</ul>", "#FFFEF9")
             + f"<h2>{t}의 연애</h2><p>{bold(sents(d['love'], 2))}</p>"

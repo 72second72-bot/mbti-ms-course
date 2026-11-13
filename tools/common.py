@@ -19,7 +19,10 @@ def short(desc,n=80):
     if len(desc)<=n: return desc
     cut=desc[:n-1]; sp=cut.rfind(" ")
     return (cut[:sp] if sp>n*0.6 else cut).rstrip(" ,.·:")+"…"
+OG_BY_PATH=[("types/index","og/lib.png"),("rank/index","og/lib.png"),("today/","og/today.png"),("notes/index","og/notes.png")]   # 링크 미리보기 카드(tools/og_cards.py, 2026-11-13 통일)
 def page(title,desc,path,body,script="",og_image="og.png"):
+    if og_image=="og.png": og_image=next((o for k,o in OG_BY_PATH if path.startswith(k)),"og.png")
+    og_image+=("&" if "?" in og_image else "?")+"v=3"
     desc=short(desc)
     url=f'{SITE["url"]}/{path}'.replace("/index.html","/")
     return f'''<!DOCTYPE html>

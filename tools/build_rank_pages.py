@@ -45,7 +45,7 @@ def one(k,i,tp):
   <ul class="refs">{more(k,i)}</ul>
   <p class="muted small">매일 저녁 새 순위가 올라와요. 인스타그램 <a href="https://www.instagram.com/{SITE["insta"]}/">@{SITE["insta"]}</a></p>
 </main>'''
-    write(f"rank/{name}.html",page(f'{t} | {SITE["name"]}',desc,f"rank/{name}.html",body,og_image=f"share/rank/{name}.jpg"))
+    write(f"rank/{name}.html",page(f'{t} | {SITE["name"]}',desc,f"rank/{name}.html",body,og_image=f"og/rank/{name}.png"))
 
 def index():
     sec=lambda k,lab:f'<h2><span class="n hl-{"y" if k=="r" else "m"}">{lab}</span></h2><ul class="refs">'+"".join(f'<li><a href="/rank/{kk}{i+1:02d}.html">{esc(title_of(kk,tp))}</a></li>' for kk,i,tp in ALL if kk==k)+"</ul>"

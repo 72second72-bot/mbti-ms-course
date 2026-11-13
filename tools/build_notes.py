@@ -79,7 +79,7 @@ def life_page(p):
   <h2><span class="n hl-p">할 일</span>{bb(tp["check"]["head"])}</h2><ul class="dots">{chk}</ul>
   <p class="muted small">* 경향일 뿐, 개인차가 커요. 인스타그램 @{SITE["insta"]}에 먼저 올라간 글이에요.</p>{cta()}
 </main>'''
-    return page(f'{p["t"]} | {SITE["name"]} 학술지', f'{p["t"]}: {tp["sub"]}', f'notes/life-{tp["id"]}.html', body, og_image=f'share/life/{tp["id"]}/1.jpg')
+    return page(f'{p["t"]} | {SITE["name"]} 학술지', f'{p["t"]}: {tp["sub"]}', f'notes/life-{tp["id"]}.html', body, og_image=f'og/life/{tp["id"]}.png')
 
 def pair_page(p):
     tp = p["tp"]; base = f"/share/pair/{tp['id']}"
@@ -96,7 +96,7 @@ def pair_page(p):
   <p class="small">두 유형 궁합 점수와 싸움 TOP3는 <a href="/match.html#{tp["a"]}-{tp["b"]}">{tp["a"]} × {tp["b"]} 궁합</a>에서 볼 수 있어요.</p>
   <p class="muted small">* 경향일 뿐, 사람마다 달라요. 인스타그램 @{SITE["insta"]}에 먼저 올라간 글이에요.</p>{cta()}
 </main>'''
-    return page(f'{p["t"]} | {SITE["name"]} 학술지', f'{p["t"]}: {tp["caption_head"]}', f'notes/pair-{tp["id"]}.html', body, og_image=f'share/pair/{tp["id"]}/1.jpg')
+    return page(f'{p["t"]} | {SITE["name"]} 학술지', f'{p["t"]}: {tp["caption_head"]}', f'notes/pair-{tp["id"]}.html', body, og_image=f'og/pair/{tp["id"]}.png')
 
 def index_page(ps):
     chips = '<a class="nchip on" data-s="">전체 <small>' + str(len(ps)) + '</small></a>' + "".join(f'<a class="nchip" data-s="{k}">{v[0]} <small>{sum(1 for p in ps if p["s"] == k)}</small></a>' for k, v in SER.items())
