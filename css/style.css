@@ -1016,3 +1016,16 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
   .top .logo small{grid-column:2;margin-left:0;font-size:9.5px;letter-spacing:.08em}
   .top .sns{margin-left:12px}
 }
+/* 유형 페이지 위쪽 압축 (2026-11-13 운영자 '윗부분이 길어 아래 재밌는 것까지 멀다') */
+.q30{padding:14px 16px;margin:14px 0 12px}
+.q30-rows{display:grid;gap:7px;font-size:14.5px;line-height:1.5}
+.q30-rows>div{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start}
+.q30-rows .lab{text-align:center;padding:1px 0}
+.q30 .q30-go{margin-top:12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding-bottom:2px}
+.q30 .q30-go::-webkit-scrollbar{display:none}
+.q30 .q30-go a{flex:none;white-space:nowrap;font-size:13.5px;padding:5px 10px}
+.sharebox{padding:12px 12px 10px;margin:18px 0}
+.sharehead{margin-bottom:8px}
+.sharegrid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+.sbtn{font-size:12px;padding:8px 2px 7px;gap:3px;line-height:1.25;text-align:center;word-break:keep-all}
+.sbtn .bub{width:34px;height:34px}.sbtn .bub .ic{width:19px;height:19px}

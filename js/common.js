@@ -60,7 +60,7 @@ export function chrome(){
   const top=document.createElement("header"); top.className="top";
   const [gi,si]=navNow(path);
   top.innerHTML=`<div class="wrap"><a class="logo" href="/">${ic("cap")}${SITE.name}<small>M.S. in Personality</small></a><nav class="menu">${
-    NAV.map(([t,h,i],k)=>`<a href="${h}"${k===gi?' aria-current="page"':""}>${ic(i)}<span>${t}</span></a>`).join("")}</nav><div class="sns"><a class="igbtn" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener" aria-label="인스타그램 @${SITE.insta}" title="인스타그램 @${SITE.insta}">${ic("insta")}</a><a class="igbtn blogbtn" href="${SITE.blog}/" target="_blank" rel="noopener" aria-label="블로그 · MBTI 석사과정 연구 노트" title="블로그 · MBTI 석사과정 연구 노트">${ic("blog")}</a></div></div>${
+    NAV.map(([t,h,i],k)=>`<a href="${h}"${k===gi?' aria-current="page"':""}>${ic(i)}<span>${t}</span></a>`).join("")}</nav><div class="sns"><a class="igbtn blogbtn" href="${SITE.blog}/" target="_blank" rel="noopener" aria-label="블로그 · MBTI 석사과정 연구 노트" title="블로그 · MBTI 석사과정 연구 노트">${ic("blog")}</a><a class="igbtn" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener" aria-label="인스타그램 @${SITE.insta}" title="인스타그램 @${SITE.insta}">${ic("insta")}</a></div></div>${
     gi>=0?`<nav class="subnav"><div class="wrap"><span class="sn-dept">${DEPT[gi]}</span>${NAV[gi][3].map(([h,t],k)=>`<a href="${h}"${k===si?' aria-current="page"':""}>${t}</a>`).join("")}</div></nav>`:""}`;
   document.body.prepend(top);
   if(gi>=0) document.body.dataset.sec=SEC[gi];

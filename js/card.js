@@ -16,7 +16,7 @@ function marked(x,text,cx,y,size,hl){
   x.fillStyle=C.ink; x.textAlign="center"; x.fillText(text,cx,y+size*0.9);
 }
 const loadImg=src=>new Promise(r=>{const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src;});
-export const charImg=t=>/^[EI][SN][TF][JP]$/.test(t||"")?loadImg(`/img/char/${t}.svg`):Promise.resolve(null);   // 낙서 캐릭터 (2026-11-13)
+export const charImg=t=>/^[EI][SN][TF][JP]$/.test(t||"")?loadImg(`/img/char/${t}.webp`):Promise.resolve(null);   // 낙서 캐릭터 (2026-11-13)
 // d = {eyebrow, big, nick, one, bars:[[왼쪽글,오른쪽글,왼쪽%]], stamp:["심사","통과"], foot, char:"ENFP"(낙서 캐릭터, 표지 왼쪽 위)}
 export async function drawCard(d,story=false){
   try{await document.fonts.load(F(800,40)); await document.fonts.load(F(400,40));}catch(e){}
