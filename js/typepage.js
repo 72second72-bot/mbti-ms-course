@@ -50,7 +50,7 @@ shareBox(document.getElementById("share"),{
   card:{hl:{NT:"#D3C2FF",NF:"#A6E8CC",SJ:"#AFD6FF",SP:"#FFCB94"}[document.querySelector("main").className.match(/g-(\w\w)/)[1]],eyebrow:document.querySelector(".cover .eyebrow")?.textContent.replace(SITE.name,"").trim(), big:type, nick,
     one:document.querySelector(".cover .one")?.textContent||"",
     bars:pct?AXES.map(([a,b,an,bn],k)=>[`${an} ${a}`,`${b} ${bn}`,pct[k]]):null,
-    stamp:pct?["심사","통과"]:null, foot:pct?"나의 MBTI 심사 결과":"너는 어떤 유형이야?"},
+    stamp:pct?["심사","통과"]:null, foot:pct?"나의 MBTI 심사 결과":"너는 어떤 유형이야?", char:type},
   extra:[...(m?[["diploma","학위증 받기",`/diploma.html#${type}`,"y"]]:[]),...(getHistory().length?[["clipboard","내 기록",`/records.html`,"b"]]:[]),["calendar","사주와 비교",`/saju.html?t=${type}`,"y"],["heart","궁합 보기",`/match.html#${type}-${myType()&&myType()!==type?myType():"ENFP"}`,"p"],["refresh",m?"다시 검사":"나도 검사","/test.html","o"]]
 });
 // 공감 포인트 체크 (2026-11-12): 눌러서 표시, 몇 개 해당하는지 판정

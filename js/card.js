@@ -20,7 +20,9 @@ function marked(x,text,cx,y,size,hl){
   x.fillStyle=hl||C.mark; x.fillRect(cx-w/2-8,y+size*0.55,w+16,size*0.5);
   x.fillStyle=C.ink; x.textAlign="center"; x.fillText(text,cx,y+size*0.9);
 }
-// d = {eyebrow, big, nick, one, bars:[[왼쪽글,오른쪽글,왼쪽%]], stamp:["심사","통과"], foot}
+const loadImg=src=>new Promise(r=>{const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src;});
+export const charImg=t=>/^[EI][SN][TF][JP]$/.test(t||"")?loadImg(`/img/char/${t}.svg`):Promise.resolve(null);   // 낙서 캐릭터 (2026-11-13)
+// d = {eyebrow, big, nick, one, bars:[[왼쪽글,오른쪽글,왼쪽%]], stamp:["심사","통과"], foot, char:"ENFP"(낙서 캐릭터, 표지 왼쪽 위)}
 export async function drawCard(d,story=false){
   try{await document.fonts.load(F(800,40)); await document.fonts.load(F(400,40));}catch(e){}
   const W=1080,H=story?1920:1350, cv=document.createElement("canvas"); cv.width=W; cv.height=H;
@@ -32,6 +34,7 @@ export async function drawCard(d,story=false){
   // 표지 상자
   const bx=60,by=top+110,bw=W-120;
   x.fillStyle=C.card; x.fillRect(bx,by,bw,bh); x.strokeStyle=C.ink; x.lineWidth=3; x.strokeRect(bx,by,bw,bh); x.lineWidth=1.5; x.strokeRect(bx+14,by+14,bw-28,bh-28);
+  const ch=await charImg(d.char); if(ch) x.drawImage(ch,bx+34,by+30,206,234);
   x.textAlign="center"; x.fillStyle=C.ink; x.font=F(900,d.big.length>6?120:190); x.fillText(d.big,W/2,by+(d.big.length>6?230:260));
   if(d.nick) marked(x,d.nick,W/2,by+300,62,d.hl);
   x.fillStyle=C.sub; x.font=F(400,36); x.textAlign="center";

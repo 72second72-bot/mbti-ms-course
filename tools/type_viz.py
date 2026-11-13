@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """유형 페이지 시각 요소 3가지 (2026-11-12 운영자 '조금 더 시각적으로 흥미로운 것'):
- student_card(t)  연구생 학생증 (학번·전공·주기능·바코드, 사진 자리 실루엣)
+ student_card(t)  연구생 학생증 (학번·전공·주기능·바코드, 사진 자리 = 낙서 캐릭터 img/char, tools/doodle.py)
  day_chart(t,day) 하루 에너지 그래프 (하루 시간표 6칸을 시간 축 꺾은선으로, 에너지 높낮이는 J/P·E/I 규칙)
  constellation(t) 궁합 별자리 지도 (내 유형 가운데, 16유형을 둘레에, 찰떡=굵은 선·삐걱=점선)
 """
@@ -16,7 +16,7 @@ def student_card(t, nick, func, no):
     return f'''<div class="idcard g-{g}" aria-label="{t} 연구생 학생증">
   <div class="id-top"><b>MBTI 석사과정 대학원</b><span>STUDENT ID</span></div>
   <div class="id-body">
-    <div class="id-photo"><svg viewBox="0 0 80 96" aria-hidden="true"><rect width="80" height="96" fill="{GC[g]}"/><circle cx="40" cy="36" r="17" fill="#191917" opacity=".85"/><path d="M8 96c2-22 15-33 32-33s30 11 32 33z" fill="#191917" opacity=".85"/></svg><em>{t}</em></div>
+    <div class="id-photo"><img src="/img/char/{t}.svg" alt="{t} 연구생 낙서 캐릭터" width="300" height="340"><em>{t}</em></div>
     <dl>
       <div><dt>성명</dt><dd><b>{t}</b> 연구생</dd></div>
       <div><dt>학번</dt><dd>2026-{g}-{no:02d}</dd></div>

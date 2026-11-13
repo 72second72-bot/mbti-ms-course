@@ -67,6 +67,11 @@ h1 mark{{background:linear-gradient(transparent 56%,var(--acc) 56%);color:inheri
 .tile b{{font-size:96px;font-weight:900;line-height:1;letter-spacing:.01em}}
 .tile small{{font-size:24px;font-weight:800;margin-top:8px}}
 .tile em{{position:absolute;right:20px;top:18px;font-style:normal;font-size:17px;font-weight:800;background:#191917;color:#fff;padding:4px 9px;border-radius:3px}}
+/* 낙서 캐릭터 액자 (유형 카드) */
+.chf{{width:350px;height:392px;background:#fff;border:3px solid #191917;border-radius:6px;box-shadow:9px 9px 0 #191917;position:relative;overflow:hidden}}
+.chf img{{position:absolute;left:10px;top:12px;width:330px;height:374px}}
+.chf em{{position:absolute;right:14px;top:14px;font-style:normal;font-size:17px;font-weight:800;background:#191917;color:#fff;padding:4px 9px;border-radius:3px}}
+.chf i{{position:absolute;left:16px;top:14px;font-style:normal;font-size:20px;font-weight:900;opacity:.5}}
 /* 순위 */
 .rk{{width:470px;background:#fff;border:2.5px solid #191917;box-shadow:7px 7px 0 #191917;padding:8px 20px}}
 .rk div{{display:flex;align-items:center;gap:16px;padding:13px 4px;border-bottom:1.5px solid #DCD6C6}}
@@ -186,7 +191,8 @@ def c_type(t):
     return card(GHL[g], f'<i>중앙도서관</i>유형 연구 No.{TYPES.index(t)+1:02d}',
         f'<div class="ey">{GROUPS[g]} ({g}) · 학위논문</div><h1 style="font-size:96px;letter-spacing:.01em">{t}</h1><h1 style="font-size:46px;margin-top:6px"><mark>{esc(d["nick"])}</mark></h1><div class="sub">{esc(d["one"])}</div>'
         + '<div class="chips">' + "".join(f"<span>{esc(k)}</span>" for k in d["keywords"][:4]) + "</div>",
-        tile(t), lw=620, rw=380, foot_left=f'성격 · 연애 · 궁합 · 직업 · 주기능 {fs[0]}')
+        f'<div class="chf"><i>No.{TYPES.index(t)+1:02d}</i><em>{GROUPS[g]}</em><img src="file://{os.path.join(ROOT, "img", "char", t + ".svg")}"></div>',
+        lw=620, rw=380, foot_left=f'성격 · 연애 · 궁합 · 직업 · 주기능 {fs[0]}')
 
 def c_rank(i):
     tp = R[i]; rows = tp["rows"][:3]
