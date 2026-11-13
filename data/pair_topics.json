@@ -1,6 +1,7 @@
 [
  {
   "id": "INTJ-ENFP",
+  "rel": "lover",
   "a": "INTJ",
   "b": "ENFP",
   "title": "INTJ가 ENFP에게 스며드는 5단계",
@@ -98,6 +99,7 @@
  },
  {
   "id": "ISTJ-ESFP",
+  "rel": "coworker",
   "a": "ISTJ",
   "b": "ESFP",
   "title": "ISTJ가 ESFP에게 길들여지는 5단계",
@@ -187,14 +189,15 @@
     "버리는 일도 추억 하나로 남음."
    ],
    [
-    "누가 ISTJ한테 요즘 표정이 밝다고 함.",
-    "ISTJ가 \"계획에 없던 재미가 좀 생겨서요\" 함.",
-    "ESFP는 그 말을 듣고 춤을 춤."
+    "금요일 저녁, ISTJ 다이어리에 반복 일정이 하나 생김.",
+    "\"매주 금요일: ESFP랑 아무거나\"",
+    "계획표에서 유일하게 계획 없는 칸."
    ]
   ]
  },
  {
   "id": "INFP-ENTJ",
+  "rel": "coworker",
   "a": "INFP",
   "b": "ENTJ",
   "title": "INFP가 ENTJ에게 기대게 되는 5단계",
@@ -292,6 +295,7 @@
  },
  {
   "id": "INFJ-ENTP",
+  "rel": "friend",
   "a": "INFJ",
   "b": "ENTP",
   "title": "INFJ가 ENTP에게 말려드는 5단계",
@@ -389,6 +393,7 @@
  },
  {
   "id": "INTP-ESTJ",
+  "rel": "coworker",
   "a": "INTP",
   "b": "ESTJ",
   "title": "INTP가 ESTJ에게 정드는 5단계",
@@ -486,6 +491,7 @@
  },
  {
   "id": "ISFJ-ESTP",
+  "rel": "lover",
   "a": "ISFJ",
   "b": "ESTP",
   "title": "ISFJ가 ESTP에게 빠져드는 5단계",
@@ -583,6 +589,7 @@
  },
  {
   "id": "INFJ-ENFP",
+  "rel": "friend",
   "a": "INFJ",
   "b": "ENFP",
   "title": "INFJ가 ENFP에게 마음 여는 5단계",
@@ -680,6 +687,7 @@
  },
  {
   "id": "ISTP-ESFJ",
+  "rel": "friend",
   "a": "ISTP",
   "b": "ESFJ",
   "title": "ISTP가 ESFJ에게 녹아드는 5단계",
@@ -777,6 +785,7 @@
  },
  {
   "id": "INTP-ENTJ",
+  "rel": "friend",
   "a": "INTP",
   "b": "ENTJ",
   "title": "INTP가 ENTJ에게 꽂히는 5단계",
@@ -874,6 +883,7 @@
  },
  {
   "id": "ISFP-ENFJ",
+  "rel": "friend",
   "a": "ISFP",
   "b": "ENFJ",
   "title": "ISFP가 ENFJ에게 물드는 5단계",
@@ -971,6 +981,7 @@
  },
  {
   "id": "ISTP-ESTJ",
+  "rel": "coworker",
   "a": "ISTP",
   "b": "ESTJ",
   "title": "ISTP가 ESTJ에게 익숙해지는 5단계",
