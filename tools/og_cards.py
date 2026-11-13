@@ -43,6 +43,19 @@ h1 mark{{background:linear-gradient(transparent 56%,var(--acc) 56%);color:inheri
 .foot b{{color:#191917}}
 .stamp{{position:absolute;width:104px;height:104px;border:5px solid #C8382B;border-radius:50%;color:#C8382B;font-weight:900;font-size:22px;line-height:1.1;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);opacity:.9;background:rgba(255,254,249,.85)}}
 .stamp::after{{content:"";position:absolute;inset:5px;border:2px solid #C8382B;border-radius:50%}}
+/* 홈: 큰 제목 + 네 글자 카드 (2026-11-13 운영자 A안). 왼쪽 글자와 오른쪽 카드(그림자 포함)의 바깥 여백을 같게, 위아래 가운데 */
+.home .left{{top:166px}}.home .right{{right:63px}}
+.home .left .ey{{font-size:27px;margin-bottom:14px}}
+.home .left h1{{font-size:94px;line-height:1.12;letter-spacing:-.045em}}
+.home .left .chips{{margin-top:28px}}
+.home .left .chips span{{font-size:23px;padding:7px 14px}}
+.home .left .chips span.y{{background:#FFE45A}}
+.ax{{display:grid;grid-template-columns:repeat(2,190px);gap:18px}}
+.ax div{{height:178px;border:3px solid #191917;border-radius:8px;box-shadow:6px 6px 0 #191917;display:flex;flex-direction:column;align-items:center;justify-content:center}}
+.ax div:nth-child(1){{transform:rotate(-2deg)}}.ax div:nth-child(2){{transform:rotate(1.5deg)}}.ax div:nth-child(3){{transform:rotate(1.2deg)}}.ax div:nth-child(4){{transform:rotate(-1.6deg)}}
+.ax b{{font-size:100px;font-weight:900;line-height:1;letter-spacing:-.02em}}
+.ax b s{{text-decoration:none;font-weight:400;opacity:.35;margin:0 4px}}
+.ax small{{font-size:22px;font-weight:800;margin-top:6px}}
 /* 주기율표 */
 .pt{{display:grid;grid-template-columns:repeat(4,96px);gap:9px;padding:16px;background:#fff;border:2.5px solid #191917;box-shadow:7px 7px 0 #191917}}
 .pt div{{height:80px;border:2px solid #191917;border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}}
@@ -103,10 +116,10 @@ h1 mark{{background:linear-gradient(transparent 56%,var(--acc) 56%);color:inheri
 .jr p span{{background:linear-gradient(transparent 55%,var(--c) 55%)}}
 """
 
-def card(acc, tag, left, right, lw=560, rw=470, h1=62, stamp=None, foot_left=None):
+def card(acc, tag, left, right, lw=560, rw=470, h1=62, stamp=None, foot_left=None, cls=""):
     st = f'<div class="stamp" style="{stamp[1]}">{stamp[0]}</div>' if stamp else ""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head>
-<body style="--acc:{acc};--lw:{lw}px;--rw:{rw}px;--h1:{h1}px"><div class="f"></div>
+<body class="{cls}" style="--acc:{acc};--lw:{lw}px;--rw:{rw}px;--h1:{h1}px"><div class="f"></div>
 <div class="top"><div class="logo">{CAP}MBTI 석사과정</div><div class="tag">{tag}</div></div>
 <div class="left">{left}</div><div class="right">{right}</div>{st}
 <div class="foot"><span>{foot_left or '무료 MBTI 검사 · 16유형 학위논문 · 궁합 연구'}</span><b>mbti-ms-course.vercel.app</b></div>
@@ -126,9 +139,12 @@ def tile(t, big=True):
 
 # ---- 카드 종류 ----
 def c_home():
+    ax = "".join(f'<div style="background:{c}"><b>{a}<s>/</s>{b}</b><small>{k}</small></div>' for a, b, k, c in
+                 [("E", "I", "외향 · 내향", "#FFE45A"), ("S", "N", "감각 · 직관", "#AFD6FF"), ("T", "F", "사고 · 감정", "#FFB8CC"), ("J", "P", "판단 · 인식", "#A6E8CC")])
     return card(HL["y"], '<i>입학처</i>2026학년도 신입 연구생 모집',
-        '<div class="ey">MBTI를 연구하는 가상의 대학원</div><h1>당신의 유형을<br><mark>연구</mark>해 드립니다</h1><div class="sub">60문항 정규 시험 · 20문항 수시 시험<br>16유형 학위논문 · 궁합 연구 · 실습</div>',
-        ptable(), lw=560, rw=470, stamp=("무료<br>응시", "left:470px;top:410px"))
+        '<div class="ey">MBTI를 연구하는 가상의 대학원</div><h1>당신의 유형을<br><mark>연구</mark>해 드립니다</h1>'
+        '<div class="chips"><span class="y">무료 응시</span><span>60문항 정규</span><span>20문항 수시</span></div>',
+        f'<div class="ax">{ax}</div>', lw=640, rw=400, cls="home")
 
 def c_test():
     return card(HL["y"], '<i>입학처</i>입학 자격시험',
