@@ -1,6 +1,7 @@
 // ===== 모든 페이지 공통: 사이트 이름, 위쪽 메뉴, 아래쪽 안내·테마, 데이터 읽기 =====
 import {log} from "/js/stats.js";
 import "/js/outlink.js";
+import {watchStamps} from "/js/stamp.js";
 export {log};
 // 사이트 이름·주소를 바꾸려면 여기 SITE와 tools/site.json 두 곳만 고치면 됨
 export const SITE={name:"MBTI 석사과정",url:"https://mbti-ms-course.vercel.app",insta:"mbti_ms.course",mail:""};
@@ -125,3 +126,6 @@ log("visit",{new_today:firstToday,...(location.pathname==="/test.html"&&new URLS
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{rootMargin:"0px 0px -6% 0px"});
   const go=()=>{ const vh=innerHeight; document.querySelectorAll(sel).forEach((el,i)=>{ if(el.classList.contains("rv")) return; if(el.getBoundingClientRect().top<vh) return; el.classList.add("rv"); el.style.transitionDelay=(i%4)*60+"ms"; io.observe(el); }); };
   addEventListener("load",go); setTimeout(go,600); })();
+
+// 사각 직인 도장 (2026-11-13): 예전 동그라미 .stamp를 바꾸고, 나중에 그려지는 결과 화면도 지켜봄
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",watchStamps); else watchStamps();

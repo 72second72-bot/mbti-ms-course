@@ -9,6 +9,7 @@ import os, sys, json, html, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import load, TYPES, GROUPS, group, ROOT, SITE
 import viz
+from stamp import seal2 as SEAL
 
 T = load("types"); MP = load("match_plus"); R = load("rank_topics"); W = load("why_topics"); L = load("life_topics"); PR = load("pair_topics")
 esc = html.escape
@@ -43,6 +44,7 @@ h1 mark{{background:linear-gradient(transparent 56%,var(--acc) 56%);color:inheri
 .foot b{{color:#191917}}
 .stamp{{position:absolute;width:104px;height:104px;border:5px solid #C8382B;border-radius:50%;color:#C8382B;font-weight:900;font-size:22px;line-height:1.1;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);opacity:.9;background:rgba(255,254,249,.85)}}
 .stamp::after{{content:"";position:absolute;inset:5px;border:2px solid #C8382B;border-radius:50%}}
+.stamp.sq{{border:0;background:none;width:112px;height:112px;transform:none}}.stamp.sq::after{{display:none}}
 /* 홈: 큰 제목 + 네 글자 카드 (2026-11-13 운영자 A안). 왼쪽 글자와 오른쪽 카드(그림자 포함)의 바깥 여백을 같게, 위아래 가운데 */
 .home .left{{top:166px}}.home .right{{right:63px}}
 .home .left .ey{{font-size:27px;margin-bottom:14px}}
@@ -128,7 +130,7 @@ h1 mark{{background:linear-gradient(transparent 56%,var(--acc) 56%);color:inheri
 """
 
 def card(acc, tag, left, right, lw=560, rw=470, h1=62, stamp=None, foot_left=None, cls=""):
-    st = f'<div class="stamp" style="{stamp[1]}">{stamp[0]}</div>' if stamp else ""
+    st = f'<div class="stamp sq" style="{stamp[1]}">{SEAL(stamp[0], 112, -6, "og", 7)}</div>' if stamp else ""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head>
 <body class="{cls}" style="--acc:{acc};--lw:{lw}px;--rw:{rw}px;--h1:{h1}px"><div class="f"></div>
 <div class="top"><div class="logo">{CAP}MBTI 석사과정</div><div class="tag">{tag}</div></div>

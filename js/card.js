@@ -1,6 +1,7 @@
 // ===== 결과 이미지 만들기 (캔버스) + 공유 박스 =====
 // 논문 종이 스타일 카드: 게시물용 1080×1350 / 스토리용 1080×1920
 import {SITE,share,copy,toast,bub,log} from "/js/common.js";
+import {drawRubber} from "/js/stamp.js";
 const C={paper:"#F6F3EA",card:"#FFFEF9",ink:"#191917",sub:"#625D51",line:"#DCD6C6",mark:"#FFE45A",stamp:"#C8382B"};
 const F=(w,s)=>`${w} ${s}px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif`;
 
@@ -8,12 +9,6 @@ function wrapText(x,text,maxw){
   const out=[];let cur="";
   for(const w of text.split(" ")){const t=cur?cur+" "+w:w; if(x.measureText(t).width<=maxw){cur=t;continue;} if(cur)out.push(cur); cur=w;}
   if(cur)out.push(cur); return out;
-}
-function stamp(x,cx,cy,r,lines){
-  x.save(); x.translate(cx,cy); x.rotate(-0.22); x.strokeStyle=C.stamp; x.fillStyle=C.stamp; x.globalAlpha=.9;
-  x.lineWidth=7; x.beginPath(); x.arc(0,0,r,0,7); x.stroke(); x.lineWidth=2; x.beginPath(); x.arc(0,0,r-14,0,7); x.stroke();
-  x.font=F(800,r*0.36); x.textAlign="center"; x.textBaseline="middle";
-  lines.forEach((l,i)=>x.fillText(l,0,(i-(lines.length-1)/2)*r*0.42)); x.restore();
 }
 function marked(x,text,cx,y,size,hl){
   x.font=F(800,size); const w=x.measureText(text).width;
@@ -52,7 +47,7 @@ export async function drawCard(d,story=false){
       x.beginPath(); x.moveTo(p>=50?x0+w:x0,y+16); x.lineTo(p>=50?x0+w:x0,y+36); x.stroke(); y+=78;
     });
   }
-  if(d.stamp) stamp(x,W-180,by+130,82,d.stamp);
+  if(d.stamp) drawRubber(x,W-196,by+(d.big.length>6?96:120),236,d.stamp.join(" "),{rot:-.13,seed:[...d.big].reduce((s,c)=>s+c.charCodeAt(0),0)});   // 고무 도장 (2026-11-13)
   // 아래
   const fy=by+bh+50;
   x.textAlign="left"; x.fillStyle=C.ink; x.font=F(800,40); x.fillText(d.foot||"너도 심사받아 볼래?",60,fy+20);

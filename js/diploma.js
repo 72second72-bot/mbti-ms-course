@@ -1,6 +1,7 @@
 // ===== 연구실: 학위 수여식 (2026-10-15) — 이름·유형으로 'MBTI 석사 학위증' 이미지(1080×1350) =====
 import {TYPES,group,data,esc,myType,SITE,log,toast} from "/js/common.js";
 import {saveBlob,charImg} from "/js/card.js";
+import {drawSeal} from "/js/stamp.js";
 const T=await data("types"), P=await data("types_plus"), $=s=>document.querySelector(s), AX=[["E","I"],["S","N"],["T","F"],["J","P"]];
 const C={paper:"#F6F3EA",card:"#FFFEF9",ink:"#191917",sub:"#625D51",line:"#DCD6C6",stamp:"#C8382B"};
 const HL={NT:"#D3C2FF",NF:"#A6E8CC",SJ:"#AFD6FF",SP:"#FFCB94"};
@@ -59,9 +60,7 @@ async function draw(name,t){
   const d=new Date(); x.font=F(700,34); x.fillStyle=C.ink; x.fillText(`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,W/2,1120);
   x.font=F(900,44); x.fillText("MBTI 석사과정 원장",W/2-40,1186);
   // 도장
-  const sx=W/2+250, sy=1150; x.save(); x.translate(sx,sy); x.rotate(-0.22); x.strokeStyle=C.stamp; x.fillStyle=C.stamp; x.globalAlpha=.88;
-  x.lineWidth=7; x.beginPath(); x.arc(0,0,76,0,7); x.stroke(); x.lineWidth=2; x.beginPath(); x.arc(0,0,62,0,7); x.stroke();
-  x.font=F(900,32); x.fillText("석사",0,-6); x.fillText("인증",0,32); x.restore();
+  drawSeal(x,W/2+178,1168,138,"석사<br>인증",{rot:-.1,seed:[...name+t].reduce((s,c)=>s+c.charCodeAt(0),0)});   // 원장 이름 끝에 찍는 사각 직인 (2026-11-13)
   const ch=await charImg(t); if(ch) x.drawImage(ch,112,1032,186,211);   // 왼쪽 아래 낙서 캐릭터 (도장과 짝, 2026-11-13)
   x.font=F(700,24); x.fillStyle=C.sub; x.fillText(`${SITE.url.replace("https://","")} · @${SITE.insta}`,W/2,H-100);
   return new Promise(r=>cv.toBlob(r,"image/png"));

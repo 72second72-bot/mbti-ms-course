@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""도장 SVG (2026-11-13 운영자 '동그라미 도장이 도장 같지 않다' → 견본).
+"""도장 SVG (2026-11-13 운영자 '동그라미 도장이 도장 같지 않다' → B·C 섞기로 결정).
+사이트·og 카드는 seal2(B 사각 직인), 저장 이미지(공유 카드)는 js/stamp.js drawRubber(C 고무 도장), 학위증은 drawSeal(B).
 진짜 인주처럼: 잉크가 군데군데 빠진 점(feTurbulence 구멍) + 가장자리 번짐(흔들림) + 살짝 기울임.
   seal  : 사각 직인(음각) — 붉은 네모에 글자를 파낸 모양(글자 자리는 종이가 비침), 2×2 네 글자
   seal2 : 사각 직인(양각) — 붉은 테두리 + 붉은 글자 2×2
   rubber: 고무 도장(서류 결재) — 두 줄 테두리 직사각형, 위 작은 줄 · 가운데 큰 글자 · 아래 날짜
 """
-import html
+import html, re
 
 RED = "#C8382B"
 
@@ -32,12 +33,21 @@ def seal(text, size=120, rot=-5, uid="a", seed=3, color=RED):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="{size}" height="{size}" class="stamp-svg"><defs>{_ink(uid, seed)}{mask}</defs>'
             f'<g transform="rotate({rot} 60 60)" filter="url(#ink{uid})"><rect x="8" y="8" width="104" height="104" rx="7" fill="{color}" mask="url(#m{uid})"/></g></svg>')
 
+def lines(text):
+    L = [re.sub(r"<[^>]+>", "", x).strip() for x in re.split(r"<br\s*/?>|\n", text)]
+    L = [x for x in L if x]
+    if len(L) == 1 and len(L[0].replace(" ", "")) >= 3:
+        t = L[0]
+        L = [t[:t.index(" ")], t[t.index(" ") + 1:]] if " " in t else [t[:(len(t) + 1) // 2], t[(len(t) + 1) // 2:]]
+    return [x.replace(" ", "") for x in L]
+
 def seal2(text, size=120, rot=-6, uid="b", seed=5, color=RED):
-    c = chars4(text); pos = [(36, 55), (84, 55), (36, 101), (84, 101)]
-    txt = "".join(f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="900" font-size="42" fill="{color}">{html.escape(ch)}</text>' for ch, (x, y) in zip(c, pos))
+    """B 사각 직인(양각) — js/stamp.js sealSVG와 같은 배치"""
+    L = lines(text); n = len(L); mx = max(len(x) for x in L); A, S = 16, 88; rh = S / n; fs = min(rh * .9, S / mx * .92)
+    txt = "".join(f'<text x="{A + (i + .5) * S / len(w):.1f}" y="{A + (r + .5) * rh + fs * .36:.1f}">{html.escape(ch)}</text>' for r, w in enumerate(L) for i, ch in enumerate(w))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="{size}" height="{size}" class="stamp-svg"><defs>{_ink(uid, seed)}</defs>'
-            f'<g transform="rotate({rot} 60 60)" filter="url(#ink{uid})"><rect x="9" y="9" width="102" height="102" rx="8" fill="none" stroke="{color}" stroke-width="7"/>'
-            f'{txt}</g></svg>')
+            f'<g transform="rotate({rot} 60 60)" filter="url(#ink{uid})" fill="{color}"><rect x="9" y="9" width="102" height="102" rx="8" fill="none" stroke="{color}" stroke-width="7"/>'
+            f'<g font-family="Pretendard Variable,Pretendard,P,sans-serif" font-weight="900" font-size="{fs:.1f}" text-anchor="middle">{txt}</g></g></svg>')
 
 def rubber(text, top="MBTI 석사과정", bottom="2026. 11. 13.", w=190, rot=-7, uid="c", seed=8, color=RED):
     t = html.escape(text.replace("<br>", " "))
