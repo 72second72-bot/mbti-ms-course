@@ -312,7 +312,10 @@ def svg(t, uid=None, crop=False):
     tr = f' transform="translate(0 {-jump})"' if jump else ""
     if crop:   # 학사모~얼굴만 정사각형으로 (첫 화면 주기율표 칸)
         x0, y0 = CX + lean * .7 - 92, yt - 52 - jump
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.0f} {y0:.0f} 184 184" width="184" height="184">{defs}<g{tr}>{fill}{ghost}{main}</g></svg>'
+        # 아래·양옆 잘린 가장자리는 부드럽게 흐려 사라지게 (어두운 화면 스티커 테두리가 잘린 선을 따라 생기지 않게)
+        fade = (f'<radialGradient id="fg{uid}" cx="50%" cy="34%" r="62%"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+                f'<mask id="fm{uid}" maskUnits="userSpaceOnUse" x="{x0:.0f}" y="{y0:.0f}" width="184" height="184"><rect x="{x0:.0f}" y="{y0:.0f}" width="184" height="184" fill="url(#fg{uid})"/></mask>')
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.0f} {y0:.0f} 184 184" width="184" height="184">{defs.replace("</defs>", fade + "</defs>")}<g mask="url(#fm{uid})"><g{tr}>{fill}{ghost}{main}</g></g></svg>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340">{defs}<g{tr}>{fill}{ghost}{main}</g></svg>'
 
 ORDER = ["INTJ", "INTP", "ENTJ", "ENTP", "INFJ", "INFP", "ENFJ", "ENFP", "ISTJ", "ISFJ", "ESTJ", "ESFJ", "ISTP", "ISFP", "ESTP", "ESFP"]
