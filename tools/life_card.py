@@ -124,6 +124,7 @@ def group_slide(tp, g, no, page, total):
         if i: dr.line((60, top, W - 60, top), fill=LINE, width=2)
         f = font("ExtraBold", 38); dr.rectangle((60, top + 24, 60 + 150, top + 78), fill=GHL[g], outline=INK, width=3)
         dr.text((135 - dr.textlength(t, font=f) / 2, top + 28), t, font=f, fill=INK)
+        char(im, t, 99, top + 84, 72, face=True)
         x = 236; mw = W - x - 60; lw = int(max(dr.textlength(l, font=font("ExtraBold", 25)) for l in LAB(tp))) + 22
         dr.text((x, top + 22), LAB(tp)[0], font=font("ExtraBold", 25), fill=SUB)
         yy = rich(dr, x + lw, top + 16, leak, 32, mw - lw, col=INK, gap=1.34, base="Bold")

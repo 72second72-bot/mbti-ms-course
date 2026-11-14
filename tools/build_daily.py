@@ -70,14 +70,44 @@ def center(dr,y,text,f,fill,w=W):
     dr.text(((w-dr.textlength(text,font=f))/2,y),text,font=f,fill=fill)
 def right(dr,x,y,text,f,fill): dr.text((x-dr.textlength(text,font=f),y),text,font=f,fill=fill)
 def stamp(im,cx,cy,r,lines,size=34,angle=-14):
-    """빨간 도장 (원 + 글자, 살짝 기울임)"""
-    s=Image.new("RGBA",(r*2+20,r*2+20),(0,0,0,0)); d=ImageDraw.Draw(s)
-    d.ellipse((10,10,r*2+10,r*2+10),outline=STAMP+(230,),width=7)
-    d.ellipse((24,24,r*2-4,r*2-4),outline=STAMP+(230,),width=2)
-    f=font("ExtraBold",size); h=len(lines)*size*1.15; y=r+10-h/2
-    for ln in lines: d.text((r+10-d.textlength(ln,font=f)/2,y),ln,font=f,fill=STAMP+(235,)); y+=size*1.15
-    s=s.rotate(-angle,resample=Image.BICUBIC,expand=False)
-    im.paste(s,(int(cx-r-10),int(cy-r-10)),s)
+    """빨간 도장 = 사각 직인 (2026-11-14, 사이트 js/stamp.js와 같은 모양: 붉은 테두리 + 붉은 글자, 인주가 군데군데 빠진 질감, 살짝 기울임).
+    예전 동그라미 자리(가운데 cx,cy · 반지름 r)에 그대로 들어가게 한 변 = r*1.9. size는 예전 글자 크기(이제는 칸에 맞춰 자동)"""
+    import random
+    from PIL import ImageFilter
+    S=int(r*1.9); k=2; B=S*k
+    s=Image.new("RGBA",(B,B),(0,0,0,0)); d=ImageDraw.Draw(s); col=STAMP+(255,)
+    u=B/120
+    d.rounded_rectangle((9*u,9*u,111*u,111*u),radius=8*u,outline=col,width=max(2,int(7*u)))
+    import re as _r
+    rows=[_r.findall(r"\d+|\S",ln) for ln in lines if ln.strip()]   # 숫자는 한 칸 (16유형 → 16·유·형)
+    n=len(rows); mx=max(len(x) for x in rows); A,Z=16*u,88*u; rh=Z/n; fs=int(min(rh*.9,Z/mx*.92))
+    f=font("ExtraBold",fs)
+    for ri,row in enumerate(rows):
+        for ci,ch in enumerate(row): d.text((A+(ci+.5)*Z/len(row),A+(ri+.5)*rh),ch,font=f,fill=col,anchor="mm")
+    # 인주 질감: 작은 점·옅은 자국을 지움 (글자마다 같은 무늬가 나오게 글자로 씨앗)
+    R=random.Random("".join(lines)); er=Image.new("L",(B,B),0); e=ImageDraw.Draw(er)
+    for _ in range(int(B*B/520)):
+        x,y=R.random()*B,R.random()*B; rr=(.5+R.random()*R.random()*2.2)*k
+        e.ellipse((x-rr,y-rr,x+rr,y+rr),fill=int(60+R.random()*170))
+    blot=Image.new("L",(B,B),0); b=ImageDraw.Draw(blot)
+    for _ in range(5):
+        x,y=R.random()*B,R.random()*B; rr=(18+R.random()*40)*k*S/120
+        b.ellipse((x-rr,y-rr,x+rr,y+rr),fill=55)
+    blot=blot.filter(ImageFilter.GaussianBlur(B/14))
+    from PIL import ImageChops
+    keep=ImageChops.subtract(Image.new("L",(B,B),255),ImageChops.lighter(er,blot))
+    a=ImageChops.multiply(s.getchannel("A"),keep).point(lambda v:int(v*.95)); s.putalpha(a)
+    s=s.resize((S,S),Image.LANCZOS).rotate(-angle*.45,resample=Image.BICUBIC,expand=True)
+    im.paste(s,(int(cx-s.width/2),int(cy-s.height/2)),s)
+
+CHARDIR=os.path.join(ROOT,"img","char")
+def char(im,t,x,y,w,face=False,flip=False):
+    """낙서 캐릭터 붙이기 (img/char/{TYPE}.webp 전신 · face/{TYPE}.webp 얼굴). 붙인 높이를 돌려줌"""
+    c=Image.open(os.path.join(CHARDIR,"face" if face else "",f"{t}.webp")).convert("RGBA")
+    c=c.resize((int(w),int(c.height*w/c.width)),Image.LANCZOS)
+    if flip: c=c.transpose(Image.FLIP_LEFT_RIGHT)
+    im.paste(c,(int(x),int(y)),c); return c.height
+
 def frame(w,h,left,rightt,page=""):
     """머리글(사이트 이름·호수) + 굵은 줄 + 바닥글(계정·쪽수)"""
     im=Image.new("RGB",(w,h),PAPER); dr=ImageDraw.Draw(im)
@@ -118,8 +148,9 @@ def group_page(title,g,lines,no,head):
     rowh=212
     for k,t in enumerate([x for x in TYPES if group(x)==g]):
         short,detail=lines[t]
-        dr.text((60,y+30),t,font=font("ExtraBold",46),fill=gc)
-        para(dr,(60,y+92),T[t]["nick"],font("Bold",24),200,SUB,gap=1.3)
+        char(im,t,56,y+22,76,face=True)
+        dr.text((140,y+34),t,font=font("ExtraBold",44),fill=gc)
+        para(dr,(60,y+108),T[t]["nick"],font("Bold",24),210,SUB,gap=1.3)
         yy=para(dr,(290,y+28),short,font("ExtraBold",44),W-350,INK,gap=1.28)
         para(dr,(290,yy+8),detail,font("Regular",30),W-350,SUB,gap=1.42)
         y+=rowh
@@ -164,8 +195,9 @@ def story_type(t,head):
     dr.text((52,215),t,font=font("ExtraBold",230),fill=INK)
     f=font("ExtraBold",64); w=dr.textlength(x["nick"],font=f)
     dr.rectangle((56,520+40,66+w,520+76),fill=GHL[g]); dr.text((60,520),x["nick"],font=f,fill=INK)
-    stamp(im,W-190,330,105,["이번 주","연구 대상"],34)
-    y=para(dr,(60,630),x["one"],font("Regular",38),W-120,SUB,gap=1.5)
+    stamp(im,W-170,300,92,["이번 주","연구 대상"],34)
+    char(im,t,W-300,420,240)
+    y=para(dr,(60,630),x["one"],font("Regular",38),W-390,SUB,gap=1.5)
     y=max(y+30,760); dr.rectangle((60,y,W-60,y+4),fill=INK); y+=30
     dr.text((60,y),f"{t} 공감 체크리스트",font=font("ExtraBold",44),fill=INK)
     dr.text((W-60,y+8),"몇 개 해당돼?",font=font("Bold",32),fill=SUB,anchor="ra"); y+=90
@@ -217,7 +249,8 @@ def type_pages(t,head):
     dr.rectangle(((W-tw)/2-8,690+42,(W+tw)/2+8,690+80),fill=GHL[g]); center(dr,690,d["nick"],f,INK)
     para(dr,(130,810),d["one"],font("Regular",40),W-260,SUB,align="center",gap=1.5)
     center(dr,H-290,"넘겨서 연구 결과 보기  →",font("ExtraBold",36),INK)
-    stamp(im,W-220,330,90,["이번 주","연구 대상"],28)
+    char(im,t,96,196,150)
+    stamp(im,W-200,300,84,["이번 주","연구 대상"],28)
     out.append(im)
     def listpage(head2,items,no,quote=False):
         im,dr=frame(W,H,SITE["name"],head,f"— {no} —")

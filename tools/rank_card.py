@@ -32,10 +32,11 @@ def card(tp,no):
         g=group(t)
         if i==0: dr.rectangle((60,y,W-60,y+rowh),fill=CARD)
         rf=font("ExtraBold",44 if i==0 else 38)
-        dr.text((80,y+(32 if i==0 else 36)),f"{i+1}위",font=rf,fill=STAMP if i==0 else SUB)
-        dr.rectangle((190,y+68,190+dr.textlength(t,font=font("ExtraBold",56)),y+88),fill=GHL[g])
-        dr.text((190,y+24),t,font=font("ExtraBold",56),fill=INK)
-        rich(dr,400,y+26,desc,30,W-460,1.38)
+        dr.text((76,y+(32 if i==0 else 36)),f"{i+1}위",font=rf,fill=STAMP if i==0 else SUB)
+        char(im,t,160,y+20,84,face=True)
+        tf=font("ExtraBold",50); dr.rectangle((252,y+64,252+dr.textlength(t,font=tf),y+82),fill=GHL[g])
+        dr.text((252,y+26),t,font=tf,fill=INK)
+        rich(dr,420,y+26,desc,30,W-480,1.38)
         y+=rowh
         dr.rectangle((60,y,W-60,y+(4 if i==4 else 1)),fill=INK if i==4 else LINE)
     dr.text((60,y+22),"* 경향일 뿐, 개인차가 커요. 재미로 봐 주세요.",font=font("Regular",26),fill=SUB)
@@ -57,11 +58,12 @@ def why(tp,no):
     for i,t in enumerate(TYPES):
         c,r=i//8,i%8; x=60+c*(colw+24); y=y0+22+r*rowh
         on=t==tp.get("pick")
-        dr.rounded_rectangle((x,y,x+150,y+66),radius=8,fill=STAMP if on else GHL[group(t)],outline=INK,width=2)
-        f=font("ExtraBold",38); dr.text((x+75-dr.textlength(t,font=f)/2,y+10),t,font=f,fill=(255,255,255) if on else INK)
-        lines=wrap(dr,tp["rows"][t],font("Bold",26),colw-166)[:2]
+        char(im,t,x-2,y+2,62,face=True)
+        dr.rounded_rectangle((x+62,y+6,x+186,y+60),radius=8,fill=STAMP if on else GHL[group(t)],outline=INK,width=2)
+        f=font("ExtraBold",32); dr.text((x+124-dr.textlength(t,font=f)/2,y+13),t,font=f,fill=(255,255,255) if on else INK)
+        lines=wrap(dr,tp["rows"][t],font("Bold",25),colw-200)[:2]
         ty=y+33-len(lines)*17
-        for ln in lines: dr.text((x+164,ty),ln,font=font("Bold",26),fill=INK if on else SUB); ty+=34
+        for ln in lines: dr.text((x+198,ty),ln,font=font("Bold",25),fill=INK if on else SUB); ty+=34
     y=y0+22+8*rowh+4; dr.rectangle((60,y,W-60,y+4),fill=INK)
     dr.text((60,y+20),"* 재미로 봐 주세요. 빨간 칸은 연구진 최다 득표.",font=font("Regular",26),fill=SUB)
     dr.text((60,H-200),"내 유형, 맞아? 댓글로 제출!",font=font("ExtraBold",40),fill=INK)
