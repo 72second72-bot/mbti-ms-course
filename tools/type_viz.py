@@ -16,7 +16,7 @@ def student_card(t, nick, func, no):
     return f'''<div class="idcard g-{g}" aria-label="{t} 연구생 학생증">
   <div class="id-top"><b>MBTI 석사과정 대학원</b><span>STUDENT ID</span></div>
   <div class="id-body">
-    <div class="id-photo"><img src="/img/char/{t}.svg" alt="{t} 연구생 낙서 캐릭터" width="300" height="340"><em>{t}</em></div>
+    <div class="id-photo"><img src="/img/char/{t}.webp" alt="{t} 연구생 낙서 캐릭터" width="300" height="340"><em>{t}</em></div>
     <dl>
       <div><dt>성명</dt><dd><b>{t}</b> 연구생</dd></div>
       <div><dt>학번</dt><dd>2026-{g}-{no:02d}</dd></div>

@@ -3,7 +3,7 @@
 같은 종족(학사모 쓴 말랑한 연구생)이지만 키·폭·기울기·머리 모양이 유형마다 다름 + 표정·포즈·소품.
 검은 잉크 낙서 선(SVG 흔들림 필터) + 형광펜으로 슥 칠한 기질 색(선 밖으로 살짝 삐져나감).
 글자는 넣지 않음(<img>로 불러도 글꼴 없이 똑같이 보이게).
-  python tools/doodle.py          → img/char/{TYPE}.svg 16개 + img/char/face/{TYPE}.svg(얼굴만, 첫 화면 주기율표)
+  python tools/doodle.py          → img/char/{TYPE}.svg 16개 + img/char/face/{TYPE}.svg(얼굴만) + 같은 이름 .webp(사이트는 webp를 씀: 사파리 화질)
 쓰는 곳: 유형 페이지 학생증 사진(type_viz.student_card) · 유형 미리보기 카드(og_cards.c_type) · 첫 화면 주기율표(index.html)
         · 결과 공유 이미지(card.js drawCard d.char) · 학위증(diploma.js). 그림을 고치면 다시 실행 + og_cards.py + build_pages.py
   python tools/doodle.py sheet D  → D/sheet.png 견본(16종 한 장)
@@ -338,6 +338,23 @@ h1{{font-size:34px;font-weight:900;margin:0 0 6px}}p.s{{font-size:19px;font-weig
         pg.goto("file://" + p); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(200)
         pg.screenshot(path=os.path.join(outdir, "sheet.png"), full_page=True); br.close()
 
+def raster(out):
+    """사이트용 고해상도 WebP (2026-11-13 운영자 '캐릭터 화질이 깨져 보여'): 아이폰 사파리는 흔들림 필터가 든 SVG를
+    1배 해상도로 그려 뭉개짐 → 크롬으로 미리 2~3배 크기 그림을 만들어 씀. 전신 600×680, 얼굴 192×192 (투명 배경)"""
+    import io
+    from PIL import Image
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        br = pw.chromium.launch(executable_path="/opt/pw-browsers/chromium") if os.path.exists("/opt/pw-browsers/chromium") else pw.chromium.launch()
+        for sub, w, h, scale in [("", 300, 340, 2), ("face", 184, 184, 192 / 184)]:
+            pg = br.new_page(viewport={"width": w, "height": h}, device_scale_factor=scale)
+            for t in ORDER:
+                pg.goto("file://" + os.path.join(out, sub, f"{t}.svg")); pg.wait_for_timeout(80)
+                png = pg.screenshot(omit_background=True, clip={"x": 0, "y": 0, "width": w, "height": h})
+                Image.open(io.BytesIO(png)).save(os.path.join(out, sub, f"{t}.webp"), "WEBP", quality=90, method=6)
+            pg.close()
+        br.close()
+
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "sheet":
         sheet(sys.argv[2])
@@ -348,4 +365,6 @@ if __name__ == "__main__":
         for t in ORDER:
             open(os.path.join(out, f"{t}.svg"), "w", encoding="utf-8").write(svg(t))
             open(os.path.join(out, "face", f"{t}.svg"), "w", encoding="utf-8").write(svg(t, crop=True))
-        print(len(ORDER), "개 + 얼굴 →", out)
+        raster(out)
+        print(len(ORDER), "개 + 얼굴 (svg + webp) →", out)
+

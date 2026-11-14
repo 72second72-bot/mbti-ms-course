@@ -22,12 +22,11 @@ SECS=[("개요","summary"),("강점과 한계","sw"),("공감 포인트","facts"
 # 30초 요약 + 상황별 바로가기 (2026-10-20: 목차 15개가 첫 방문에 부담이라는 의견 → 요약 먼저, 전체 목차는 접기)
 QUICK=[("연애할 때","love","heart","p"),("친구 사이에서","friend","quote","m"),("일·학교에서","work","pencil","b"),("스트레스 받을 때","stress","bell","o"),("궁합","match","balance","v")]
 def quick30(t):
+    """30초 요약 (2026-11-13 운영자 '위쪽이 너무 길다' → 압축): 표지의 한 줄과 겹치는 문장은 빼고, 강점·조심·한마디를 이름표 + 한 줄씩, 바로 가기는 한 줄(휴대폰은 옆으로 밀기)"""
     d=T[t]; tip=plain(d["tips"]).split(". ")[0].rstrip(".")+"."
+    row=lambda c,lab,txt: f'<div><span class="lab hl-{c}">{lab}</span><span>{txt}</span></div>'
     return f'''<section class="q30 no-print"><p class="caption" style="margin:0 0 8px">30초 요약</p>
-    <p class="q30-one"><b>{esc(d["one"])}</b></p>
-    <div class="q30-grid"><div><span class="lab hl-m">강점</span><ul>{lis(d["strengths"][:2])}</ul></div><div><span class="lab hl-p">조심할 점</span><ul>{lis(d["weaknesses"][:1])}</ul></div>
-    <div><span class="lab hl-y">기억할 한마디</span><p>{esc(tip)}</p></div></div>
-    <p class="caption" style="margin:14px 0 8px">궁금한 상황부터 읽어 보세요</p>
+    <div class="q30-rows">{row("m","강점"," · ".join(esc(plain(x)) for x in d["strengths"][:2]))}{row("p","조심",esc(plain(d["weaknesses"][0])))}{row("y","한마디",esc(tip))}</div>
     <div class="q30-go">{"".join(f'<a href="#s-{k}" class="hl-{c}"><i class="ic" style="--i:url(/img/i/{i}.svg)"></i>{n}</a>' for n,k,i,c in QUICK)}</div></section>'''
 def lablink(page,name,desc): return f'<a class="lablink no-print" href="/{page}.html"><span>연구실 연결</span><b>{name}</b><small>{desc} →</small></a>'
 def toc(t): return "".join(f'<a class="chip" href="#s-{k}">{i+1}. {n}</a>' for i,(n,k) in enumerate(SECS))
@@ -40,7 +39,7 @@ def sections(t):
     fstack="".join(f'<div class="f hl-{HLS[k]}"><div class="code">{f}<small>{RANK[k]}</small></div><div><b>{esc(MP["functions"][f]["nick"])}</b> <span>{FNAME[f[0]]}({"외향" if f[1]=="e" else "내향"})</span><div class="lvl"><i style="width:{LV[k]}%"></i></div><span>{esc(MP["functions"][f]["desc"])}</span></div></div>' for k,f in enumerate(fs))
     out.append(h2("summary")+f'<p>{md(d["summary"])}</p><div class="vizrow" style="margin-top:14px"><div class="card"><p class="caption" style="margin:0">그림 1. {t} 능력치</p>{viz.radar(x["stats"],f"var(--hl-{hc})")}</div>'
                f'<div class="card"><p class="caption">그림 2. 인지 기능 순서 <span class="muted">({" → ".join(fs)})</span></p><div class="fstack">{fstack}</div></div></div>')
-    out.append(h2("sw")+f'<div class="grid2 swbox"><div class="card sw-plus"><p class="caption">강점</p><ul class="pm">{lis(d["strengths"])}</ul></div><div class="card sw-minus"><p class="caption">한계 (귀엽게 봐 주세요)</p><ul class="pm">{lis(d["weaknesses"])}</ul></div></div>')
+    out.append(h2("sw")+f'<div class="grid2 swbox"><div class="card sw-plus"><p class="caption">강점</p><ul class="pm">{lis(d["strengths"])}</ul></div><div class="card sw-minus"><p class="caption">한계 (귀엽게 봐 주세요)</p><ul class="pm">{lis(d["weaknesses"])}</ul></div></div>'+gear(g,top=True))   # 필수 장비: 위쪽이 길어 여기로 (2026-11-13)
     out.append(h2("facts")+f'<p class="muted small no-print">나도 그렇다 싶은 걸 눌러 보세요.</p><ul class="checks" data-n="{len(d["facts"])}">{"".join(f"<li><button type=button><i></i>{esc(f)}</button></li>" for f in d["facts"])}</ul><p class="chk-res no-print" aria-live="polite"></p>')
     out.append(h2("says")+f'<div class="bubbles">{"".join(f"<p class=b{k%2}><span>{t}</span>{esc(y)}</p>" for k,y in enumerate(d["says"]))}</div>')
     L=x["love_detail"]
@@ -70,7 +69,7 @@ def sections(t):
 def type_page(t):
     d=T[t]; g=group(t); no=TYPES.index(t)+1
     pair=lambda arr:"".join(f'<a href="/match.html#{t}-{x}">{x} <span class="muted small">{esc(T[x]["nick"])}</span></a>' for x in arr)
-    others="".join(f'<a class="tile g-{group(x)}" href="/types/{x}.html"><img class="tf" src="/img/char/face/{x}.svg" alt="" width="44" height="44" loading="lazy"><div class="ty">{x}</div><div class="nk">{esc(T[x]["nick"])}</div></a>' for x in TYPES if x!=t)
+    others="".join(f'<a class="tile g-{group(x)}" href="/types/{x}.html"><img class="tf" src="/img/char/face/{x}.webp" alt="" width="44" height="44" loading="lazy"><div class="ty">{x}</div><div class="nk">{esc(T[x]["nick"])}</div></a>' for x in TYPES if x!=t)
     body=f'''<body data-type="{t}" data-nick="{esc(d["nick"])}">
 <main class="wrap g-{g}">
   <section class="cover">
@@ -87,7 +86,6 @@ def type_page(t):
   {quick30(t)}
   {type_viz.student_card(t,d["nick"],MP["functions"][viz.functions(t)[0]]["nick"],no)}
   <div class="no-print" id="share"></div>
-  {gear(g,top=True)}
   <details class="tocbox no-print"><summary>전체 목차 {len(SECS)}개 보기</summary><nav class="chips toc" aria-label="목차">{toc(t)}</nav></details>
 {sections(t)}
   <h2><span class="n hl-o">부록</span>다른 유형 연구 자료</h2>
@@ -99,7 +97,7 @@ def type_page(t):
 
 def index_page():
     blocks="".join(f'<div class="grouphead g-{g}"><b>{n}</b><span class="muted small">{g}</span></div><div class="grid4">'+
-        "".join(f'<a class="tile g-{g}" href="/types/{x}.html"><span class="no">No.{TYPES.index(x)+1:02d}</span><img class="mini face" src="/img/char/face/{x}.svg" alt="" width="64" height="64" loading="lazy">'
+        "".join(f'<a class="tile g-{g}" href="/types/{x}.html"><span class="no">No.{TYPES.index(x)+1:02d}</span><img class="mini face" src="/img/char/face/{x}.webp" alt="" width="64" height="64" loading="lazy">'
                 f'<div class="ty"><span>{x}</span></div><div class="nk">{esc(T[x]["nick"])}</div>'
                 f'<div class="kw">{" ".join("#"+esc(k) for k in T[x]["keywords"][:2])}<em>{viz.functions(x)[0]} 주기능</em></div></a>' for x in TYPES if group(x)==g)+"</div>"
         for g,n in GROUPS.items())
