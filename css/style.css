@@ -1029,3 +1029,6 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 .sharegrid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
 .sbtn{font-size:12px;padding:8px 2px 7px;gap:3px;line-height:1.25;text-align:center;word-break:keep-all}
 .sbtn .bub{width:34px;height:34px}.sbtn .bub .ic{width:19px;height:19px}
+/* 주기율표 기질 이름표: 사파리는 세로쓰기 칸을 옆 칸 높이만큼 늘리지 않아 짧아짐(2026-11-14 운영자) → 겉 상자는 가로쓰기로 늘리고 글자만 세로쓰기 */
+.pt-g{writing-mode:horizontal-tb;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.pt-g>span{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.1em}
