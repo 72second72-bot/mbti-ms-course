@@ -77,7 +77,7 @@ const T=await data("types");
 const ORDER={NT:["INTJ","INTP","ENTJ","ENTP"],NF:["INFJ","INFP","ENFJ","ENFP"],SJ:["ISTJ","ISFJ","ESTJ","ESFJ"],SP:["ISTP","ISFP","ESTP","ESFP"]};
 function table(){ const m=myType(); let n=0;
   document.getElementById("ptable").innerHTML=`<div class="pt-h"><b>16유형 주기율표</b><small>칸을 누르면 논문이 열려요</small></div>`+Object.entries(ORDER).map(([g,ts])=>
-    `<div class="pt-row g-${g}"><span class="pt-g">${GROUPS[g].replace("형","")}</span>${ts.map(t=>{n++;return `<a class="pt-el g-${g}${t===m?" me":""}" href="/types/${t}.html" title="${t} ${esc(T[t].nick)}"><img class="pt-face" src="/img/char/face/${t}.webp" alt="" width="46" height="46"><i>${String(n).padStart(2,"0")}</i><b>${t}</b><small>${esc(T[t].nick)}</small>${t===m?'<span class="pt-me">MY</span>':""}</a>`;}).join("")}</div>`).join("");
+    `<div class="pt-row g-${g}"><span class="pt-g"><span>${GROUPS[g].replace("형","")}</span></span>${ts.map(t=>{n++;return `<a class="pt-el g-${g}${t===m?" me":""}" href="/types/${t}.html" title="${t} ${esc(T[t].nick)}"><img class="pt-face" src="/img/char/face/${t}.webp" alt="" width="46" height="46"><i>${String(n).padStart(2,"0")}</i><b>${t}</b><small>${esc(T[t].nick)}</small>${t===m?'<span class="pt-me">MY</span>':""}</a>`;}).join("")}</div>`).join("");
 }
 // 내 유형: 지난 결과를 보여 주고, 직접 바꾸거나 지울 수 있음 (브라우저에만 저장)
 const mine=document.getElementById("mine"), AX=[["E","I"],["S","N"],["T","F"],["J","P"]];
