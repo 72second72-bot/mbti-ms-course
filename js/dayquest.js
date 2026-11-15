@@ -19,9 +19,9 @@ function draw(){
 function end(){
   const type=AXES.map(([a,b])=>(cnt[a]||0)>=(cnt[b]||0)?a:b).join(""), r=D.results[type], g=group(type);
   log("game",{game:"dayquest",type,result:r.title});
-  app.innerHTML=`<div class="cover g-${g}" style="margin-top:20px">
+  app.innerHTML=`<div class="cover g-${g}" style="margin-top:20px"><span class="stamp" data-c="${{NT:"v",NF:"m",SJ:"b",SP:"o"}[g]}">생존 완료</span>
     <div class="eyebrow">오늘의 생존 결과</div><div class="gbar"></div>
-    <div class="ty"><span class="tyw">${type}<span class="stamp">생존<br>완료</span></span></div><div class="nk"><mark class="c">${esc(r.title)}</mark></div>
+    <div class="ty">${type}</div><div class="nk"><mark class="c">${esc(r.title)}</mark></div>
     <p class="one">${esc(r.text)}</p>
     <div class="thesis">${ic("book")} 오늘 쓴 논문<br><b>${esc(r.thesis)}</b></div>
     <div class="axcount">${AXES.map(([a,b],i)=>`<span class="hl-${"ympb"[i]}">${a} ${cnt[a]||0} : ${cnt[b]||0} ${b}</span>`).join("")}</div></div>

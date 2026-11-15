@@ -1,159 +1,80 @@
-// ===== 도장 = 빨간 펜 + 마스킹 테이프 (2026-11-15 운영자 '추천 조합으로') =====
-// 결과를 인증하는 순간(검사 결과·궁합 찰떡·학위증·게임 결과)만 빨간 펜: 대상을 손으로 그린 동그라미로 감싸고 오른쪽 위에 빨간 메모.
-// 정보를 알려 주는 꼬리표(첫 화면 '무료 응시' 등)는 마스킹 테이프. 나머지 장식 도장은 없앰.
-// 화면: .stamp → 펜(기본) / .stamp.tape → 테이프 (common.js watchStamps). 펜은 대상(부모, position:relative) 위에 겹쳐 그림.
-// 저장 이미지(캔버스): drawPen · drawTape. 인스타 그림(PIL)은 tools/build_daily.py tape()
+// ===== 도장 = 마스킹 테이프 (2026-11-15 운영자: 동그라미 도장·사각 직인·라벨 스티커·빨간 펜 모두 별로 → '테이프로 가되 똑같지 않게, 세로 간격은 줄이는 쪽으로') =====
+// 결과 표시(심사 통과·찰떡 인증·학위 수여…)와 정보 꼬리표(무료 응시…) 모두 상자 테두리에 걸쳐 붙인 마스킹 테이프. 테두리에 걸치니 세로 공간을 더 쓰지 않음.
+// 똑같아 보이지 않게: 씨앗 글자(테이프 글 + 붙은 상자 글)마다 색·끝 모양(톱니/한쪽 찢김/비스듬히 자름/물결)·무늬(민무늬/사선/물방울/모눈)·기울기·붙는 자리(왼쪽/가운데/오른쪽)·조금 밀림이 달라짐.
+// 같은 결과는 다시 열어도 같은 모양. 화면: .stamp → 테이프 (common.js watchStamps) · 저장 이미지(캔버스): drawTape · 인스타 그림(PIL): tools/build_daily.py tape()
 const FONT = '"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-export const RED = "#D2382B";
 
 // <br>·줄바꿈 기준 줄 나누기 / 한 줄로 잇기
 const lines = t => String(t).split(/<br\s*\/?>|\n/i).map(s => s.replace(/<[^>]+>/g, "").trim()).filter(Boolean);
 export const stampText = t => lines(t).join(" ");
 
-// 손으로 그린 동그라미 (2026-11-15 운영자 '다 똑같이 생겨서 별로, 손으로 그린 다른 형태로'):
-// 씨앗 글자(대상 글자 + 메모)마다 시작점·도는 방향·기울기·찌그러짐·둥근 정도·끝이 지나가는 길이·가끔 두 바퀴가 달라짐.
-// 펜 압력: 시작은 또렷, 끝으로 갈수록 가늘게 빠짐. 돌려준 값 = 점 [x, y, 굵기] 목록 (W×H 상자 안, 가운데 기준)
 function rng(str) {
   let h = 1779033703 ^ str.length;
   for (const c of str) { h = Math.imul(h ^ c.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19; }
   return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 }
-export function penStroke(W, H, seed = "", lw = 4) {
-  const R = rng(String(seed)), u = (a, b) => a + (b - a) * R();
-  const dbl = R() < .25;                                   // 네 번에 한 번쯤은 두 바퀴 (강조)
-  const dir = R() < .5 ? 1 : -1, th0 = u(-2.9, -.25);       // 시작은 위쪽 어딘가
-  const turns = dbl ? u(1.5, 1.8) : u(1.08, 1.32);          // 처음 자리를 지나는 길이
-  const drift = dbl ? u(-.03, .07) : u(-.02, .08);         // 끝날수록 바깥(+)/안쪽(-)으로
-  const lead = u(-.05, .12);                               // 첫머리가 살짝 바깥/안쪽에서 들어옴
-  const asp = W / H, n = u(2, 2.35) + Math.min(.45, Math.max(0, asp - 2.2) * .12);   // 긴 글자일수록 덜 둥글게
-  const eggX = u(-.06, .06), eggY = u(-.05, .05), tilt = u(-.14, .12) * Math.min(1, 1.7 / asp);
-  const w1 = u(.012, .035), w2 = u(.006, .02), f1 = R() * 6.28, f2 = R() * 6.28, f3 = R() * 6.28;
-  const cx = W / 2 + u(-.02, .02) * W, cy = H / 2 + u(-.03, .015) * H, a = W / 2, b = H / 2;
-  const ct = Math.cos(tilt), st = Math.sin(tilt), N = Math.round(120 * turns), tail = u(.55, .8), out = [];
-  for (let i = 0; i <= N; i++) {
-    const t = i / N, th = th0 + dir * 2 * Math.PI * turns * t, c = Math.cos(th), sn = Math.sin(th);
-    let x = a * Math.sign(c) * Math.abs(c) ** (2 / n), y = b * Math.sign(sn) * Math.abs(sn) ** (2 / n);
-    const r = 1 + drift * t + lead * Math.max(0, 1 - t / .07) + w1 * Math.sin(2 * th + f1) + w2 * Math.sin(3 * th + f2);
-    x *= r * (x > 0 ? 1 + eggX : 1 - eggX); y *= r * (y > 0 ? 1 + eggY : 1 - eggY);
-    const p = Math.min(1, t / .04) ** .45 * (t > tail ? 1 - .78 * ((t - tail) / (1 - tail)) ** 1.25 : 1) * (1 + .14 * Math.sin(t * 9 + f3));
-    out.push([cx + x * ct - y * st, cy + x * st + y * ct, lw * Math.max(.22, p)]);
-  }
-  return out;
+// 형광펜 6색 (사이트와 같음)
+export const TAPE = {y: "#FFE45A", p: "#FFB8CC", m: "#A6E8CC", b: "#AFD6FF", v: "#D3C2FF", o: "#FFCB94"};
+const ENDS = ["zig", "tear", "cut", "wave"], PATS = ["none", "none", "stripe", "dot", "grid"];
+// 테이프 생김새 (씨앗마다 다름). c = 색 이름(y·p·m·b·v·o)이나 #색, 없으면 씨앗으로
+export function tapeLook(seed, c) {
+  const R = rng(String(seed)), pick = a => a[Math.floor(R() * a.length)], keys = Object.keys(TAPE);
+  const col = TAPE[c] || (c && c[0] === "#" ? c : TAPE[pick(keys)]);
+  const sgn = R() < .5 ? -1 : 1;
+  return {col, end: pick(ENDS), pat: pick(PATS), rot: sgn * (2 + R() * 5), side: pick(["l", "c", "r", "r"]), dx: Math.round((R() - .5) * 24)};
 }
-// SVG: 굵기가 다른 짧은 조각 여러 개(둥근 끝) — 조각마다 차례로 그려지는 움직임
-const SEG = 26;
-function penSegs(pts) {
-  const per = Math.ceil((pts.length - 1) / SEG), out = [];
-  for (let i = 0; i < pts.length - 1; i += per) {
-    const ch = pts.slice(i, Math.min(pts.length, i + per + 1));
-    out.push([(ch.reduce((s, q) => s + q[2], 0) / ch.length).toFixed(2), "M" + ch.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join("L")]);
-  }
-  return out;
-}
-// 동그라미 여백 [가로, 위, 아래]: 납작하고 긴 글자일수록 모서리가 잘리지 않게 높이·너비를 함께 봄. 아래는 다음 줄과 겹치지 않게 조금만
-export const penPad = (w, h) => { const py = Math.max(12, h * .32 + w * .03); return [Math.max(16, w * .1 + h * .25), py, py * .55]; };
-const sitePad = (w, h) => [Math.max(14, w * .12 + h * .12), Math.max(7, h * .22), Math.max(6, h * .18)];
-// 메모 자리: 그려진 동그라미의 2시 방향 끝(오른쪽 위로 가장 멀리 나간 점) 바로 바깥
-function noteSpot(pts) {
-  let best = -1e9, at = pts[0];
-  for (const q of pts) { const v = q[0] * .84 - q[1] * .54; if (v > best) { best = v; at = q; } }
-  return [at[0], at[1]];
-}
-const CHECK = `<svg class="pen-ck" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 13l8 8L27 3"/></svg>`;
-
-export function penHTML(text) {
-  const L = lines(text).map(esc);
-  return `<svg class="pen-o" aria-hidden="true"></svg><span class="pen-n">${L.join("<br>")}${CHECK}</span>`;
-}
-export const tapeHTML = text => `<span class="tp">${esc(stampText(text))}</span>`;
-
-// 펜 동그라미는 대상 크기에 맞춰 그때그때 그림 (늘려 그리면 선 굵기가 달라져서)
-function fit(el) {
-  const svg = el.querySelector(".pen-o"), w = el.offsetWidth, h = el.offsetHeight;
-  if (!svg || !w || !h) return;
-  const [px, pt, pb] = sitePad(w, h), W = w + px * 2, H = h + pt + pb;
-  const seed = (el.parentElement?.textContent || "").replace(el.textContent, "") + el.textContent;
-  const pts = penStroke(W, H, seed, 4.6), [mx, sy] = noteSpot(pts);
-  svg.setAttribute("viewBox", `0 0 ${W.toFixed(1)} ${H.toFixed(1)}`);
-  svg.style.cssText = `left:${-px}px;top:${-pt}px;width:${W}px;height:${H}px`;
-  el.style.setProperty("--nx", (mx - px - w + 3).toFixed(1) + "px");   // 메모는 동그라미 오른쪽 끝 바깥에
-  el.style.setProperty("--ny", (h - (sy - pt) + 1).toFixed(1) + "px");
-  const R = rng(seed + "n"); el.style.setProperty("--nr", (-5 - R() * 8).toFixed(1) + "deg");   // 메모 기울기도 자리마다
-  const sg = penSegs(pts), ps = svg.children;
-  if (ps.length === sg.length) sg.forEach(([w, d], k) => { ps[k].setAttribute("stroke-width", w); ps[k].setAttribute("d", d); });   // 크기만 바뀌면 다시 그리는 움직임 없이 모양만
-  else svg.innerHTML = sg.map(([w, d], k) => `<path pathLength="1" style="--i:${k}" stroke-width="${w}" d="${d}"/>`).join("");
-}
-const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(es => es.forEach(e => fit(e.target))) : null;
-const done = el => el.querySelector(".pen-n,.tp");
+export const tapeHTML = (text, L) => `<span class="tp e-${L.end} p-${L.pat}" style="--tc:${L.col}">${esc(stampText(text))}</span>`;
 
 export function upgradeStamps(root = document) {
   root.querySelectorAll(".stamp").forEach(el => {
-    if (done(el)) { el.classList.add("sv"); return; }
+    if (el.querySelector(".tp")) { el.classList.add("sv"); return; }
     const t = el.innerHTML; if (!t.trim()) return;
-    const tape = el.classList.contains("tape");
+    const seed = stampText(t) + "|" + (el.parentElement?.textContent || "").replace(el.textContent, "").trim().slice(0, 40);
+    const L = tapeLook(seed, el.dataset.c);
     el.setAttribute("aria-label", stampText(t)); el.setAttribute("role", "img");
-    el.classList.add("sv", tape ? "tape" : "pen");
-    el.innerHTML = tape ? tapeHTML(t) : penHTML(t);
-    if (!tape) { fit(el); ro?.observe(el); }
+    el.classList.add("sv", "tape"); el.classList.remove("s-l", "s-c", "s-r"); el.classList.add("s-" + (el.dataset.side || L.side));
+    el.style.setProperty("--tr", L.rot.toFixed(1) + "deg"); el.style.setProperty("--tx", L.dx + "px");
+    el.innerHTML = tapeHTML(t, L);
   });
 }
 export function watchStamps() {
   upgradeStamps();
   new MutationObserver(ms => {
-    if (ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches?.(".stamp") || n.querySelector?.(".stamp"))) || (m.target.classList?.contains("stamp") && !done(m.target)))) upgradeStamps();
+    if (ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches?.(".stamp") || n.querySelector?.(".stamp"))) || (m.target.classList?.contains("stamp") && !m.target.querySelector(".tp")))) upgradeStamps();
   }).observe(document.body, {childList: true, subtree: true});
 }
 
 // ---------- 캔버스 (저장 이미지) ----------
-// 빨간 펜: 대상 상자 {x,y,w,h}(글자 자리)를 감싸는 동그라미 + 오른쪽 위 메모(줄 배열 또는 <br> 글).
-// note.maxX = 메모가 넘지 말아야 할 오른쪽 끝. 돌려준 값 = 동그라미 바깥 상자
-// pad = [가로, 세로] 여백(px)을 직접 줄 때, noteDy = 메모를 위아래로 옮김
-export function drawPen(x, box, note = "", {lw = 7, size = 44, pad = null, maxX = 1e9, noteDy = 0, color = RED, seed = ""} = {}) {
-  const [px, pt, pb = pt] = pad || penPad(box.w, box.h);
-  const L = box.x - px, T = box.y - pt, W = box.w + px * 2, H = box.h + pt + pb;
-  const pts = penStroke(W, H, seed + stampText(Array.isArray(note) ? note.join(" ") : note), lw);
-  x.save(); x.strokeStyle = color; x.lineCap = "round"; x.lineJoin = "round";
-  for (let i = 1; i < pts.length; i++) { x.lineWidth = pts[i][2]; x.beginPath(); x.moveTo(L + pts[i - 1][0], T + pts[i - 1][1]); x.lineTo(L + pts[i][0], T + pts[i][1]); x.stroke(); }
-  x.restore();
-  const [mx, sy] = noteSpot(pts);
-  const N = Array.isArray(note) ? note : lines(note);
-  if (N.length) {
-    x.save(); x.font = `900 ${size}px ${FONT}`;
-    const ck = size * .9, nw = Math.max(...N.map((t, i) => x.measureText(t).width + (i === N.length - 1 ? ck + 6 : 0)));
-    const lh = size * 1.08, nh = lh * N.length;
-    const nx = Math.min(L + mx + size * .1, maxX - nw), ny = T + sy - nh + noteDy;
-    x.translate(nx, ny); x.rotate(-(.09 + rng(seed + "n")() * .12));   // 메모 기울기도 그림마다
-    x.fillStyle = color; x.textAlign = "left"; x.textBaseline = "alphabetic";
-    N.forEach((t, i) => {
-      x.fillText(t, 0, lh * (i + 1) - size * .2);
-      if (i === N.length - 1) {   // 마지막 줄 끝 체크
-        const cx = x.measureText(t).width + 8, cy = lh * (i + 1) - size * .55;
-        x.strokeStyle = color; x.lineWidth = size * .14; x.lineCap = "round"; x.lineJoin = "round";
-        x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + ck * .3, cy + ck * .3); x.lineTo(cx + ck * .85, cy - ck * .42); x.stroke();
-      }
-    });
+// 가운데 (cx,cy), 글자 크기 size. seed로 끝 모양·무늬·기울기가 정해지고 rot(라디안)·color·end·pat로 직접 줄 수도 있음. 돌려준 값 = {w,h}
+export function drawTape(x, cx, cy, text, {size = 34, seed = "", rot = null, color = null, end = null, pat = null, ink = "#191917"} = {}) {
+  const t = stampText(text), L = tapeLook(seed + t, color);
+  const E = end || L.end, P = pat || L.pat, r = rot ?? L.rot * Math.PI / 180;
+  x.save(); x.font = `900 ${size}px ${FONT}`;
+  const tw = x.measureText(t).width, w = Math.max(tw + size * 1.5, size * 3.4), h = size * 1.8, z = size * .22;
+  x.translate(cx, cy); x.rotate(r);
+  const Lx = -w / 2, Rx = w / 2, T = -h / 2, B = h / 2;
+  const edge = (X, dir, kind) => {   // 한쪽 끝 (dir: 1=오른쪽, -1=왼쪽), 위→아래 순서로 점
+    const pts = [];
+    if (kind === "zig") for (let i = 0; i <= 6; i++) pts.push([X - dir * (i % 2 ? z : 0), T + h * i / 6]);
+    else if (kind === "tear") for (let i = 0; i <= 9; i++) pts.push([X - dir * z * (.2 + .8 * Math.abs(Math.sin(i * 2.3 + X))), T + h * i / 9]);
+    else if (kind === "cut") pts.push([X, T], [X - dir * z * 1.6, B]);
+    else for (let i = 0; i <= 12; i++) pts.push([X - dir * z * .55 * (1 + Math.sin(i / 12 * Math.PI * 2)), T + h * i / 12]);
+    return pts;
+  };
+  const right = edge(Rx, 1, E), left = edge(Lx, -1, E === "tear" ? "cut" : E).reverse();   // 찢김은 한쪽만
+  x.beginPath(); x.moveTo(left[left.length - 1][0], T);
+  right.forEach(([a, b]) => x.lineTo(a, b)); left.forEach(([a, b]) => x.lineTo(a, b)); x.closePath();
+  x.shadowColor = "rgba(0,0,0,.14)"; x.shadowBlur = size * .16; x.shadowOffsetY = size * .05;
+  x.globalAlpha = .9; x.fillStyle = L.col; x.fill(); x.shadowColor = "transparent";
+  if (P !== "none") {   // 무늬 (흰색 반투명)
+    x.save(); x.clip(); x.globalAlpha = .38; x.fillStyle = "#fff"; x.strokeStyle = "#fff";
+    if (P === "stripe") { x.lineWidth = size * .16; for (let k = -w; k < w; k += size * .5) { x.beginPath(); x.moveTo(k, B); x.lineTo(k + h, T); x.stroke(); } }
+    else if (P === "dot") { let row = 0; for (let yy = T + size * .3; yy < B; yy += size * .5, row++) for (let xx = Lx + (row % 2 ? size * .25 : 0); xx < Rx; xx += size * .5) { x.beginPath(); x.arc(xx, yy, size * .07, 0, 7); x.fill(); } }
+    else { x.lineWidth = size * .04; for (let k = Lx; k < Rx; k += size * .38) { x.beginPath(); x.moveTo(k, T); x.lineTo(k, B); x.stroke(); } for (let k = T; k < B; k += size * .38) { x.beginPath(); x.moveTo(Lx, k); x.lineTo(Rx, k); x.stroke(); } }
     x.restore();
   }
-  return {x: L, y: T, w: W, h: H};
-}
-
-// 마스킹 테이프: 가운데 (cx,cy), 글자 크기 size, 반투명 노랑 + 양 끝 톱니
-export function drawTape(x, cx, cy, text, {size = 34, rot = .06, color = "rgba(255,228,90,.82)", ink = "#191917"} = {}) {
-  const t = stampText(text);
-  x.save(); x.font = `900 ${size}px ${FONT}`;
-  const tw = x.measureText(t).width, w = tw + size * 1.4, h = size * 1.75, z = size * .22;
-  x.translate(cx, cy); x.rotate(rot);
-  const L = -w / 2, R = w / 2, T = -h / 2, B = h / 2;
-  x.beginPath(); x.moveTo(L, T); x.lineTo(R, T);
-  for (let i = 1; i <= 6; i++) x.lineTo(R - (i % 2 ? z : 0), T + h * i / 6);   // 오른쪽 톱니
-  x.lineTo(L, B);
-  for (let i = 5; i >= 0; i--) x.lineTo(L + (i % 2 ? z : 0), T + h * i / 6);   // 왼쪽 톱니
-  x.closePath();
-  x.shadowColor = "rgba(0,0,0,.12)"; x.shadowBlur = size * .15; x.shadowOffsetY = size * .05;
-  x.fillStyle = color; x.fill();
-  x.shadowColor = "transparent";
-  x.fillStyle = ink; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, 0, size * .06);
+  x.globalAlpha = 1; x.fillStyle = ink; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, 0, size * .06);
   x.restore();
   return {w, h};
 }

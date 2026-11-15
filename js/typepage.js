@@ -10,7 +10,7 @@ const rid=(location.hash.match(/[&#]r=([a-z0-9]+)/)||[])[1], rec=rid?getHistory(
 if(m){
   const pct=m.slice(1,5).map(Number);
   const mineNow=myType()===type;
-  document.querySelector(".cover .stamp")?.removeAttribute("hidden");
+  const st0=document.querySelector(".cover .stamp"), dd=rec?new Date(rec.at):new Date(); if(st0){st0.removeAttribute("hidden"); st0.dataset.d=`${dd.getMonth()+1}.${dd.getDate()}`; st0.innerHTML=`심사 통과 · ${st0.dataset.d}`;}   // 테이프에 심사 날짜
   box.innerHTML=`<div class="card" style="margin-top:22px">
     <p class="caption">표 1. ${rec?`<b>${esc(rec.nick)}</b> 님의 성향 비율 · ${new Date(rec.at).toLocaleDateString("ko-KR")} ${rec.quick?"빠른":"정밀"} 검사`:mineNow?"나의 성향 비율 (심사 결과)":"공유받은 결과의 성향 비율"}</p>
     <div class="bars">${AXES.map(([a,b,an,bn],k)=>{const p=pct[k],w=p>=50;return `
@@ -29,7 +29,7 @@ function mixed(pct){
   const cov=document.querySelector(".cover"); cov.classList.add("mixed");
   const lead=near.length===4?"네 가지 성향이 모두 고르게 나타났어요":`${near.length}가지 성향이 거의 반반으로 나타났어요`;
   cov.querySelector(".ty").insertAdjacentHTML("beforebegin",`<div class="mixnote"><b>${lead}</b><span>아래는 그중 <b>가장 가까운 유형</b>이에요. 한 유형으로 딱 잘라 말하기 어려운 결과라, 함께 볼 유형도 꼭 읽어 보세요.</span></div>`);
-  const st=cov.querySelector(".stamp"); if(st) st.innerHTML="혼합<br>판정";
+  const st=cov.querySelector(".stamp"); if(st) st.innerHTML=`혼합 판정${st.dataset.d?" · "+st.dataset.d:""}`;
 }
 function edge(pct){
   // 45~55%인 축은 경계형: 그 글자를 뒤집은 유형도 함께 안내

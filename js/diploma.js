@@ -1,7 +1,7 @@
 // ===== 연구실: 학위 수여식 (2026-10-15) — 이름·유형으로 'MBTI 석사 학위증' 이미지(1080×1350) =====
 import {TYPES,group,data,esc,myType,SITE,log,toast} from "/js/common.js";
 import {saveBlob,charImg} from "/js/card.js";
-import {drawPen} from "/js/stamp.js";
+import {drawTape} from "/js/stamp.js";
 const T=await data("types"), P=await data("types_plus"), $=s=>document.querySelector(s), AX=[["E","I"],["S","N"],["T","F"],["J","P"]];
 const C={paper:"#F6F3EA",card:"#FFFEF9",ink:"#191917",sub:"#625D51",line:"#DCD6C6",stamp:"#C8382B"};
 const HL={NT:"#D3C2FF",NF:"#A6E8CC",SJ:"#AFD6FF",SP:"#FFCB94"};
@@ -59,8 +59,9 @@ async function draw(name,t){
   x.font=F(800,38); x.fillStyle=C.ink; wrap(x,thesis(t),W-260).forEach((l,i)=>x.fillText(l,W/2,990+i*50));
   const d=new Date(); x.font=F(700,34); x.fillStyle=C.ink; x.fillText(`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,W/2,1120);
   x.font=F(900,44); x.fillText("MBTI 석사과정 원장",W/2-40,1186);
-  // 빨간 펜: '학 위 증' 제목을 감싸고 '석사 인증' 메모 (2026-11-15 운영자 '추천 조합')
-  x.font=F(900,104); const tw=x.measureText("학 위 증").width; drawPen(x,{x:W/2-tw/2,y:236,w:tw,h:94},["석사","인증"],{lw:7.5,size:40,pad:[44,24],maxX:W-110,seed:name+t});
+  // 마스킹 테이프 (2026-11-15 운영자 '테이프로, 똑같지 않게'): 학위증을 벽에 붙인 듯 위 두 모서리에 비스듬히, 오른쪽 테이프에 '석사 인증'
+  drawTape(x,118,96,"",{size:30,seed:name+t+"l",color:HL[group(t)],rot:-.7});
+  drawTape(x,W-150,104,"석사 인증",{size:34,seed:name+t,color:"y",rot:.62});
   const ch=await charImg(t); if(ch) x.drawImage(ch,112,1032,186,211);   // 왼쪽 아래 낙서 캐릭터 (도장과 짝, 2026-11-13)
   x.font=F(700,24); x.fillStyle=C.sub; x.fillText(`${SITE.url.replace("https://","")} · @${SITE.insta}`,W/2,H-100);
   return new Promise(r=>cv.toBlob(r,"image/png"));

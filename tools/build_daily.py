@@ -89,12 +89,17 @@ def stamp(im,cx,cy,r,lines,size=34,angle=-14):
     s=s.resize((s.width//k,s.height//k),Image.LANCZOS).rotate(4,resample=Image.BICUBIC,expand=True)
     x=min(cx+r,im.width-34)-s.width; im.paste(s,(int(x),int(cy-s.height/2)),s)
 
-def tape(im,cx,cy,text,size=30,angle=3,color=(255,228,90,218)):
+def tape(im,cx,cy,text,size=30,angle=3,color=(255,228,90,218),end="zig"):
     """마스킹 테이프 꼬리표 (2026-11-15 운영자 '추천 조합', 사이트 js/stamp.js drawTape와 같은 모양): 반투명 노랑 + 양 끝 톱니, 가운데 (cx,cy).
     결과 인증이 아닌 정보 꼬리표에만 씀 (나머지 장식 도장은 없앰)"""
     k=2; fs=size*k; f=font("ExtraBold",fs); tw=ImageDraw.Draw(im).textlength(text,font=f)
     w=int(tw+fs*1.4); h=int(fs*1.75); z=fs*.22; m=int(fs*.4)
-    pts=[(m,m),(m+w,m)]+[(m+w-(z if i%2 else 0),m+h*i/6) for i in range(1,7)]+[(m,m+h)]+[(m+(z if i%2 else 0),m+h*i/6) for i in range(5,-1,-1)]
+    if len(color)==3: color=tuple(color)+(225,)
+    if end=="tear":   # 오른쪽만 찢긴 끝, 왼쪽은 비스듬히 자름 (사이트 js/stamp.js와 같은 종류)
+        import math
+        pts=[(m+z*.4,m),(m+w,m)]+[(m+w-z*(.2+.8*abs(math.sin(i*2.3))),m+h*i/9) for i in range(1,10)]+[(m,m+h)]
+    else:
+        pts=[(m,m),(m+w,m)]+[(m+w-(z if i%2 else 0),m+h*i/6) for i in range(1,7)]+[(m,m+h)]+[(m+(z if i%2 else 0),m+h*i/6) for i in range(5,-1,-1)]
     s=Image.new("RGBA",(w+2*m,h+2*m),(0,0,0,0))
     ImageDraw.Draw(s).polygon([(a,b+fs*.07) for a,b in pts],fill=(0,0,0,46)); s=s.filter(ImageFilter.GaussianBlur(fs*.07))
     t=Image.new("RGBA",s.size,(0,0,0,0)); d=ImageDraw.Draw(t); d.polygon(pts,fill=color)
@@ -197,7 +202,7 @@ def story_type(t,head):
     dr.rectangle((56,520+40,66+w,520+76),fill=GHL[g]); dr.text((60,520),x["nick"],font=f,fill=INK)
     char(im,t,W-300,400,240)
     tw=dr.textlength(t,font=font("ExtraBold",230))
-    tape(im,min(60+tw+150,W-170),282,f"유형 연구 No.{TYPES.index(t)+1:02d}",30,4)   # 마스킹 테이프 꼬리표 (2026-11-15)
+    tape(im,min(60+tw+150,W-170),282,f"유형 연구 No.{TYPES.index(t)+1:02d}",30,4,GHL[g],"tear")   # 마스킹 테이프 꼬리표 (2026-11-15, 그룹 색)
     y=para(dr,(60,630),x["one"],font("Regular",38),W-390,SUB,gap=1.5)
     y=max(y+30,760); dr.rectangle((60,y,W-60,y+4),fill=INK); y+=30
     dr.text((60,y),f"{t} 공감 체크리스트",font=font("ExtraBold",44),fill=INK)
@@ -251,7 +256,7 @@ def type_pages(t,head):
     para(dr,(130,810),d["one"],font("Regular",40),W-260,SUB,align="center",gap=1.5)
     center(dr,H-290,"넘겨서 연구 결과 보기  →",font("ExtraBold",36),INK)
     char(im,t,96,196,150)
-    tape(im,W/2,172,"이번 주 연구 대상",30,-2)   # 표지 위 테두리에 붙인 마스킹 테이프 (2026-11-15)
+    tape(im,W/2+[-140,0,150][no%3],172,"이번 주 연구 대상",30,[-3,2,-1.5][no%3],GHL[g])   # 표지 위 테두리 마스킹 테이프 (2026-11-15, 그룹 색·자리는 호수마다)
     out.append(im)
     def listpage(head2,items,no,quote=False):
         im,dr=frame(W,H,SITE["name"],head,f"— {no} —")

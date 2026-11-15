@@ -1019,34 +1019,30 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 .pt-g{writing-mode:horizontal-tb;align-self:stretch;display:flex;align-items:center;justify-content:center}
 .pt-g>span{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.1em}
 .idcard{overflow:visible}.id-top{border-radius:8.5px 8.5px 0 0}   /* 재학 인증 스티커가 카드 아래 테두리에 걸쳐 붙게 */
-/* 도장 = 빨간 펜 + 마스킹 테이프 (js/stamp.js, 2026-11-15 운영자 '추천 조합'): 결과 인증은 손그림 동그라미 + 빨간 메모, 정보 꼬리표는 테이프. 바뀌기 전 글자는 숨김 */
+/* 도장 = 마스킹 테이프 (js/stamp.js, 2026-11-15 운영자 '테이프로 가되 똑같지 않게, 세로 간격은 줄이는 쪽으로'): 상자 테두리에 걸쳐 붙여 공간을 더 쓰지 않음.
+   색(--tc)·끝 모양(e-)·무늬(p-)·기울기(--tr)·자리(s-l/c/r)·밀림(--tx)은 js가 씨앗마다 정함. 바뀌기 전 글자는 숨김 */
 .stamp:not(.sv){visibility:hidden}
-.stamp.sv{width:auto!important;height:auto!important;border:0!important;border-radius:0;background:none!important;transform:none;opacity:1;padding:0;letter-spacing:0;line-height:1;z-index:2;color:var(--stamp)}
-.stamp.pen{position:absolute!important;inset:0!important;margin:0!important;display:block;pointer-events:none;font-size:16px;font-weight:900}
-.pen-o{position:absolute;overflow:visible}
-.pen-o path{fill:none;stroke:var(--stamp);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;animation:penDraw .024s linear calc(var(--pd,.25s) + var(--i,0) * .024s) both}   /* 조각마다 차례로 (굵기는 조각마다 다름) */
-.pen-n{position:absolute;left:calc(100% + var(--nx,12px));bottom:var(--ny,calc(100% - 1.2em));color:var(--stamp);font-size:1em;font-weight:900;line-height:1.08;text-align:left;white-space:nowrap;transform:rotate(var(--nr,-9deg));transform-origin:left bottom;opacity:0;animation:penNote .25s ease var(--pn,.95s) forwards}
-.pen-ck{display:inline-block;width:1.05em;height:.85em;margin-left:2px;vertical-align:-.04em}
-.pen-ck path{fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
-@keyframes penDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes penNote{from{opacity:0;transform:rotate(var(--nr,-9deg)) scale(.5)}to{opacity:1;transform:rotate(var(--nr,-9deg))}}
-@media (prefers-reduced-motion:reduce){.pen-o path{animation:none}.pen-n{animation:none;opacity:1}}
-@media print{.pen-o path{animation:none}.pen-n{animation:none;opacity:1}}
-.stamp.tape{position:absolute;display:block;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.18))}
-.tp{display:block;background:rgba(255,228,90,.85);color:#191917;font-weight:900;font-size:13px;letter-spacing:.03em;line-height:1;padding:7px 15px 6px;white-space:nowrap;transform:rotate(4deg);
-  clip-path:polygon(0 0,100% 0,96% 17%,100% 33%,96% 50%,100% 67%,96% 83%,100% 100%,0 100%,4% 83%,0 67%,4% 50%,0 33%,4% 17%)}
-/* 자리별 (펜이 감쌀 대상 = position:relative 상자) */
-.cover .ty .tyw,.rv-tyw,.score .scw,.pw{position:relative;display:inline-block}
-.rv-tyw{display:inline-flex;gap:6px}
-.cover .ty .stamp.pen{font-size:17px}
-.rv-tyw .stamp.pen{font-size:20px}
-.score .stamp.pen{font-size:18px}
-.sj-sync .stamp.pen{font-size:15px}
-.sj-sync>b{display:block;margin:24px 0 10px}
-.score.pen-on{margin:30px 0 22px}
-.breaktime h2 .stamp.pen{font-size:15px}
-.breaktime h2 .pen-n{left:auto;right:-12px;bottom:calc(100% + 10px)}
+.stamp.sv{width:auto!important;height:auto!important;border:0!important;border-radius:0;background:none!important;opacity:1;padding:0;margin:0;letter-spacing:0;line-height:1;z-index:3}
+.stamp.tape{position:absolute;display:block;top:-13px;bottom:auto;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.18));transform:translateX(calc(var(--cx,0px) + var(--tx,0px))) rotate(var(--tr,4deg));pointer-events:none}
+.stamp.tape.s-l{left:26px;right:auto}.stamp.tape.s-r{right:26px;left:auto}.stamp.tape.s-c{left:50%;right:auto;--cx:-50%}
+.tp{display:block;position:relative;background-color:var(--tc,#FFE45A);opacity:.92;color:#191917;font-weight:900;font-size:13px;letter-spacing:.03em;line-height:1;padding:7px 16px 6px;white-space:nowrap}
+.tp.e-zig{clip-path:polygon(0 0,100% 0,96% 17%,100% 33%,96% 50%,100% 67%,96% 83%,100% 100%,0 100%,4% 83%,0 67%,4% 50%,0 33%,4% 17%)}
+.tp.e-tear{clip-path:polygon(0 0,100% 0,97% 12%,99% 25%,95% 38%,98% 52%,96% 66%,99% 80%,96% 100%,4% 100%,0 0)}
+.tp.e-cut{clip-path:polygon(3% 0,100% 0,96% 100%,0 100%)}
+.tp.e-wave{clip-path:polygon(0 0,100% 0,98% 10%,96.5% 25%,96% 40%,97% 55%,98.5% 70%,99% 85%,98% 100%,2% 100%,1% 85%,1.5% 70%,3% 55%,4% 40%,3.5% 25%,2% 10%)}
+.tp.p-stripe{background-image:repeating-linear-gradient(-55deg,rgba(255,255,255,.4) 0 4px,transparent 4px 10px)}
+.tp.p-dot{background-image:radial-gradient(rgba(255,255,255,.55) 1.3px,transparent 1.6px);background-size:8px 8px}
+.tp.p-grid{background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:7px 7px}
+/* 자리별: 상자 위 테두리에 걸침 (표지는 바깥 줄까지) */
+.cover>.stamp.tape,.sj-cover>.stamp.tape{top:-17px}
+.breaktime{position:relative}
+.vs-ch{position:relative}
+.vs-ch>.stamp.tape{top:auto;bottom:18%;left:50%;right:auto;--cx:-50%}   /* 궁합: 두 캐릭터를 테이프로 붙여 놓은 듯 */
+.vs-ch>.stamp.tape .tp{font-size:14px;padding:8px 18px 7px}
+.rv-in>.stamp.tape{top:-16px;animation:tpSlap .3s cubic-bezier(.3,1.5,.5,1) 2.4s both}
+.rv-in>.stamp.tape .tp{font-size:15px;padding:8px 18px 7px}
+@keyframes tpSlap{from{opacity:0;transform:translateX(calc(var(--cx,0px) + var(--tx,0px))) rotate(calc(var(--tr,4deg) * 3)) scale(1.6)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rv-in>.stamp.tape{animation:none}}
 .tk-wrap{position:relative;max-width:440px}.home .tk-wrap{margin-top:auto}.home .tk-wrap .ticket{margin-top:0}   /* 수험표 겉에 테이프 (수험표는 overflow:hidden이라) */
-.tk-st.tape{right:22px;top:-13px}.ticket .tk-h{padding-right:16px}
+.tk-st.stamp.tape{right:22px;left:auto;top:-13px}
 @media (max-width:860px){.tk-wrap{max-width:none}}
-.cover .mixnote{margin-bottom:30px}
