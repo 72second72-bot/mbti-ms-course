@@ -85,10 +85,8 @@ function show(){
       <div class="icard hl-m"><div class="h">${bub("heart","m")}잘 맞는 점</div><p>${md(G.good)}</p></div>
       <div class="icard hl-o"><div class="h">${bub("spark","o")}부딪히는 점</div><p>${md(G.clash)}</p></div>
       <div class="icard hl-v"><div class="h">${bub("calendar","v")}같이 하면 좋은 것</div><div class="tags3">${G.activities.map(x=>`<span class="hl-v">${esc(x)}</span>`).join("")}</div></div>
-    </div>
-    <div class="saybox" style="margin-top:10px">
-      <div class="card"><p class="caption" style="margin:0">자주 싸우는 주제 TOP3</p><ol class="top3">${G.fights.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
-      <div class="card yes"><p class="caption" style="margin:0">서로에게 하면 좋은 말</p><ul>${G.words.map(x=>`<li>“${esc(x)}”</li>`).join("")}</ul></div>
+      <div class="icard hl-p"><div class="h">${bub("balance","p")}자주 싸우는 주제 TOP3</div><ol class="top3 ilist">${G.fights.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+      <div class="icard hl-y"><div class="h">${bub("quote","y")}서로에게 하면 좋은 말</div><ul class="says ilist">${G.words.map(x=>`<li>“${esc(x)}”</li>`).join("")}</ul></div>
     </div>
 
     <h2><span class="n hl-m">3</span>네 가지 성향 비교</h2>${ax}
