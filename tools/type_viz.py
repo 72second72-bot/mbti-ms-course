@@ -27,7 +27,6 @@ def student_card(t, nick, func, no):
   </div>
   <div class="id-foot"><svg viewBox="0 0 220 34" class="id-bar" aria-hidden="true">{bars}</svg><div class="id-sign"><i>MBTI 석사과정 대학원장</i><svg viewBox="0 0 90 26" aria-hidden="true"><path d="M3 18c8-14 12 4 18-6s6 10 14 0 8-10 12 2 10-6 16-4 8 6 20-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
   <span class="id-hole" aria-hidden="true"></span>
-  <div class="stamp id-st">재학<br>인증</div>
 </div>'''
 
 def _barcode(h):

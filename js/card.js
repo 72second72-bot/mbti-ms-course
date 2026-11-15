@@ -1,7 +1,7 @@
 // ===== 결과 이미지 만들기 (캔버스) + 공유 박스 =====
 // 논문 종이 스타일 카드: 게시물용 1080×1350 / 스토리용 1080×1920
 import {SITE,share,copy,toast,bub,log} from "/js/common.js";
-import {drawSticker} from "/js/stamp.js";
+import {drawPen,drawTape} from "/js/stamp.js";
 const C={paper:"#F6F3EA",card:"#FFFEF9",ink:"#191917",sub:"#625D51",line:"#DCD6C6",mark:"#FFE45A",stamp:"#C8382B"};
 const F=(w,s)=>`${w} ${s}px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif`;
 
@@ -29,6 +29,10 @@ export async function drawCard(d,story=false){
   // 표지 상자
   const bx=60,by=top+110,bw=W-120;
   x.fillStyle=C.card; x.fillRect(bx,by,bw,bh); x.strokeStyle=C.ink; x.lineWidth=3; x.strokeRect(bx,by,bw,bh); x.lineWidth=1.5; x.strokeRect(bx+14,by+14,bw-28,bh-28);
+  // 결과 인증(심사 통과·찰떡 인증·혼합 판정)은 큰 글자를 빨간 펜으로 감쌈 — 캐릭터·글자보다 먼저 그려 겹치는 곳은 뒤로 (2026-11-15 운영자 '추천 조합')
+  const pen=d.stamp&&/통과|인증|판정/.test(d.stamp.join(""));
+  if(pen){ const bs=d.big.length>6?120:190; x.font=F(900,bs); const tw=x.measureText(d.big).width, base=by+(d.big.length>6?230:260);
+    drawPen(x,{x:W/2-tw/2,y:base-bs*.76,w:tw,h:bs*.8},d.stamp,{lw:8,size:44,maxX:bx+bw-24}); }
   const ch=await charImg(d.char); if(ch) x.drawImage(ch,bx+34,by+30,206,234);
   x.textAlign="center"; x.fillStyle=C.ink; x.font=F(900,d.big.length>6?120:190); x.fillText(d.big,W/2,by+(d.big.length>6?230:260));
   if(d.nick) marked(x,d.nick,W/2,by+300,62,d.hl);
@@ -47,11 +51,7 @@ export async function drawCard(d,story=false){
       x.beginPath(); x.moveTo(p>=50?x0+w:x0,y+16); x.lineTo(p>=50?x0+w:x0,y+36); x.stroke(); y+=78;
     });
   }
-  if(d.stamp){   // 라벨 스티커: 인증하는 대상(큰 유형 이름)의 오른쪽 위에 걸쳐 (2026-11-15)
-    const bs=d.big.length>6?120:190; x.font=F(900,bs); const tw=x.measureText(d.big).width, base=by+(d.big.length>6?230:260);
-    const t=d.stamp.join(" "); x.font=F(900,40); const sw=x.measureText(t).width+110;
-    drawSticker(x,Math.min(W/2+tw/2+sw/2-24,bx+bw-sw/2-8),base-bs*.8-14,t,{size:40,rot:-.07});
-  }
+  if(d.stamp&&!pen) drawTape(x,bx+bw-170,by+2,d.stamp.join(" "),{size:34,rot:.05});   // 연구실 꼬리표는 표지 위 테두리에 마스킹 테이프 (2026-11-15)
   // 아래
   const fy=by+bh+50;
   x.textAlign="left"; x.fillStyle=C.ink; x.font=F(800,40); x.fillText(d.foot||"너도 심사받아 볼래?",60,fy+20);

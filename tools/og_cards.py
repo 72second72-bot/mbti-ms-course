@@ -43,7 +43,7 @@ h1 mark{{background:linear-gradient(transparent 56%,var(--acc) 56%);color:inheri
 .foot b{{color:#191917}}
 .stamp{{position:absolute;width:104px;height:104px;border:5px solid #C8382B;border-radius:50%;color:#C8382B;font-weight:900;font-size:22px;line-height:1.1;display:grid;place-items:center;text-align:center;transform:rotate(-12deg);opacity:.9;background:rgba(255,254,249,.85)}}
 .stamp::after{{content:"";position:absolute;inset:5px;border:2px solid #C8382B;border-radius:50%}}
-.stkw{{position:absolute}}.tk,.rk{{position:relative}}.tkst{{position:absolute;right:-26px;top:-46px;z-index:3}}.stk{{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;background:#FFE45A;color:#191917;border:3px solid #191917;border-radius:8px;box-shadow:5px 5px 0 #191917;transform:rotate(-4deg);font-weight:900;font-size:26px;white-space:nowrap}}.stk svg{{width:32px;height:32px}}
+.tape{{display:inline-block;background:rgba(255,228,90,.88);color:#191917;font-weight:900;font-size:22px;letter-spacing:.03em;padding:10px 22px 9px;transform:rotate(4deg);clip-path:polygon(0 0,100% 0,96% 17%,100% 33%,96% 50%,100% 67%,96% 83%,100% 100%,0 100%,4% 83%,0 67%,4% 50%,0 33%,4% 17%);filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.2))}}.tk .tape.tkst{{right:-18px;top:-22px}}.stkw{{position:absolute}}.tk,.rk{{position:relative}}.tkst{{position:absolute;right:-26px;top:-46px;z-index:3}}.stk{{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;background:#FFE45A;color:#191917;border:3px solid #191917;border-radius:8px;box-shadow:5px 5px 0 #191917;transform:rotate(-4deg);font-weight:900;font-size:26px;white-space:nowrap}}.stk svg{{width:32px;height:32px}}
 /* 홈: 큰 제목 + 네 글자 카드 (2026-11-13 운영자 A안). 왼쪽 글자와 오른쪽 카드(그림자 포함)의 바깥 여백을 같게, 위아래 가운데 */
 .home .left{{top:166px}}.home .right{{right:63px}}
 .home .left .ey{{font-size:27px;margin-bottom:14px}}
@@ -161,7 +161,7 @@ def c_home():
 def c_test():
     return card(HL["y"], '<i>입학처</i>입학 자격시험',
         '<div class="ey">무료 MBTI 검사</div><h1>정답 없는<br><mark>자격시험</mark></h1><div class="sub">평소의 나대로 고르면<br>네 가지 성향 비율과 학위논문이 나와요</div>',
-        '<div class="tk"><span class="stk tkst"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C8382B"/><path d="M5.6 10.2l3 3 5.8-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>응시 가능</b></span><div class="h"><span>수험표</span>MBTI 석사과정 입학 자격시험</div><div class="b"><div><em style="background:#FFE45A">정확하게</em><b>정규 시험</b><small>60문항 · 약 7분</small></div><div><em style="background:#A6E8CC">빠르게</em><b>수시 시험</b><small>20문항 · 약 3분</small></div></div></div>',
+        '<div class="tk"><span class="tape tkst">무료 응시</span><div class="h"><span>수험표</span>MBTI 석사과정 입학 자격시험</div><div class="b"><div><em style="background:#FFE45A">정확하게</em><b>정규 시험</b><small>60문항 · 약 7분</small></div><div><em style="background:#A6E8CC">빠르게</em><b>수시 시험</b><small>20문항 · 약 3분</small></div></div></div>',
         )
 
 def c_match():
@@ -206,7 +206,7 @@ def c_rank(i):
     tp = R[i]; rows = tp["rows"][:3]
     return card(HL["p"], f'<i>학회 발표</i>순위 발표 No.{i+1:02d}',
         f'<div class="ey">MBTI 순위 TOP5</div><h1><mark>{esc(tp["title"])}</mark><br>MBTI는?</h1><div class="sub">1위부터 5위까지, 이유와 함께</div>',
-        '<div class="rk">' + '<span class="stk tkst"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C8382B"/><path d="M5.6 10.2l3 3 5.8-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>연구진 공인</b></span>' + "".join(f'<div style="--c:{GHL[group(t)]}"><span class="n">{k+1}위</span><span class="t">{t}</span><span class="k">{esc(T[t]["nick"])}</span></div>' for k, (t, _) in enumerate(rows)) + '<div style="justify-content:center;color:#625D51;font-size:18px;font-weight:800">4위·5위는 발표에서 공개</div></div>',
+        '<div class="rk">' + '' + "".join(f'<div style="--c:{GHL[group(t)]}"><span class="n">{k+1}위</span><span class="t">{t}</span><span class="k">{esc(T[t]["nick"])}</span></div>' for k, (t, _) in enumerate(rows)) + '<div style="justify-content:center;color:#625D51;font-size:18px;font-weight:800">4위·5위는 발표에서 공개</div></div>',
         h1=58)
 
 def c_why(i):

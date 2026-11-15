@@ -32,8 +32,7 @@ function report(r){
       <div class="sj-pair"><span class="sj-h hl-${ELC[s.el]}">${s.h}<small>${s.kr}</small></span><span class="sj-x">×</span><span class="sj-t hl-${HL[g]}">${cur}<small>${R.tempName}</small></span></div>
       <div class="nk">${esc(R.name)}</div>
       <p class="one">타고난 <b>${s.img}(${s.h}${EL_HANJA[s.el]})</b>의 기운에 <b>${cur}</b>의 방식으로 살고 있어요.</p>
-      <div class="sj-sync"><span>운명 싱크로율</span><b>${R.pct}%</b><div class="sj-bar"><i style="width:${R.pct}%"></i></div><p>${R.level}</p></div>
-      <div class="stamp">${R.pct>=68?"일치<br>판정":R.pct>=52?"반반<br>판정":"반전<br>판정"}</div></section>
+      <div class="sj-sync"><span>운명 싱크로율</span><b><span class="pw">${R.pct}%<span class="stamp">${R.pct>=68?"일치<br>판정":R.pct>=52?"반반<br>판정":"반전<br>판정"}</span></span></b><div class="sj-bar"><i style="width:${R.pct}%"></i></div><p>${R.level}</p></div></section>
     <h2><span class="n hl-y">1</span>네 글자 대조표</h2>
     <table class="tbl sj-tbl"><tr><th>축</th><th>사주 기운</th><th>내 유형</th><th>판정</th></tr>${ax}</table>
     <p class="small muted">사주로 본 기운은 <b>${R.sajuType.replace(/\?/g,"·")}</b> 쪽이에요. (·은 어느 쪽도 괜찮은 자유 칸)</p>

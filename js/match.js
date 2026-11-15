@@ -67,11 +67,11 @@ function show(){
   const url=`${SITE.url}/match.html#${a}-${b}${rel==="lover"?"":"-"+rel}`;
   document.getElementById("out").innerHTML=`
     <div class="relpick">${Object.entries(REL).map(([k,[l]])=>`<button data-r="${k}" class="${k===rel?"on":""}">${l} 궁합</button>`).join("")}</div>
-    <div class="vs-ch"><a href="/types/${a}.html"><img src="/img/char/${a}.webp" alt="${a} 캐릭터" width="300" height="340"></a><span class="vs-h">${s>=70?`<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C8 24 2 17 2 10.5 2 5.6 5.9 2 10.6 2c3.9 0 6.9 2.2 9.4 5.6C22.5 4.2 25.5 2 29.4 2 34.1 2 38 5.6 38 10.5 38 17 32 24 20 33Z" fill="${s>=85?"var(--stamp)":"none"}" stroke="var(--stamp)" stroke-width="3.2" stroke-linejoin="round"/></svg>`:"?"}</span><a href="/types/${b}.html"><img class="flip" src="/img/char/${b}.webp" alt="${b} 캐릭터" width="300" height="340"></a>${s>=85?'<div class="stamp">찰떡<br>인증</div>':""}</div>
+    <div class="vs-ch"><a href="/types/${a}.html"><img src="/img/char/${a}.webp" alt="${a} 캐릭터" width="300" height="340"></a><span class="vs-h">${s>=70?`<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C8 24 2 17 2 10.5 2 5.6 5.9 2 10.6 2c3.9 0 6.9 2.2 9.4 5.6C22.5 4.2 25.5 2 29.4 2 34.1 2 38 5.6 38 10.5 38 17 32 24 20 33Z" fill="${s>=85?"var(--stamp)":"none"}" stroke="var(--stamp)" stroke-width="3.2" stroke-linejoin="round"/></svg>`:"?"}</span><a href="/types/${b}.html"><img class="flip" src="/img/char/${b}.webp" alt="${b} 캐릭터" width="300" height="340"></a></div>
     <div class="vs"><a href="/types/${a}.html">${a}</a><span>×</span><a href="/types/${b}.html">${b}</a></div>
     <div class="muted" style="text-align:center">${esc(T[a].nick)} × ${esc(T[b].nick)}</div>
     <div class="pairname"><mark class="c hl-${rc}">${esc(G.name)}</mark></div>
-    <div class="score"><div><b>${s}</b><small>점</small></div></div>
+    <div class="score${s>=85?" pen-on":""}"><div class="scw"><b>${s}</b><small>점</small>${s>=85?'<span class="stamp">찰떡<br>인증</span>':""}</div></div>
     <div class="card" style="text-align:center"><p class="caption" style="margin-bottom:4px">${rl} 공동 연구 적합도 판정</p><h3 style="margin:0 0 6px"><mark class="c hl-p">${esc(g.title)}</mark></h3><p style="margin:0">${esc(g.text)}</p></div>
 
     <h2><span class="n hl-y">1</span>케미 그래프</h2>

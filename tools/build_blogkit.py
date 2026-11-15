@@ -93,7 +93,7 @@ def p_rank(i):
     tp = R[i]; key = f"r{i+1:02d}"; rows = tp["rows"]
     title = f"{tp['title']} MBTI 순위 TOP5 (1위는 {rows[0][0]})"
     body = (f"<p>{esc(RANK_INTRO[i % 3].format(tt=tp['title']))}</p>"
-            + img(f"/og/rank/{key}.png?v=3", title)
+            + img(f"/og/rank/{key}.png?v=4", title)
             + "<h2>1위부터 5위까지</h2>"
             + "".join(f'<h3>{k+1}위. {nick(t)}</h3><p>{bold(x)}</p>' for k, (t, x) in enumerate(rows))
             + box(f"<b>왜 이런 순위가 나올까?</b><br>{esc(rank_pattern(rows))}")
@@ -112,7 +112,7 @@ def p_why(i):
     title = f"MBTI별 {tp['title']} 16유형 총정리"
     intro = WHY_INTRO[i % 3].format(tt=esc(tp["title"]), j=eul(tp["title"]), y=ye(tp["title"]))
     body = (f"<p>{intro} 공감 가는 답이 있으면 댓글로 내 유형을 남겨 주세요.</p>"
-            + img(f"/og/rank/{key}.png?v=3", title)
+            + img(f"/og/rank/{key}.png?v=4", title)
             + "<h2>16유형 한눈에 보기</h2>" + table([(t, rows[t]) for t in TYPES], ("유형", "답"))
             + (box(f"<b>연구진 픽: {pk}</b><br>‘{esc(rows[pk])}’ — 원본 카드에서 빨간 칸으로 표시한, 연구진 최다 득표 답이에요. 여러분 유형의 답은 어땠나요?") if pk else "")
             + "<h2>내 유형 답이 안 맞는다면?</h2><p>MBTI는 경향이라 같은 유형도 상황마다 다르게 반응해요. 네 글자 중 한두 글자가 애매하다면 옆 유형의 답이 더 맞을 수도 있어요.</p>"

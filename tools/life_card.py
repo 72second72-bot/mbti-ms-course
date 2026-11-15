@@ -153,7 +153,6 @@ def end(tp, no, total):
     dr.text((96, y + 96), "친구 유형도 궁금하면 공유하기", font=font("ExtraBold", 40), fill=INK)
     dr.text((96, y + 158), "내 유형은 어디였는지 댓글로", font=font("ExtraBold", 40), fill=INK)
     rich(dr, 60, y + 300, e["cta"], 34, W - 120, col=WHITE, bcol=WHITE, gap=1.4, base="Bold")
-    stamp(im, W - 48 - 80, y, 80, ["연구진", "공인"], 32)   # 할 일 상자 오른쪽 위 모서리에 걸쳐
     return im
 
 def build(tp, no):
