@@ -200,7 +200,7 @@ def story_type(t,head):
     dr.text((52,215),t,font=font("ExtraBold",230),fill=INK)
     f=font("ExtraBold",64); w=dr.textlength(x["nick"],font=f)
     dr.rectangle((56,520+40,66+w,520+76),fill=GHL[g]); dr.text((60,520),x["nick"],font=f,fill=INK)
-    char(im,t,W-300,400,240)
+    char(im,t,W-336,362,292)   # 스토리도 크게 (2026-11-15)
     tw=dr.textlength(t,font=font("ExtraBold",230))
     tape(im,min(60+tw+150,W-170),282,f"유형 연구 No.{TYPES.index(t)+1:02d}",30,4,GHL[g],"tear")   # 마스킹 테이프 꼬리표 (2026-11-15, 그룹 색)
     y=para(dr,(60,630),x["one"],font("Regular",38),W-390,SUB,gap=1.5)
@@ -248,14 +248,15 @@ def type_pages(t,head):
     d=T[t]; g=group(t); gc=GC[g]; out=[]; no=TYPES.index(t)+1
     im,dr=frame(W,H,SITE["name"],head)
     dr.rectangle((60,170,W-60,H-170),outline=INK,width=3); dr.rectangle((76,186,W-76,H-186),outline=INK,width=1)
-    center(dr,250,f"유형 연구 No.{no:02d}",font("Bold",32),SUB)
-    dr.rectangle((W//2-40,316,W//2+40,324),fill=gc)
-    center(dr,380,t,font("ExtraBold",220),INK)
+    center(dr,236,f"유형 연구 No.{no:02d}",font("Bold",32),SUB)
+    dr.rectangle((W//2-40,298,W//2+40,306),fill=gc)
+    center(dr,320,t,font("ExtraBold",220),INK)
     f=font("ExtraBold",68); tw=dr.textlength(d["nick"],font=f)
-    dr.rectangle(((W-tw)/2-8,690+42,(W+tw)/2+8,690+80),fill=GHL[g]); center(dr,690,d["nick"],f,INK)
-    para(dr,(130,810),d["one"],font("Regular",40),W-260,SUB,align="center",gap=1.5)
-    center(dr,H-290,"넘겨서 연구 결과 보기  →",font("ExtraBold",36),INK)
-    char(im,t,96,196,150)
+    dr.rectangle(((W-tw)/2-8,612+42,(W+tw)/2+8,612+80),fill=GHL[g]); center(dr,612,d["nick"],f,INK)
+    y=para(dr,(130,722),d["one"],font("Regular",40),W-260,SUB,align="center",gap=1.5)
+    right(dr,W-128,H-292,"넘겨서 연구 결과 보기  →",font("ExtraBold",36),INK)
+    # 낙서 캐릭터를 크게 (2026-11-15 운영자 '유형 연구 캐릭터는 더 커도 돼'): 왼쪽 아래에 서서 표지 테두리를 살짝 밟고 있음
+    foot=H-150; ch=min(430,foot-(y+4)); char(im,t,86,foot-ch,ch*600/680)   # 발끝이 표지 테두리 밖으로 살짝
     tape(im,W/2+[-140,0,150][no%3],172,"이번 주 연구 대상",30,[-3,2,-1.5][no%3],GHL[g])   # 표지 위 테두리 마스킹 테이프 (2026-11-15, 그룹 색·자리는 호수마다)
     out.append(im)
     def listpage(head2,items,no,quote=False):
