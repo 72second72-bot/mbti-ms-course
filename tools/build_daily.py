@@ -14,7 +14,7 @@ import os, sys, json, io, hashlib
 from datetime import datetime, timedelta, date, timezone
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 T=load("types"); TOP=load("insta_topics"); BAL=load("balance")
 F={w:os.path.join(FONTS,f"Pretendard-{w}.ttf") for w in ("Regular","Bold","ExtraBold")}
 font=lambda w,s:ImageFont.truetype(F[w],s)
@@ -70,14 +70,51 @@ def center(dr,y,text,f,fill,w=W):
     dr.text(((w-dr.textlength(text,font=f))/2,y),text,font=f,fill=fill)
 def right(dr,x,y,text,f,fill): dr.text((x-dr.textlength(text,font=f),y),text,font=f,fill=fill)
 def stamp(im,cx,cy,r,lines,size=34,angle=-14):
-    """빨간 도장 (원 + 글자, 살짝 기울임)"""
-    s=Image.new("RGBA",(r*2+20,r*2+20),(0,0,0,0)); d=ImageDraw.Draw(s)
-    d.ellipse((10,10,r*2+10,r*2+10),outline=STAMP+(230,),width=7)
-    d.ellipse((24,24,r*2-4,r*2-4),outline=STAMP+(230,),width=2)
-    f=font("ExtraBold",size); h=len(lines)*size*1.15; y=r+10-h/2
-    for ln in lines: d.text((r+10-d.textlength(ln,font=f)/2,y),ln,font=f,fill=STAMP+(235,)); y+=size*1.15
-    s=s.rotate(-angle,resample=Image.BICUBIC,expand=False)
-    im.paste(s,(int(cx-r-10),int(cy-r-10)),s)
+    """도장 = 라벨 스티커 (2026-11-15 운영자 C안, 사이트 js/stamp.js와 같은 모양): 노란 형광펜 + 검은 테두리·그림자 + 빨간 체크(진행 중이면 점 셋),
+    폭은 글자에 맞춤. 예전 동그라미 자리(가운데 cx,cy · 반지름 r)에서 오른쪽 끝을 cx+r에 맞추고 세로 가운데는 cy"""
+    t=" ".join(x.strip() for x in lines if x.strip()); k=2; fs=int(r*.42)*k
+    f=font("ExtraBold",fs); tw=ImageDraw.Draw(im).textlength(t,font=f)
+    ic=int(fs*1.25); padL=int(fs*.42); gap=int(fs*.32); padR=int(fs*.6); h=int(fs*1.9); sh=int(fs*.16); rad=int(fs*.24); bw=max(2,int(fs*.09))
+    w=int(padL+ic+gap+tw+padR)
+    s=Image.new("RGBA",(w+sh+6,h+sh+6),(0,0,0,0)); d=ImageDraw.Draw(s)
+    d.rounded_rectangle((sh+2,sh+2,sh+2+w,sh+2+h),radius=rad,fill=INK)
+    d.rounded_rectangle((2,2,2+w,2+h),radius=rad,fill=HL["y"],outline=INK,width=bw)
+    icx,icy=2+padL+ic/2,2+h/2
+    d.ellipse((icx-ic/2,icy-ic/2,icx+ic/2,icy+ic/2),fill=STAMP)
+    u=ic/20
+    if t.endswith("중"):
+        for kk in (-1,0,1): d.ellipse((icx+kk*4.5*u-1.7*u,icy-1.7*u,icx+kk*4.5*u+1.7*u,icy+1.7*u),fill=(255,255,255))
+    else: d.line([(icx-4.4*u,icy+.2*u),(icx-1.4*u,icy+3.2*u),(icx+4.4*u,icy-3.1*u)],fill=(255,255,255),width=max(2,int(2.4*u)),joint="curve")
+    d.text((2+padL+ic+gap,icy+fs*.04),t,font=f,fill=INK,anchor="lm")
+    s=s.resize((s.width//k,s.height//k),Image.LANCZOS).rotate(4,resample=Image.BICUBIC,expand=True)
+    x=min(cx+r,im.width-34)-s.width; im.paste(s,(int(x),int(cy-s.height/2)),s)
+
+def tape(im,cx,cy,text,size=30,angle=3,color=(255,228,90,218),end="zig"):
+    """마스킹 테이프 꼬리표 (2026-11-15 운영자 '추천 조합', 사이트 js/stamp.js drawTape와 같은 모양): 반투명 노랑 + 양 끝 톱니, 가운데 (cx,cy).
+    결과 인증이 아닌 정보 꼬리표에만 씀 (나머지 장식 도장은 없앰)"""
+    k=2; fs=size*k; f=font("ExtraBold",fs); tw=ImageDraw.Draw(im).textlength(text,font=f)
+    w=int(tw+fs*1.4); h=int(fs*1.75); z=fs*.22; m=int(fs*.4)
+    if len(color)==3: color=tuple(color)+(225,)
+    if end=="tear":   # 오른쪽만 찢긴 끝, 왼쪽은 비스듬히 자름 (사이트 js/stamp.js와 같은 종류)
+        import math
+        pts=[(m+z*.4,m),(m+w,m)]+[(m+w-z*(.2+.8*abs(math.sin(i*2.3))),m+h*i/9) for i in range(1,10)]+[(m,m+h)]
+    else:
+        pts=[(m,m),(m+w,m)]+[(m+w-(z if i%2 else 0),m+h*i/6) for i in range(1,7)]+[(m,m+h)]+[(m+(z if i%2 else 0),m+h*i/6) for i in range(5,-1,-1)]
+    s=Image.new("RGBA",(w+2*m,h+2*m),(0,0,0,0))
+    ImageDraw.Draw(s).polygon([(a,b+fs*.07) for a,b in pts],fill=(0,0,0,46)); s=s.filter(ImageFilter.GaussianBlur(fs*.07))
+    t=Image.new("RGBA",s.size,(0,0,0,0)); d=ImageDraw.Draw(t); d.polygon(pts,fill=color)
+    d.text((m+w/2,m+h/2+fs*.04),text,font=f,fill=INK,anchor="mm"); s=Image.alpha_composite(s,t)
+    s=s.resize((s.width//k,s.height//k),Image.LANCZOS).rotate(angle,resample=Image.BICUBIC,expand=True)
+    im.paste(s,(int(cx-s.width/2),int(cy-s.height/2)),s)
+
+CHARDIR=os.path.join(ROOT,"img","char")
+def char(im,t,x,y,w,face=False,flip=False):
+    """낙서 캐릭터 붙이기 (img/char/{TYPE}.webp 전신 · face/{TYPE}.webp 얼굴). 붙인 높이를 돌려줌"""
+    c=Image.open(os.path.join(CHARDIR,"face" if face else "",f"{t}.webp")).convert("RGBA")
+    c=c.resize((int(w),int(c.height*w/c.width)),Image.LANCZOS)
+    if flip: c=c.transpose(Image.FLIP_LEFT_RIGHT)
+    im.paste(c,(int(x),int(y)),c); return c.height
+
 def frame(w,h,left,rightt,page=""):
     """머리글(사이트 이름·호수) + 굵은 줄 + 바닥글(계정·쪽수)"""
     im=Image.new("RGB",(w,h),PAPER); dr=ImageDraw.Draw(im)
@@ -103,7 +140,6 @@ def cover(title,sub,head,no,label=None):
     icon(im,"book",120,y+118,30,HL["m"]); dr.text((160,y+100),"초록 ABSTRACT",font=font("ExtraBold",28),fill=INK)
     para(dr,(100,y+150),f"본 연구는 16가지 유형이 보이는 '{topic}'을(를) 관찰·기록하였다. 결과는 넘겨서 확인할 수 있다.",font("Regular",34),W-200,INK,gap=1.5)
     art(im,40,H-520,360)
-    stamp(im,W-210,H-300,110,["16유형","전수조사"],34)
     dr.text((60,H-190),"넘겨서 결과 보기  →",font=font("ExtraBold",40),fill=INK)
     return im
 
@@ -118,8 +154,9 @@ def group_page(title,g,lines,no,head):
     rowh=212
     for k,t in enumerate([x for x in TYPES if group(x)==g]):
         short,detail=lines[t]
-        dr.text((60,y+30),t,font=font("ExtraBold",46),fill=gc)
-        para(dr,(60,y+92),T[t]["nick"],font("Bold",24),200,SUB,gap=1.3)
+        char(im,t,56,y+22,76,face=True)
+        dr.text((140,y+34),t,font=font("ExtraBold",44),fill=gc)
+        para(dr,(60,y+108),T[t]["nick"],font("Bold",24),210,SUB,gap=1.3)
         yy=para(dr,(290,y+28),short,font("ExtraBold",44),W-350,INK,gap=1.28)
         para(dr,(290,yy+8),detail,font("Regular",30),W-350,SUB,gap=1.42)
         y+=rowh
@@ -141,7 +178,6 @@ def cta(q1="너는 어떤 유형이야?",q2="댓글로 제출해 줘",head="",pa
     icon(im,"bell",86,H-238,26,HL["b"])
     dr.text((130,H-260),"저장해 두고 친구 태그하기",font=font("ExtraBold",40),fill=INK)
     dr.text((130,H-200),"매일 아침 8시, 새 세미나가 열려요",font=font("Regular",32),fill=SUB)
-    stamp(im,W-200,H-270,100,["심사","대기중"],36)
     return im
 
 def story_lines(title,lines,head):
@@ -164,8 +200,10 @@ def story_type(t,head):
     dr.text((52,215),t,font=font("ExtraBold",230),fill=INK)
     f=font("ExtraBold",64); w=dr.textlength(x["nick"],font=f)
     dr.rectangle((56,520+40,66+w,520+76),fill=GHL[g]); dr.text((60,520),x["nick"],font=f,fill=INK)
-    stamp(im,W-190,330,105,["이번 주","연구 대상"],34)
-    y=para(dr,(60,630),x["one"],font("Regular",38),W-120,SUB,gap=1.5)
+    char(im,t,W-336,362,292)   # 스토리도 크게 (2026-11-15)
+    tw=dr.textlength(t,font=font("ExtraBold",230))
+    tape(im,min(60+tw+150,W-170),282,f"유형 연구 No.{TYPES.index(t)+1:02d}",30,4,GHL[g],"tear")   # 마스킹 테이프 꼬리표 (2026-11-15, 그룹 색)
+    y=para(dr,(60,630),x["one"],font("Regular",38),W-390,SUB,gap=1.5)
     y=max(y+30,760); dr.rectangle((60,y,W-60,y+4),fill=INK); y+=30
     dr.text((60,y),f"{t} 공감 체크리스트",font=font("ExtraBold",44),fill=INK)
     dr.text((W-60,y+8),"몇 개 해당돼?",font=font("Bold",32),fill=SUB,anchor="ra"); y+=90
@@ -210,14 +248,16 @@ def type_pages(t,head):
     d=T[t]; g=group(t); gc=GC[g]; out=[]; no=TYPES.index(t)+1
     im,dr=frame(W,H,SITE["name"],head)
     dr.rectangle((60,170,W-60,H-170),outline=INK,width=3); dr.rectangle((76,186,W-76,H-186),outline=INK,width=1)
-    center(dr,250,f"유형 연구 No.{no:02d}",font("Bold",32),SUB)
-    dr.rectangle((W//2-40,316,W//2+40,324),fill=gc)
-    center(dr,380,t,font("ExtraBold",220),INK)
+    center(dr,236,f"유형 연구 No.{no:02d}",font("Bold",32),SUB)
+    dr.rectangle((W//2-40,298,W//2+40,306),fill=gc)
+    center(dr,320,t,font("ExtraBold",220),INK)
     f=font("ExtraBold",68); tw=dr.textlength(d["nick"],font=f)
-    dr.rectangle(((W-tw)/2-8,690+42,(W+tw)/2+8,690+80),fill=GHL[g]); center(dr,690,d["nick"],f,INK)
-    para(dr,(130,810),d["one"],font("Regular",40),W-260,SUB,align="center",gap=1.5)
-    center(dr,H-290,"넘겨서 연구 결과 보기  →",font("ExtraBold",36),INK)
-    stamp(im,W-220,330,90,["이번 주","연구 대상"],28)
+    dr.rectangle(((W-tw)/2-8,612+42,(W+tw)/2+8,612+80),fill=GHL[g]); center(dr,612,d["nick"],f,INK)
+    y=para(dr,(130,722),d["one"],font("Regular",40),W-260,SUB,align="center",gap=1.5)
+    right(dr,W-128,H-292,"넘겨서 연구 결과 보기  →",font("ExtraBold",36),INK)
+    # 낙서 캐릭터를 크게 (2026-11-15 운영자 '유형 연구 캐릭터는 더 커도 돼'): 왼쪽 아래에 서서 표지 테두리를 살짝 밟고 있음
+    foot=H-150; ch=min(430,foot-(y+4)); char(im,t,86,foot-ch,ch*600/680)   # 발끝이 표지 테두리 밖으로 살짝
+    tape(im,W/2+[-140,0,150][no%3],172,"이번 주 연구 대상",30,[-3,2,-1.5][no%3],GHL[g])   # 표지 위 테두리 마스킹 테이프 (2026-11-15, 그룹 색·자리는 호수마다)
     out.append(im)
     def listpage(head2,items,no,quote=False):
         im,dr=frame(W,H,SITE["name"],head,f"— {no} —")

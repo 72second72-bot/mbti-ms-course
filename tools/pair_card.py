@@ -69,7 +69,7 @@ def tape(im, text, x, y, color, angle=-3):
 
 def nametag(im, text, nick, x, y, color, angle):
     f, fs = font("ExtraBold", 84), font("Bold", 26); d0 = ImageDraw.Draw(im)
-    w = int(max(d0.textlength(text, font=f), d0.textlength(nick, font=fs))) + 56
+    w = int(max(d0.textlength(text, font=f), d0.textlength(nick, font=fs))) + 56 + 92   # 오른쪽에 낙서 캐릭터 얼굴 자리 (2026-11-14)
     t = Image.new("RGBA", (w + 12, 172), (0, 0, 0, 0)); td = ImageDraw.Draw(t)
     td.rounded_rectangle((8, 8, w + 8, 168), radius=14, fill=INK)                    # 그림자
     td.rounded_rectangle((0, 0, w, 160), radius=14, fill=(255, 254, 249), outline=INK, width=4)
@@ -77,6 +77,8 @@ def nametag(im, text, nick, x, y, color, angle):
     td.line((0, 40, w, 40), fill=INK, width=3)
     td.text((26, 7), "HELLO, MY TYPE IS", font=font("ExtraBold", 18), fill=INK)
     td.text((26, 44), text, font=f, fill=INK); td.text((28, 128), nick, font=fs, fill=SUB)
+    if text in TYPES:
+        fc = Image.open(os.path.join(ROOT, "img", "char", "face", f"{text}.webp")).convert("RGBA").resize((96, 96), Image.LANCZOS); t.paste(fc, (w - 104, 52), fc)
     t = t.rotate(angle, expand=True, resample=Image.BICUBIC); im.paste(t, (int(x), int(y)), t)
     return t.width
 

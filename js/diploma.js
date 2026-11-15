@@ -1,7 +1,7 @@
 // ===== 연구실: 학위 수여식 (2026-10-15) — 이름·유형으로 'MBTI 석사 학위증' 이미지(1080×1350) =====
 import {TYPES,group,data,esc,myType,SITE,log,toast} from "/js/common.js";
 import {saveBlob,charImg} from "/js/card.js";
-import {drawSeal} from "/js/stamp.js";
+import {drawTape} from "/js/stamp.js";
 const T=await data("types"), P=await data("types_plus"), $=s=>document.querySelector(s), AX=[["E","I"],["S","N"],["T","F"],["J","P"]];
 const C={paper:"#F6F3EA",card:"#FFFEF9",ink:"#191917",sub:"#625D51",line:"#DCD6C6",stamp:"#C8382B"};
 const HL={NT:"#D3C2FF",NF:"#A6E8CC",SJ:"#AFD6FF",SP:"#FFCB94"};
@@ -36,8 +36,8 @@ async function draw(name,t){
   x.fillStyle=HL[group(t)]; [[84,84],[W-84,84],[84,H-84],[W-84,H-84]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,18,0,7);x.fill();x.stroke();});
   x.textAlign="center"; x.fillStyle=C.sub; x.font=F(700,30); x.fillText(`제 ${new Date().getFullYear()}-${t}-${String(1000+([...name+t].reduce((s,c)=>s+c.charCodeAt(0),0)%9000)).padStart(4,"0")} 호`,W/2,180);
   x.fillStyle=C.ink; x.font=F(900,104); x.fillText("학 위 증",W/2,320);
-  x.font=F(700,30); x.fillStyle=C.sub; x.fillText("Master of Personality",W/2,372);
-  x.fillStyle=C.ink; x.fillRect(W/2-180,410,360,3);
+  x.font=F(700,30); x.fillStyle=C.sub; x.fillText("Master of Personality",W/2,392);
+  x.fillStyle=C.ink; x.fillRect(W/2-180,418,360,3);
   // 성명·전공 (왼쪽) + 능력치 그래프 (오른쪽)
   const hl=HL[group(t)];
   x.textAlign="left"; x.font=F(700,32); x.fillStyle=C.sub; x.fillText("성 명",160,490); x.fillText("전 공",160,560);
@@ -59,8 +59,9 @@ async function draw(name,t){
   x.font=F(800,38); x.fillStyle=C.ink; wrap(x,thesis(t),W-260).forEach((l,i)=>x.fillText(l,W/2,990+i*50));
   const d=new Date(); x.font=F(700,34); x.fillStyle=C.ink; x.fillText(`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,W/2,1120);
   x.font=F(900,44); x.fillText("MBTI 석사과정 원장",W/2-40,1186);
-  // 도장
-  drawSeal(x,W/2+178,1168,138,"석사<br>인증",{rot:-.1,seed:[...name+t].reduce((s,c)=>s+c.charCodeAt(0),0)});   // 원장 이름 끝에 찍는 사각 직인 (2026-11-13)
+  // 마스킹 테이프 (2026-11-15 운영자 '테이프로, 똑같지 않게'): 학위증을 벽에 붙인 듯 위 두 모서리에 비스듬히, 오른쪽 테이프에 '석사 인증'
+  drawTape(x,118,96,"",{size:30,seed:name+t+"l",color:HL[group(t)],rot:-.7});
+  drawTape(x,W-150,104,"석사 인증",{size:34,seed:name+t,color:"y",rot:.62});
   const ch=await charImg(t); if(ch) x.drawImage(ch,112,1032,186,211);   // 왼쪽 아래 낙서 캐릭터 (도장과 짝, 2026-11-13)
   x.font=F(700,24); x.fillStyle=C.sub; x.fillText(`${SITE.url.replace("https://","")} · @${SITE.insta}`,W/2,H-100);
   return new Promise(r=>cv.toBlob(r,"image/png"));

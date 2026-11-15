@@ -53,7 +53,7 @@ function end(){
   const [_,title,desc]=RANK.find(r=>right>=r[0]);
   log("game",{game:"guess",score:right,result:title});
   app.innerHTML=`<div class="breaktime hl-b">${bub("diploma","b")}<div class="eyebrow" style="margin-top:12px">학위 판정 · ${N}문제 중 ${right}개 정답${near?` · 한 글자 차이 ${near}개`:""}</div>
-    <h2 style="border:0;margin:8px 0"><mark class="c hl-b">${title}</mark></h2><p class="muted">${desc}</p>${right>=8?'<div class="stamp">학위<br>수여</div>':""}
+    ${right>=8?'<span class="stamp" data-c="y">학위 수여</span>':""}<h2 style="border:0;margin:8px 0"><mark class="c hl-b">${title}</mark></h2><p class="muted">${desc}</p>
     <div class="share"><button class="btn sm" id="s1">친구에게 도전장</button><button class="btn sm ghost" id="re">다시 하기</button><a class="btn sm ghost" href="/games.html">다른 게임</a></div></div>`;
   document.getElementById("re").onclick=start;
   document.getElementById("s1").onclick=()=>share("MBTI 상황 퀴즈",`MBTI 상황 퀴즈 ${N}문제 중 ${right}개! ${title} 판정 ㅋㅋ 너도 해 봐 👉`,`${SITE.url}/guess.html`);

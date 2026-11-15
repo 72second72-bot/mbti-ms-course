@@ -124,6 +124,7 @@ def group_slide(tp, g, no, page, total):
         if i: dr.line((60, top, W - 60, top), fill=LINE, width=2)
         f = font("ExtraBold", 38); dr.rectangle((60, top + 24, 60 + 150, top + 78), fill=GHL[g], outline=INK, width=3)
         dr.text((135 - dr.textlength(t, font=f) / 2, top + 28), t, font=f, fill=INK)
+        char(im, t, 99, top + 84, 72, face=True)
         x = 236; mw = W - x - 60; lw = int(max(dr.textlength(l, font=font("ExtraBold", 25)) for l in LAB(tp))) + 22
         dr.text((x, top + 22), LAB(tp)[0], font=font("ExtraBold", 25), fill=SUB)
         yy = rich(dr, x + lw, top + 16, leak, 32, mw - lw, col=INK, gap=1.34, base="Bold")
@@ -152,7 +153,6 @@ def end(tp, no, total):
     dr.text((96, y + 96), "친구 유형도 궁금하면 공유하기", font=font("ExtraBold", 40), fill=INK)
     dr.text((96, y + 158), "내 유형은 어디였는지 댓글로", font=font("ExtraBold", 40), fill=INK)
     rich(dr, 60, y + 300, e["cta"], 34, W - 120, col=WHITE, bcol=WHITE, gap=1.4, base="Bold")
-    stamp(im, W - 170, H - 260, 86, ["연구진", "공인"], 32)
     return im
 
 def build(tp, no):

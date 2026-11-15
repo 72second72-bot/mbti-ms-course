@@ -29,7 +29,7 @@ function end(){
   const [_,title,desc]=RANK.find(r=>score>=r[0]);
   log("game",{game:"speed",score,result:title});
   app.innerHTML=`<div class="breaktime hl-o">${bub("spark","o")}<div class="eyebrow" style="margin-top:12px">${N}문제 중 ${right}개 · ${score}점</div>
-    <h2 style="border:0;margin:8px 0"><mark class="c hl-o">${title}</mark></h2><p class="muted">${desc}</p>${score>=1000?'<div class="stamp">감별<br>인증</div>':""}
+    ${score>=1000?'<span class="stamp" data-c="m">감별 인증</span>':""}<h2 style="border:0;margin:8px 0"><mark class="c hl-o">${title}</mark></h2><p class="muted">${desc}</p>
     <div class="share"><button class="btn sm" id="s1">친구에게 도전장</button><button class="btn sm ghost" id="re">다시 하기</button><a class="btn sm ghost" href="/games.html">다른 게임</a></div></div>`;
   document.getElementById("re").onclick=start;
   document.getElementById("s1").onclick=()=>share("MBTI 스피드 감별",`MBTI 스피드 감별 ${score}점! ${title} 등급 ㅋㅋ 너는 몇 점? 👉`,`${SITE.url}/speed.html`);

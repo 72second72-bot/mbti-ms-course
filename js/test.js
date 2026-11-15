@@ -18,7 +18,6 @@ let started=ans.some(a=>a);
 
 function intro(){
   app.innerHTML=`<div class="exam-cover">
-    <div class="stamp">응시<br>가능</div>
     <div class="eyebrow">${ic("cap")} MBTI 석사과정 ${quick?"빠른 검사":"입학 자격시험"}</div>
     <h1 style="margin:8px 0 14px"><mark class="c hl-y">${quick?"20":"60"}문항</mark>, ${quick?"약 3분":"약 7분"}</h1>
     <table class="tbl exam-info">
@@ -91,7 +90,7 @@ function finish(){
   log("test",{type,pct,quick});   // 서버에는 이름 없이 유형·비율만
   const rec=addHistory({id:Date.now().toString(36),at:new Date().toISOString(),nick:getNick()||"익명의 연구생",type,pct,quick});   // 이 기기에만 저장
   try{sessionStorage.removeItem(KEY);}catch(e){}
-  app.innerHTML=`<div class="breaktime hl-p"><div class="stamp">채점 중</div><h2 style="border:0;margin:18px 0 6px">답안지 제출 완료</h2><p class="muted">교수님이 채점하고 계세요…</p></div>`;
+  app.innerHTML=`<div class="breaktime hl-p"><h2 style="border:0;margin:6px 0 6px">답안지 제출 완료</h2><p class="muted">교수님이 채점하고 계세요…</p></div>`;
   try{sessionStorage.setItem("mbti_reveal",rec.id);}catch(e){}   // 결과 페이지에서 발표 연출 한 번
   setTimeout(()=>location.href=`/types/${type}.html#p=${pct.join("-")}&r=${rec.id}`,900);
 }

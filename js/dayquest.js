@@ -19,7 +19,7 @@ function draw(){
 function end(){
   const type=AXES.map(([a,b])=>(cnt[a]||0)>=(cnt[b]||0)?a:b).join(""), r=D.results[type], g=group(type);
   log("game",{game:"dayquest",type,result:r.title});
-  app.innerHTML=`<div class="cover g-${g}" style="margin-top:20px"><div class="stamp">생존<br>완료</div>
+  app.innerHTML=`<div class="cover g-${g}" style="margin-top:20px"><span class="stamp" data-c="${{NT:"v",NF:"m",SJ:"b",SP:"o"}[g]}">생존 완료</span>
     <div class="eyebrow">오늘의 생존 결과</div><div class="gbar"></div>
     <div class="ty">${type}</div><div class="nk"><mark class="c">${esc(r.title)}</mark></div>
     <p class="one">${esc(r.text)}</p>

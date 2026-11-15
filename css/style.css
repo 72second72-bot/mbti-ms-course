@@ -114,7 +114,6 @@ ol.refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:var
 .cover .nk{font-size:22px;font-weight:800;margin-top:10px}
 .cover .one{color:var(--sub);margin:8px auto 0;max-width:26em}
 .cover .meta{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub)}
-.cover .stamp{position:absolute;right:-8px;top:-22px;width:74px;height:74px;font-size:14.5px;background:var(--paper)}
 .cover .gbar{display:inline-block;width:40px;height:5px;background:var(--g);margin-bottom:18px}
 .bars{display:grid;gap:14px}
 .bar .lbl{display:flex;justify-content:space-between;font-weight:700;font-size:14.5px;font-variant-numeric:tabular-nums}
@@ -231,7 +230,6 @@ h2 .n{display:inline-block;min-width:1.5em;padding:0 .3em;margin-right:6px;text-
 
 /* 검사 = 시험지 */
 .exam-cover{position:relative;margin:26px 0;background:var(--paper);border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;border-radius:2px;padding:26px 22px}
-.exam-cover .stamp{position:absolute;right:-6px;top:-20px;width:70px;height:70px;font-size:14px;background:var(--paper)}
 .exam-info th{width:84px;white-space:nowrap}
 .exam-head{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
 .exam-head .num{color:var(--sub)} .exam-head .num b{color:var(--ink);font-size:18px}
@@ -265,7 +263,6 @@ u.ul{text-decoration:none;background:linear-gradient(transparent 62%,var(--hl,va
 .opt2 b{font-size:34px;line-height:1.1} .opt2 span{font-size:14px;color:var(--sub);font-weight:700}
 @media (hover:hover){.opt2:hover{background:var(--hl)}}
 .opt2.right{background:var(--hl-m);box-shadow:inset 0 0 0 3px var(--ok)} .opt2.wrong{background:var(--hl-p);opacity:.75}
-.breaktime .stamp{margin:10px auto}
 .thesis{margin:18px auto 0;max-width:30em;padding:12px 14px;border:1.5px dashed var(--ink);border-radius:6px;background:var(--bg);font-size:14.5px;color:var(--sub)}
 .thesis b{color:var(--ink);font-size:16.5px}
 .opt .chip{border:1.5px solid var(--ink)}
@@ -579,7 +576,7 @@ h2[id]{scroll-margin-top:70px}
 .lablink{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:14px 0 4px;padding:10px 14px;border:1.5px dashed var(--ink);text-decoration:none;color:var(--ink)}
 .lablink span{font-size:12px;font-weight:800;background:var(--hl-y);color:#191917;padding:0 6px}
 .lablink small{color:var(--sub);font-size:13.5px}
-.stamp[hidden]{display:none}   /* 검사 결과가 아닐 때 "심사 통과" 도장이 보이던 것 (2026-10-20) */
+.stamp[hidden]{display:none!important}   /* 검사 결과가 아닐 때 "심사 통과" 도장이 보이던 것 (2026-10-20) */
 /* 글 속 링크: 파란 밑줄 대신 잉크 + 형광펜 밑줄 (2026-10-20 운영자 의견 '파란 밑줄은 촌스러움') */
 a:not([class]){color:var(--ink);font-weight:700;text-decoration:none;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--hl-y) 75%,transparent) 60%);transition:background .15s}
 a:not([class]):hover{background:linear-gradient(transparent 35%,var(--hl-y) 35%)}
@@ -623,15 +620,14 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 .rv-in{position:relative;width:min(92vw,520px);text-align:center;padding:40px 20px 30px;border:3px solid var(--ink);background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
 .rv-eye{font-size:14px;font-weight:700;color:var(--sub);letter-spacing:.02em}
 .rv-ty{display:flex;justify-content:center;gap:6px;margin:18px 0 6px}
-.rv-ty span{position:relative;font-size:clamp(56px,16vw,96px);font-weight:900;line-height:1;opacity:0;transform:translateY(16px);animation:rvUp .35s cubic-bezier(.2,1.4,.4,1) var(--d) forwards}
-.rv-ty span::after{content:"";position:absolute;left:-4px;right:-4px;bottom:6%;height:34%;background:var(--h);z-index:-1;transform:scaleX(0);transform-origin:left;animation:rvHl .3s ease calc(var(--d) + .15s) forwards}
+.rv-ty .rv-l{position:relative;font-size:clamp(56px,16vw,96px);font-weight:900;line-height:1;opacity:0;transform:translateY(16px);animation:rvUp .35s cubic-bezier(.2,1.4,.4,1) var(--d) forwards}
+.rv-ty .rv-l::after{content:"";position:absolute;left:-4px;right:-4px;bottom:6%;height:34%;background:var(--h);z-index:-1;transform:scaleX(0);transform-origin:left;animation:rvHl .3s ease calc(var(--d) + .15s) forwards}
 .rv-nk{font-weight:800;font-size:20px;opacity:0;animation:rvFade .4s ease var(--d) forwards}
 .rv-bars{display:grid;gap:8px;margin:18px auto 6px;max-width:340px}
 .rv-bar{display:grid;grid-template-columns:22px 1fr 42px;align-items:center;gap:8px;font-weight:900}
 .rv-bar small{font-weight:800;font-size:13px;text-align:right}
 .rv-tr{height:12px;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--paper)}
 .rv-tr i{display:block;height:100%;width:0;border-right:1.5px solid var(--ink);animation:rvBar .55s ease-out var(--d) forwards}
-.rv-stamp{position:absolute;right:-18px;top:-46px;width:92px;height:92px;border:4px solid var(--stamp);border-radius:50%;color:var(--stamp);background:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;line-height:1.15;opacity:0;transform:scale(2.4) rotate(-30deg);animation:rvStamp .32s cubic-bezier(.3,1.6,.5,1) var(--d) forwards}
 .rv-skip{margin-top:16px;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 16px;cursor:pointer}
 .rv-cf{position:absolute;top:-20px;left:var(--x);width:10px;height:16px;background:var(--c);border:1px solid var(--ink);opacity:0;animation:rvFall 1.6s ease-in var(--d) forwards}
 @keyframes rvIn{from{opacity:0}to{opacity:1}}
@@ -664,7 +660,7 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 .trend .tp{stroke:var(--ink);stroke-width:1.2}
 .tleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:13px;font-weight:800}
 .tleg i{display:inline-block;width:14px;height:10px;border:1.5px solid var(--ink);margin-right:5px;vertical-align:0}
-.rv-ty span{z-index:0}
+.rv-ty .rv-l{z-index:0}
 /* ===== 상단 메뉴 정리 (2026-11-11): 큰 메뉴 5개 + 아래 줄 작은 탭 ===== */
 .menu a{display:inline-flex;align-items:center;gap:5px}
 .menu a .ic{width:16px;height:16px;opacity:.75}
@@ -723,7 +719,6 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 .sj-sync>b{display:block;font-size:54px;font-weight:900;line-height:1.05}
 .sj-bar{height:12px;border:1.5px solid var(--ink);border-radius:2px;margin:6px 0 8px;background:var(--paper)}.sj-bar i{display:block;height:100%;background:var(--hl-y)}
 .sj-sync p{margin:0;font-weight:800}
-.sj-cover .stamp{position:absolute;right:-8px;top:-22px;width:74px;height:74px;font-size:14.5px;background:var(--paper)}
 .sj-tbl td{vertical-align:middle}.sj-tbl .sj-c{font-size:20px;font-weight:900;text-align:center;width:60px}
 .sj-tbl th:nth-child(2),.sj-tbl th:nth-child(3){text-align:center}
 .sj-next{margin-top:24px}
@@ -786,7 +781,6 @@ body[data-sec=jnl] .ncard{border-left:6px solid var(--sec-d)}
 .tk-go b{font-size:17px}.tk-go small{font-size:12.5px;opacity:.8}
 .tk-go.q{background:var(--hl-y);color:#191917}
 .tk-go:hover{transform:translate(-1px,-2px)}
-.tk-st{position:absolute;right:10px;top:-2px;width:58px;height:58px;font-size:12.5px;background:var(--paper)}
 /* 16유형 주기율표 */
 .ptable{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:14px;box-shadow:5px 5px 0 var(--ink)}
 .pt-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
@@ -833,7 +827,6 @@ body[data-sec=jnl] .ncard{border-left:6px solid var(--sec-d)}
 @media (max-width:860px){.home .h-hero{grid-template-columns:1fr;gap:22px;padding-top:22px}.board .bd-notes,.bldgs{grid-template-columns:1fr}.note-pin{min-height:0}.ticket{max-width:none}}
 @media (max-width:420px){.pt-el{min-height:66px;padding:5px}.pt-el b{font-size:15px}.pt-el small{display:none}.pt-row{grid-template-columns:22px repeat(4,1fr);gap:5px}}
 .home .bd-h{border:0;padding:0}
-.tk-st{top:6px;right:8px;width:52px;height:52px;font-size:11.5px}
 .tk-h{padding-right:70px}
 .pt-el{min-height:86px}
 .pt-el small{font-size:10px;-webkit-line-clamp:2;word-break:keep-all}
@@ -879,7 +872,6 @@ body[data-sec=jnl] .ncard{border-left:6px solid var(--sec-d)}
 .id-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 16px 12px}
 .id-bar{width:170px;height:28px;fill:var(--ink)}
 .id-foot span{font-size:11px;color:var(--sub)}
-.id-st{position:absolute;right:14px;top:44px;width:62px;height:62px;font-size:13px;background:transparent}
 .daychart{width:100%;height:auto;display:block}
 .dc-g{stroke:var(--line);stroke-width:1}
 .dc-t,.dc-y{font-size:11px;fill:var(--sub);font-weight:700;text-anchor:middle}.dc-y{text-anchor:start}
@@ -991,12 +983,6 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
   :root:not([data-theme="light"]) img[src*="/img/char/"]:not([src*="/face/"]):not(.id-photo img){filter:var(--sticker)}
   :root:not([data-theme="light"]) .tile img.face,:root:not([data-theme="light"]) .tile .tf,:root:not([data-theme="light"]) .gface{background:var(--hl);border-radius:50%}
 }
-/* 도장 = 사각 직인 (js/stamp.js, 2026-11-13). 예전 동그라미 테두리·배경은 끄고 SVG로. 바뀌기 전 글자는 숨김(깜빡임 방지) */
-.stamp:not(.sv){visibility:hidden}
-.stamp.sv{border:0!important;border-radius:0;background:none!important;transform:none;opacity:1;color:var(--stamp);padding:0}
-.stamp.sv svg{display:block;width:100%;height:100%;overflow:visible}
-.rv-stamp{border:0;background:none;width:96px;height:96px;right:-4px}
-.rv-stamp svg{width:100%;height:100%;display:block;overflow:visible}
 :root[data-theme="dark"] .pt-el{background:var(--hl)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pt-el{background:var(--hl)}}
 /* 블로그 버튼 (2026-11-13 운영자 '인스타 버튼 옆에 블로그로 바로') */
@@ -1032,3 +1018,31 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 /* 주기율표 기질 이름표: 사파리는 세로쓰기 칸을 옆 칸 높이만큼 늘리지 않아 짧아짐(2026-11-14 운영자) → 겉 상자는 가로쓰기로 늘리고 글자만 세로쓰기 */
 .pt-g{writing-mode:horizontal-tb;align-self:stretch;display:flex;align-items:center;justify-content:center}
 .pt-g>span{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.1em}
+.idcard{overflow:visible}.id-top{border-radius:8.5px 8.5px 0 0}   /* 재학 인증 스티커가 카드 아래 테두리에 걸쳐 붙게 */
+/* 도장 = 마스킹 테이프 (js/stamp.js, 2026-11-15 운영자 '테이프로 가되 똑같지 않게, 세로 간격은 줄이는 쪽으로'): 상자 테두리에 걸쳐 붙여 공간을 더 쓰지 않음.
+   색(--tc)·끝 모양(e-)·무늬(p-)·기울기(--tr)·자리(s-l/c/r)·밀림(--tx)은 js가 씨앗마다 정함. 바뀌기 전 글자는 숨김 */
+.stamp:not(.sv){visibility:hidden}
+.stamp.sv{width:auto!important;height:auto!important;border:0!important;border-radius:0;background:none!important;opacity:1;padding:0;margin:0;letter-spacing:0;line-height:1;z-index:3}
+.stamp.tape{position:absolute;display:block;top:-13px;bottom:auto;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.18));transform:translateX(calc(var(--cx,0px) + var(--tx,0px))) rotate(var(--tr,4deg));pointer-events:none}
+.stamp.tape.s-l{left:26px;right:auto}.stamp.tape.s-r{right:26px;left:auto}.stamp.tape.s-c{left:50%;right:auto;--cx:-50%}
+.tp{display:block;position:relative;background-color:var(--tc,#FFE45A);opacity:.92;color:#191917;font-weight:900;font-size:13px;letter-spacing:.03em;line-height:1;padding:7px 16px 6px;white-space:nowrap}
+.tp.e-zig{clip-path:polygon(0 0,100% 0,96% 17%,100% 33%,96% 50%,100% 67%,96% 83%,100% 100%,0 100%,4% 83%,0 67%,4% 50%,0 33%,4% 17%)}
+.tp.e-tear{clip-path:polygon(0 0,100% 0,97% 12%,99% 25%,95% 38%,98% 52%,96% 66%,99% 80%,96% 100%,4% 100%,0 0)}
+.tp.e-cut{clip-path:polygon(3% 0,100% 0,96% 100%,0 100%)}
+.tp.e-wave{clip-path:polygon(0 0,100% 0,98% 10%,96.5% 25%,96% 40%,97% 55%,98.5% 70%,99% 85%,98% 100%,2% 100%,1% 85%,1.5% 70%,3% 55%,4% 40%,3.5% 25%,2% 10%)}
+.tp.p-stripe{background-image:repeating-linear-gradient(-55deg,rgba(255,255,255,.4) 0 4px,transparent 4px 10px)}
+.tp.p-dot{background-image:radial-gradient(rgba(255,255,255,.55) 1.3px,transparent 1.6px);background-size:8px 8px}
+.tp.p-grid{background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:7px 7px}
+/* 자리별: 상자 위 테두리에 걸침 (표지는 바깥 줄까지) */
+.cover>.stamp.tape,.sj-cover>.stamp.tape{top:-17px}
+.breaktime{position:relative}
+.vs-ch{position:relative}
+.vs-ch>.stamp.tape{top:auto;bottom:18%;left:50%;right:auto;--cx:-50%}   /* 궁합: 두 캐릭터를 테이프로 붙여 놓은 듯 */
+.vs-ch>.stamp.tape .tp{font-size:14px;padding:8px 18px 7px}
+.rv-in>.stamp.tape{top:-16px;animation:tpSlap .3s cubic-bezier(.3,1.5,.5,1) 2.4s both}
+.rv-in>.stamp.tape .tp{font-size:15px;padding:8px 18px 7px}
+@keyframes tpSlap{from{opacity:0;transform:translateX(calc(var(--cx,0px) + var(--tx,0px))) rotate(calc(var(--tr,4deg) * 3)) scale(1.6)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rv-in>.stamp.tape{animation:none}}
+.tk-wrap{position:relative;max-width:440px}.home .tk-wrap{margin-top:auto}.home .tk-wrap .ticket{margin-top:0}   /* 수험표 겉에 테이프 (수험표는 overflow:hidden이라) */
+.tk-st.stamp.tape{right:22px;left:auto;top:-13px}
+@media (max-width:860px){.tk-wrap{max-width:none}}

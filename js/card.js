@@ -1,7 +1,7 @@
 // ===== 결과 이미지 만들기 (캔버스) + 공유 박스 =====
 // 논문 종이 스타일 카드: 게시물용 1080×1350 / 스토리용 1080×1920
 import {SITE,share,copy,toast,bub,log} from "/js/common.js";
-import {drawRubber} from "/js/stamp.js";
+import {drawTape} from "/js/stamp.js";
 const C={paper:"#F6F3EA",card:"#FFFEF9",ink:"#191917",sub:"#625D51",line:"#DCD6C6",mark:"#FFE45A",stamp:"#C8382B"};
 const F=(w,s)=>`${w} ${s}px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif`;
 
@@ -47,7 +47,10 @@ export async function drawCard(d,story=false){
       x.beginPath(); x.moveTo(p>=50?x0+w:x0,y+16); x.lineTo(p>=50?x0+w:x0,y+36); x.stroke(); y+=78;
     });
   }
-  if(d.stamp) drawRubber(x,W-196,by+(d.big.length>6?96:120),236,d.stamp.join(" "),{rot:-.13,seed:[...d.big].reduce((s,c)=>s+c.charCodeAt(0),0)});   // 고무 도장 (2026-11-13)
+  if(d.stamp){   // 표지 위 테두리에 마스킹 테이프 (2026-11-15 운영자 '테이프로, 똑같지 않게'): 자리·끝 모양·무늬·기울기는 큰 글자마다 다름. 캐릭터가 왼쪽 위에 있으면 왼쪽은 피함
+    const sd=d.big+(d.nick||""), k=[...sd].reduce((a,c)=>a+c.charCodeAt(0),0)%(d.char?2:3);
+    drawTape(x,[bx+bw-190,W/2+120,bx+230][k],by+2,d.stamp.join(" "),{size:36,seed:sd,color:d.hl});
+  }
   // 아래
   const fy=by+bh+50;
   x.textAlign="left"; x.fillStyle=C.ink; x.font=F(800,40); x.fillText(d.foot||"너도 심사받아 볼래?",60,fy+20);
