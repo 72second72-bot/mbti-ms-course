@@ -1046,3 +1046,9 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 .tk-wrap{position:relative;max-width:440px}.home .tk-wrap{margin-top:auto}.home .tk-wrap .ticket{margin-top:0}   /* 수험표 겉에 테이프 (수험표는 overflow:hidden이라) */
 .tk-st.stamp.tape{right:22px;left:auto;top:-13px}
 @media (max-width:860px){.tk-wrap{max-width:none}}
+/* 궁합 '다툼 TOP3·하면 좋은 말'도 위 네 칸과 같은 아이콘 카드로 한 격자에 (2026-11-15 운영자 '같은 위계인데 왜 고정형?') */
+.icard .ilist{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.icard .ilist li{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-weight:700;font-size:15px;line-height:1.4}
+.icard ol.top3.ilist li{grid-template-columns:24px 1fr;padding:5px 10px 5px 6px}
+.icard ol.top3.ilist li::before{width:24px;height:24px;font-size:13px}
+.icard .says li::before{content:"O ";color:var(--ok);font-weight:900}.icard .nots li::before{content:"X ";color:var(--bad);font-weight:900}

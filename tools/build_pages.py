@@ -51,7 +51,8 @@ def sections(t):
     out.append(h2("friend")+f'<p>{md(d["friend"])}</p>'+lablink("group","우리 모임 연구","친구들 유형을 넣으면 팀 이름·역할·제일 잘 맞는 짝이 나와요")+lablink("saju","MBTI × 사주",f"생년월일만 넣으면 {t}와 내 사주의 운명 싱크로율이 나와요"))
     F=x["life"]
     out.append(h2("life")+f'<div class="cards4">{icard("diploma","y","돈 쓰는 스타일",F["money"])}{icard("book","b","공부 스타일",F["study"])}{icard("phone","p","SNS·카톡 스타일",F["sns"])}{icard("calendar","m","여행 스타일",F["travel"])}</div>')
-    out.append(h2("say")+f'<div class="saybox"><div class="card yes"><p class="caption" style="margin:0">{t}에게 하면 좋은 말</p><ul>{lis("“"+y+"”" for y in x["dos"])}</ul></div><div class="card no"><p class="caption" style="margin:0">피하면 좋은 말</p><ul>{lis("“"+y+"”" for y in x["donts"])}</ul></div></div>')
+    bubi=lambda ic,c:f'<span class="bub hl-{c}"><i class="ic" style="--i:url(/img/i/{ic}.svg)"></i></span>'
+    out.append(h2("say")+f'<div class="cards4"><div class="icard hl-m"><div class="h">{bubi("quote","m")}{t}에게 하면 좋은 말</div><ul class="says ilist">{lis("“"+y+"”" for y in x["dos"])}</ul></div><div class="icard hl-p"><div class="h">{bubi("chat","p")}피하면 좋은 말</div><ul class="nots ilist">{lis("“"+y+"”" for y in x["donts"])}</ul></div></div>')   # 위 카드들과 같은 아이콘 카드 (2026-11-15)
     out.append(h2("hidden")+f'<div class="icard hl-{hc}"><div class="h"><span class="bub hl-{hc}"><i class="ic" style="--i:url(/img/i/spark.svg)"></i></span>알고 보면 반전</div><p>{md(x["hidden"])}</p></div>')
     out.append(h2("day")+type_viz.day_chart(t,x["day"]))
     out.append(h2("stress")+f'<p>{md(d["stress"])}</p>')
