@@ -1023,15 +1023,15 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 .stamp:not(.sv){visibility:hidden}
 .stamp.sv{width:auto!important;height:auto!important;border:0!important;border-radius:0;background:none!important;transform:none;opacity:1;padding:0;letter-spacing:0;line-height:1;z-index:2;color:var(--stamp)}
 .stamp.pen{position:absolute!important;inset:0!important;margin:0!important;display:block;pointer-events:none;font-size:16px;font-weight:900}
-.pen-o{position:absolute;overflow:visible;transform:rotate(-2.5deg)}
-.pen-o path{fill:none;stroke:var(--stamp);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:penDraw .55s cubic-bezier(.5,.1,.3,1) var(--pd,.25s) forwards}
-.pen-n{position:absolute;left:calc(100% + var(--px,12px) - 2px);bottom:calc(100% - 1.4em);color:var(--stamp);font-size:1em;font-weight:900;line-height:1.08;text-align:left;white-space:nowrap;transform:rotate(-9deg);transform-origin:left bottom;opacity:0;animation:penNote .25s ease var(--pn,.75s) forwards}
+.pen-o{position:absolute;overflow:visible}
+.pen-o path{fill:none;stroke:var(--stamp);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;animation:penDraw .024s linear calc(var(--pd,.25s) + var(--i,0) * .024s) both}   /* 조각마다 차례로 (굵기는 조각마다 다름) */
+.pen-n{position:absolute;left:calc(100% + var(--nx,12px));bottom:var(--ny,calc(100% - 1.2em));color:var(--stamp);font-size:1em;font-weight:900;line-height:1.08;text-align:left;white-space:nowrap;transform:rotate(var(--nr,-9deg));transform-origin:left bottom;opacity:0;animation:penNote .25s ease var(--pn,.95s) forwards}
 .pen-ck{display:inline-block;width:1.05em;height:.85em;margin-left:2px;vertical-align:-.04em}
 .pen-ck path{fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
-@keyframes penDraw{to{stroke-dashoffset:0}}
-@keyframes penNote{from{opacity:0;transform:rotate(-9deg) scale(.5)}to{opacity:1;transform:rotate(-9deg)}}
-@media (prefers-reduced-motion:reduce){.pen-o path{animation:none;stroke-dashoffset:0}.pen-n{animation:none;opacity:1}}
-@media print{.pen-o path{animation:none;stroke-dashoffset:0}.pen-n{animation:none;opacity:1}}
+@keyframes penDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes penNote{from{opacity:0;transform:rotate(var(--nr,-9deg)) scale(.5)}to{opacity:1;transform:rotate(var(--nr,-9deg))}}
+@media (prefers-reduced-motion:reduce){.pen-o path{animation:none}.pen-n{animation:none;opacity:1}}
+@media print{.pen-o path{animation:none}.pen-n{animation:none;opacity:1}}
 .stamp.tape{position:absolute;display:block;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.18))}
 .tp{display:block;background:rgba(255,228,90,.85);color:#191917;font-weight:900;font-size:13px;letter-spacing:.03em;line-height:1;padding:7px 15px 6px;white-space:nowrap;transform:rotate(4deg);
   clip-path:polygon(0 0,100% 0,96% 17%,100% 33%,96% 50%,100% 67%,96% 83%,100% 100%,0 100%,4% 83%,0 67%,4% 50%,0 33%,4% 17%)}

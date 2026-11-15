@@ -1,7 +1,7 @@
 // ===== 결과 이미지 만들기 (캔버스) + 공유 박스 =====
 // 논문 종이 스타일 카드: 게시물용 1080×1350 / 스토리용 1080×1920
 import {SITE,share,copy,toast,bub,log} from "/js/common.js";
-import {drawPen,drawTape} from "/js/stamp.js";
+import {drawPen,drawTape,penPad} from "/js/stamp.js";
 const C={paper:"#F6F3EA",card:"#FFFEF9",ink:"#191917",sub:"#625D51",line:"#DCD6C6",mark:"#FFE45A",stamp:"#C8382B"};
 const F=(w,s)=>`${w} ${s}px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif`;
 
@@ -32,7 +32,8 @@ export async function drawCard(d,story=false){
   // 결과 인증(심사 통과·찰떡 인증·혼합 판정)은 큰 글자를 빨간 펜으로 감쌈 — 캐릭터·글자보다 먼저 그려 겹치는 곳은 뒤로 (2026-11-15 운영자 '추천 조합')
   const pen=d.stamp&&/통과|인증|판정/.test(d.stamp.join(""));
   if(pen){ const bs=d.big.length>6?120:190; x.font=F(900,bs); const tw=x.measureText(d.big).width, base=by+(d.big.length>6?230:260);
-    drawPen(x,{x:W/2-tw/2,y:base-bs*.76,w:tw,h:bs*.8},d.stamp,{lw:8,size:44,maxX:bx+bw-24}); }
+    const pp=penPad(tw,bs*.8); pp[0]=Math.min(pp[0],bw/2-tw/2-(d.big.length>6?80:26));   // 긴 글자(궁합)는 상자 안에서만
+    drawPen(x,{x:W/2-tw/2,y:base-bs*.76,w:tw,h:bs*.8},d.stamp,{lw:8.5,size:44,pad:pp,maxX:bx+bw-24,seed:d.big+(d.nick||"")}); }
   const ch=await charImg(d.char); if(ch) x.drawImage(ch,bx+34,by+30,206,234);
   x.textAlign="center"; x.fillStyle=C.ink; x.font=F(900,d.big.length>6?120:190); x.fillText(d.big,W/2,by+(d.big.length>6?230:260));
   if(d.nick) marked(x,d.nick,W/2,by+300,62,d.hl);

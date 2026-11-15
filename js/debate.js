@@ -25,7 +25,7 @@ async function drawDebate({title,a,b,pick,label,hl},story){
     x.fillStyle=C.ink;x.beginPath();x.arc(bx+90,y+bh/2,46,0,7);x.fill();x.fillStyle="#fff";x.font=F(900,52);x.textAlign="center";x.fillText(k,bx+90,y+bh/2+18);
     x.fillStyle=C.ink;x.font=F(800,48);x.textAlign="left";const ls=wrap(x,txt,bw-220).slice(0,2);ls.forEach((l,i)=>x.fillText(l,bx+170,y+bh/2+16+(i-(ls.length-1)/2)*60));
     x.restore();
-    if(on) drawPen(x,{x:bx+44,y:y+bh/2-46,w:92,h:92},["내 선택"],{lw:7,size:38,noteDy:-30});};   // 고른 쪽 A/B를 빨간 펜으로 (2026-11-15)
+    if(on) drawPen(x,{x:bx+44,y:y+bh/2-46,w:92,h:92},["내 선택"],{lw:7.5,size:38,seed:txt});};   // 고른 쪽 A/B를 빨간 펜으로 (2026-11-15)
   const y1=top+240,y2=y1+330;box("A",a,y1);box("B",b,y2);
   x.fillStyle=C.card;x.strokeStyle=C.stamp;x.lineWidth=6;x.beginPath();x.arc(W/2,y1+270,58,0,7);x.fill();x.stroke();x.fillStyle=C.stamp;x.font=F(900,50);x.textAlign="center";x.fillText("VS",W/2,y1+288);
   // 저울: 고른 쪽으로 기울기

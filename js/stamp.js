@@ -11,19 +11,60 @@ export const RED = "#D2382B";
 const lines = t => String(t).split(/<br\s*\/?>|\n/i).map(s => s.replace(/<[^>]+>/g, "").trim()).filter(Boolean);
 export const stampText = t => lines(t).join(" ");
 
-// 손으로 그린 동그라미: 왼쪽 아래에서 시작해 한 바퀴 돌고 처음 자리를 살짝 지나 끝남. 글자 모서리가 안 잘리게 둥근 네모에 가깝게 (300×120 기준 점을 상자 크기에 맞춤)
-const LOOP = [[30, 78], [18, 40, 40, 10, 150, 8], [250, 6, 292, 22, 290, 62], [288, 104, 250, 118, 150, 116], [60, 114, 14, 108, 16, 66], [14, 42, 34, 18, 70, 14]];
-export function loopPath(w, h, ox = 0, oy = 0) {
-  const X = v => (ox + v / 300 * w).toFixed(1), Y = v => (oy + v / 120 * h).toFixed(1);
-  return LOOP.map((p, i) => i ? `C${X(p[0])},${Y(p[1])} ${X(p[2])},${Y(p[3])} ${X(p[4])},${Y(p[5])}` : `M${X(p[0])},${Y(p[1])}`).join(" ");
+// 손으로 그린 동그라미 (2026-11-15 운영자 '다 똑같이 생겨서 별로, 손으로 그린 다른 형태로'):
+// 씨앗 글자(대상 글자 + 메모)마다 시작점·도는 방향·기울기·찌그러짐·둥근 정도·끝이 지나가는 길이·가끔 두 바퀴가 달라짐.
+// 펜 압력: 시작은 또렷, 끝으로 갈수록 가늘게 빠짐. 돌려준 값 = 점 [x, y, 굵기] 목록 (W×H 상자 안, 가운데 기준)
+function rng(str) {
+  let h = 1779033703 ^ str.length;
+  for (const c of str) { h = Math.imul(h ^ c.charCodeAt(0), 3432918353); h = h << 13 | h >>> 19; }
+  return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+}
+export function penStroke(W, H, seed = "", lw = 4) {
+  const R = rng(String(seed)), u = (a, b) => a + (b - a) * R();
+  const dbl = R() < .25;                                   // 네 번에 한 번쯤은 두 바퀴 (강조)
+  const dir = R() < .5 ? 1 : -1, th0 = u(-2.9, -.25);       // 시작은 위쪽 어딘가
+  const turns = dbl ? u(1.5, 1.8) : u(1.08, 1.32);          // 처음 자리를 지나는 길이
+  const drift = dbl ? u(-.03, .07) : u(-.02, .08);         // 끝날수록 바깥(+)/안쪽(-)으로
+  const lead = u(-.05, .12);                               // 첫머리가 살짝 바깥/안쪽에서 들어옴
+  const asp = W / H, n = u(2, 2.35) + Math.min(.45, Math.max(0, asp - 2.2) * .12);   // 긴 글자일수록 덜 둥글게
+  const eggX = u(-.06, .06), eggY = u(-.05, .05), tilt = u(-.14, .12) * Math.min(1, 1.7 / asp);
+  const w1 = u(.012, .035), w2 = u(.006, .02), f1 = R() * 6.28, f2 = R() * 6.28, f3 = R() * 6.28;
+  const cx = W / 2 + u(-.02, .02) * W, cy = H / 2 + u(-.03, .015) * H, a = W / 2, b = H / 2;
+  const ct = Math.cos(tilt), st = Math.sin(tilt), N = Math.round(120 * turns), tail = u(.55, .8), out = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, th = th0 + dir * 2 * Math.PI * turns * t, c = Math.cos(th), sn = Math.sin(th);
+    let x = a * Math.sign(c) * Math.abs(c) ** (2 / n), y = b * Math.sign(sn) * Math.abs(sn) ** (2 / n);
+    const r = 1 + drift * t + lead * Math.max(0, 1 - t / .07) + w1 * Math.sin(2 * th + f1) + w2 * Math.sin(3 * th + f2);
+    x *= r * (x > 0 ? 1 + eggX : 1 - eggX); y *= r * (y > 0 ? 1 + eggY : 1 - eggY);
+    const p = Math.min(1, t / .04) ** .45 * (t > tail ? 1 - .78 * ((t - tail) / (1 - tail)) ** 1.25 : 1) * (1 + .14 * Math.sin(t * 9 + f3));
+    out.push([cx + x * ct - y * st, cy + x * st + y * ct, lw * Math.max(.22, p)]);
+  }
+  return out;
+}
+// SVG: 굵기가 다른 짧은 조각 여러 개(둥근 끝) — 조각마다 차례로 그려지는 움직임
+const SEG = 26;
+function penSegs(pts) {
+  const per = Math.ceil((pts.length - 1) / SEG), out = [];
+  for (let i = 0; i < pts.length - 1; i += per) {
+    const ch = pts.slice(i, Math.min(pts.length, i + per + 1));
+    out.push([(ch.reduce((s, q) => s + q[2], 0) / ch.length).toFixed(2), "M" + ch.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join("L")]);
+  }
+  return out;
 }
 // 동그라미 여백 [가로, 위, 아래]: 납작하고 긴 글자일수록 모서리가 잘리지 않게 높이·너비를 함께 봄. 아래는 다음 줄과 겹치지 않게 조금만
-export const penPad = (w, h) => { const py = Math.max(12, h * .3 + w * .03); return [Math.max(16, w * .06 + h * .25), py, py * .5]; };
+export const penPad = (w, h) => { const py = Math.max(12, h * .32 + w * .03); return [Math.max(16, w * .1 + h * .25), py, py * .55]; };
+const sitePad = (w, h) => [Math.max(14, w * .12 + h * .12), Math.max(7, h * .22), Math.max(6, h * .18)];
+// 메모 자리: 그려진 동그라미의 2시 방향 끝(오른쪽 위로 가장 멀리 나간 점) 바로 바깥
+function noteSpot(pts) {
+  let best = -1e9, at = pts[0];
+  for (const q of pts) { const v = q[0] * .84 - q[1] * .54; if (v > best) { best = v; at = q; } }
+  return [at[0], at[1]];
+}
 const CHECK = `<svg class="pen-ck" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 13l8 8L27 3"/></svg>`;
 
 export function penHTML(text) {
   const L = lines(text).map(esc);
-  return `<svg class="pen-o" aria-hidden="true"><path pathLength="1"/></svg><span class="pen-n">${L.join("<br>")}${CHECK}</span>`;
+  return `<svg class="pen-o" aria-hidden="true"></svg><span class="pen-n">${L.join("<br>")}${CHECK}</span>`;
 }
 export const tapeHTML = text => `<span class="tp">${esc(stampText(text))}</span>`;
 
@@ -31,11 +72,17 @@ export const tapeHTML = text => `<span class="tp">${esc(stampText(text))}</span>
 function fit(el) {
   const svg = el.querySelector(".pen-o"), w = el.offsetWidth, h = el.offsetHeight;
   if (!svg || !w || !h) return;
-  const [px, pt, pb] = penPad(w, h), W = w + px * 2, H = h + pt + pb;
+  const [px, pt, pb] = sitePad(w, h), W = w + px * 2, H = h + pt + pb;
+  const seed = (el.parentElement?.textContent || "").replace(el.textContent, "") + el.textContent;
+  const pts = penStroke(W, H, seed, 4.6), [mx, sy] = noteSpot(pts);
   svg.setAttribute("viewBox", `0 0 ${W.toFixed(1)} ${H.toFixed(1)}`);
   svg.style.cssText = `left:${-px}px;top:${-pt}px;width:${W}px;height:${H}px`;
-  el.style.setProperty("--px", px.toFixed(1) + "px");   // 메모는 동그라미 오른쪽 바깥에
-  svg.firstChild.setAttribute("d", loopPath(W, H));
+  el.style.setProperty("--nx", (mx - px - w + 3).toFixed(1) + "px");   // 메모는 동그라미 오른쪽 끝 바깥에
+  el.style.setProperty("--ny", (h - (sy - pt) + 1).toFixed(1) + "px");
+  const R = rng(seed + "n"); el.style.setProperty("--nr", (-5 - R() * 8).toFixed(1) + "deg");   // 메모 기울기도 자리마다
+  const sg = penSegs(pts), ps = svg.children;
+  if (ps.length === sg.length) sg.forEach(([w, d], k) => { ps[k].setAttribute("stroke-width", w); ps[k].setAttribute("d", d); });   // 크기만 바뀌면 다시 그리는 움직임 없이 모양만
+  else svg.innerHTML = sg.map(([w, d], k) => `<path pathLength="1" style="--i:${k}" stroke-width="${w}" d="${d}"/>`).join("");
 }
 const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(es => es.forEach(e => fit(e.target))) : null;
 const done = el => el.querySelector(".pen-n,.tp");
@@ -62,21 +109,21 @@ export function watchStamps() {
 // 빨간 펜: 대상 상자 {x,y,w,h}(글자 자리)를 감싸는 동그라미 + 오른쪽 위 메모(줄 배열 또는 <br> 글).
 // note.maxX = 메모가 넘지 말아야 할 오른쪽 끝. 돌려준 값 = 동그라미 바깥 상자
 // pad = [가로, 세로] 여백(px)을 직접 줄 때, noteDy = 메모를 위아래로 옮김
-export function drawPen(x, box, note = "", {lw = 7, size = 44, pad = null, maxX = 1e9, noteDy = 0, color = RED, rot = -.035} = {}) {
+export function drawPen(x, box, note = "", {lw = 7, size = 44, pad = null, maxX = 1e9, noteDy = 0, color = RED, seed = ""} = {}) {
   const [px, pt, pb = pt] = pad || penPad(box.w, box.h);
   const L = box.x - px, T = box.y - pt, W = box.w + px * 2, H = box.h + pt + pb;
-  x.save();
-  x.translate(L + W / 2, T + H / 2); x.rotate(rot); x.translate(-(L + W / 2), -(T + H / 2));
-  x.strokeStyle = color; x.lineWidth = lw; x.lineCap = "round"; x.lineJoin = "round";
-  x.stroke(new Path2D(loopPath(W, H, L, T)));
+  const pts = penStroke(W, H, seed + stampText(Array.isArray(note) ? note.join(" ") : note), lw);
+  x.save(); x.strokeStyle = color; x.lineCap = "round"; x.lineJoin = "round";
+  for (let i = 1; i < pts.length; i++) { x.lineWidth = pts[i][2]; x.beginPath(); x.moveTo(L + pts[i - 1][0], T + pts[i - 1][1]); x.lineTo(L + pts[i][0], T + pts[i][1]); x.stroke(); }
   x.restore();
+  const [mx, sy] = noteSpot(pts);
   const N = Array.isArray(note) ? note : lines(note);
   if (N.length) {
     x.save(); x.font = `900 ${size}px ${FONT}`;
     const ck = size * .9, nw = Math.max(...N.map((t, i) => x.measureText(t).width + (i === N.length - 1 ? ck + 6 : 0)));
     const lh = size * 1.08, nh = lh * N.length;
-    const nx = Math.min(L + W - size * .3, maxX - nw), ny = T - nh * .55 + noteDy;
-    x.translate(nx, ny); x.rotate(-.16);
+    const nx = Math.min(L + mx + size * .1, maxX - nw), ny = T + sy - nh + noteDy;
+    x.translate(nx, ny); x.rotate(-(.09 + rng(seed + "n")() * .12));   // 메모 기울기도 그림마다
     x.fillStyle = color; x.textAlign = "left"; x.textBaseline = "alphabetic";
     N.forEach((t, i) => {
       x.fillText(t, 0, lh * (i + 1) - size * .2);

@@ -8,7 +8,7 @@ export function reveal(type,nick,pct,who){
   const ov=document.createElement("div"); ov.className="reveal";
   ov.innerHTML=`<div class="rv-in">
     <div class="rv-eye">MBTI 석사과정 · 심사 결과 발표${who?` · <b>${esc(who)}</b> 님`:""}</div>
-    <div class="rv-ty"><span class="rv-tyw">${[...type].map((c,i)=>`<span class="rv-l" style="--d:${.25+i*.32}s;--h:${HL[i]}">${c}</span>`).join("")}<span class="stamp rv-pen" style="--pd:2.4s;--pn:2.9s">심사<br>통과</span></span></div>
+    <div class="rv-ty"><span class="rv-tyw">${[...type].map((c,i)=>`<span class="rv-l" style="--d:${.25+i*.32}s;--h:${HL[i]}">${c}</span>`).join("")}<span class="stamp rv-pen" style="--pd:2.4s;--pn:3.1s">심사<br>통과</span></span></div>
     <div class="rv-nk" style="--d:1.6s">${esc(nick)}</div>
     <div class="rv-bars">${AXES.map(([a,b],k)=>{const p=pct[k],w=p>=50;return `<div class="rv-bar"><b>${w?a:b}</b><div class="rv-tr"><i style="--w:${w?p:100-p}%;--d:${1.75+k*.12}s;background:${HL[k]}"></i></div><small>${w?p:100-p}%</small></div>`}).join("")}</div>
     <img class="rv-ch" style="--d:2.1s" src="/img/char/${type}.webp" alt="" width="300" height="340">
