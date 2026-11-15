@@ -60,7 +60,7 @@ async function draw(name,t){
   const d=new Date(); x.font=F(700,34); x.fillStyle=C.ink; x.fillText(`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,W/2,1120);
   x.font=F(900,44); x.fillText("MBTI 석사과정 원장",W/2-40,1186);
   // 도장
-  drawSticker(x,W-250,1112,"석사 인증",{size:42,rot:-.06});   // 라벨 스티커: 날짜 오른쪽 (2026-11-15)
+  drawSticker(x,W/2+268,262,"석사 인증",{size:40,rot:-.07});   // 라벨 스티커: '학 위 증' 제목 오른쪽 위에 걸쳐 (2026-11-15)
   const ch=await charImg(t); if(ch) x.drawImage(ch,112,1032,186,211);   // 왼쪽 아래 낙서 캐릭터 (도장과 짝, 2026-11-13)
   x.font=F(700,24); x.fillStyle=C.sub; x.fillText(`${SITE.url.replace("https://","")} · @${SITE.insta}`,W/2,H-100);
   return new Promise(r=>cv.toBlob(r,"image/png"));

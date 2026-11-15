@@ -623,8 +623,8 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 .rv-in{position:relative;width:min(92vw,520px);text-align:center;padding:40px 20px 30px;border:3px solid var(--ink);background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
 .rv-eye{font-size:14px;font-weight:700;color:var(--sub);letter-spacing:.02em}
 .rv-ty{display:flex;justify-content:center;gap:6px;margin:18px 0 6px}
-.rv-ty span{position:relative;font-size:clamp(56px,16vw,96px);font-weight:900;line-height:1;opacity:0;transform:translateY(16px);animation:rvUp .35s cubic-bezier(.2,1.4,.4,1) var(--d) forwards}
-.rv-ty span::after{content:"";position:absolute;left:-4px;right:-4px;bottom:6%;height:34%;background:var(--h);z-index:-1;transform:scaleX(0);transform-origin:left;animation:rvHl .3s ease calc(var(--d) + .15s) forwards}
+.rv-ty .rv-l{position:relative;font-size:clamp(56px,16vw,96px);font-weight:900;line-height:1;opacity:0;transform:translateY(16px);animation:rvUp .35s cubic-bezier(.2,1.4,.4,1) var(--d) forwards}
+.rv-ty .rv-l::after{content:"";position:absolute;left:-4px;right:-4px;bottom:6%;height:34%;background:var(--h);z-index:-1;transform:scaleX(0);transform-origin:left;animation:rvHl .3s ease calc(var(--d) + .15s) forwards}
 .rv-nk{font-weight:800;font-size:20px;opacity:0;animation:rvFade .4s ease var(--d) forwards}
 .rv-bars{display:grid;gap:8px;margin:18px auto 6px;max-width:340px}
 .rv-bar{display:grid;grid-template-columns:22px 1fr 42px;align-items:center;gap:8px;font-weight:900}
@@ -664,7 +664,7 @@ footer a:not([class]){font-weight:inherit;color:var(--sub);text-decoration:under
 .trend .tp{stroke:var(--ink);stroke-width:1.2}
 .tleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:13px;font-weight:800}
 .tleg i{display:inline-block;width:14px;height:10px;border:1.5px solid var(--ink);margin-right:5px;vertical-align:0}
-.rv-ty span{z-index:0}
+.rv-ty .rv-l{z-index:0}
 /* ===== 상단 메뉴 정리 (2026-11-11): 큰 메뉴 5개 + 아래 줄 작은 탭 ===== */
 .menu a{display:inline-flex;align-items:center;gap:5px}
 .menu a .ic{width:16px;height:16px;opacity:.75}
@@ -1045,3 +1045,14 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 .rv-stamp{animation-name:rvStk!important}
 @keyframes rvStk{to{opacity:1;transform:scale(1) rotate(-2deg)}}
 .idcard{overflow:visible}.id-top{border-radius:8.5px 8.5px 0 0}   /* 재학 인증 스티커가 카드 아래 테두리에 걸쳐 붙게 */
+/* 스티커는 '인증하는 대상'의 오른쪽 위에 걸쳐 (2026-11-15 운영자 '위치가 애매') */
+.cover .ty .tyw{position:relative;display:inline-block}
+.cover .ty .tyw .stamp.sv{position:absolute;left:calc(100% - 12px);right:auto;top:-24px;letter-spacing:0;line-height:1}
+.cover .ty .tyw .stk{font-size:14px}
+.vs-ch{position:relative}
+.vs-ch .stamp.sv{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%)}
+.vs-ch .stamp.sv .stk{font-size:15px}
+.rv-tyw{position:relative;display:inline-flex;gap:6px}
+.rv-ty .rv-stamp{position:absolute!important;left:calc(100% - 10px);right:auto!important;top:-30px!important}
+.exam-cover h1 .stamp.sv{position:static;display:inline-block;vertical-align:middle;margin-left:6px}
+.exam-cover h1 .stk{font-size:14px;transform:rotate(-4deg) translateY(-3px)}

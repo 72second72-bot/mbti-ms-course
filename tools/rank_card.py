@@ -40,7 +40,7 @@ def card(tp,no):
         y+=rowh
         dr.rectangle((60,y,W-60,y+(4 if i==4 else 1)),fill=INK if i==4 else LINE)
     dr.text((60,y+22),"* 경향일 뿐, 개인차가 커요. 재미로 봐 주세요.",font=font("Regular",26),fill=SUB)
-    stamp(im,W-150,H-215,78,["연구진","공인"],30)
+    stamp(im,W-48-78,402,78,["연구진","공인"],30)   # 순위 표 오른쪽 위 모서리에 걸쳐
     dr.text((60,H-200),"내 유형은 몇 위? 댓글로 제출!",font=font("ExtraBold",40),fill=INK)
     return im
 
@@ -67,7 +67,7 @@ def why(tp,no):
     y=y0+22+8*rowh+4; dr.rectangle((60,y,W-60,y+4),fill=INK)
     dr.text((60,y+20),"* 재미로 봐 주세요. 빨간 칸은 연구진 최다 득표.",font=font("Regular",26),fill=SUB)
     dr.text((60,H-200),"내 유형, 맞아? 댓글로 제출!",font=font("ExtraBold",40),fill=INK)
-    stamp(im,W-150,H-215,78,["관찰","완료"],30)
+    stamp(im,W-48-78,354,78,["관찰","완료"],30)   # 관찰 표 오른쪽 위 모서리에 걸쳐
     return im
 
 def pick(n):
@@ -110,5 +110,5 @@ def debate_card(q,no):
     y=1062; dr.text((60,y),"연구진 메모",font=font("ExtraBold",30),fill=STAMP)
     dr.text((60,y+44),f"A를 고르면 {POLE[pa]}, B를 고르면 {POLE[pb]} 쪽일 확률이 높아요",font=font("Regular",30),fill=SUB)
     dr.text((60,H-200),"답글로 A / B + 내 유형 제출!",font=font("ExtraBold",40),fill=INK)
-    stamp(im,W-150,H-215,78,["토론","개시"],30)
+    stamp(im,W-48-78,350,78,["토론","개시"],30)   # A 상자 오른쪽 위 모서리에 걸쳐
     return im

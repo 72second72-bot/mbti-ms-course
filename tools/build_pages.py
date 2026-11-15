@@ -73,10 +73,9 @@ def type_page(t):
     body=f'''<body data-type="{t}" data-nick="{esc(d["nick"])}">
 <main class="wrap g-{g}">
   <section class="cover">
-    <div class="stamp" hidden>심사<br>통과</div>
     <div class="eyebrow">{SITE["name"]} 유형 연구 No.{no:02d}</div>
     <div class="gbar"></div>
-    <div class="ty">{t}</div>
+    <div class="ty"><span class="tyw">{t}<span class="stamp" hidden>심사<br>통과</span></span></div>
     <div class="nk"><mark class="c">{esc(d["nick"])}</mark></div>
     <div class="one">{esc(d["one"])}</div>
     <div class="chips" style="justify-content:center;margin-top:16px">{"".join(f'<span class="chip">{esc(k)}</span>' for k in d["keywords"])}</div>

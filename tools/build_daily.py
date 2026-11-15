@@ -122,7 +122,7 @@ def cover(title,sub,head,no,label=None):
     icon(im,"book",120,y+118,30,HL["m"]); dr.text((160,y+100),"초록 ABSTRACT",font=font("ExtraBold",28),fill=INK)
     para(dr,(100,y+150),f"본 연구는 16가지 유형이 보이는 '{topic}'을(를) 관찰·기록하였다. 결과는 넘겨서 확인할 수 있다.",font("Regular",34),W-200,INK,gap=1.5)
     art(im,40,H-520,360)
-    stamp(im,W-210,H-300,110,["16유형","전수조사"],34)
+    stamp(im,W-48-84,y+70,84,["16유형","전수조사"],34)   # 초록 상자 오른쪽 위 모서리에 걸쳐
     dr.text((60,H-190),"넘겨서 결과 보기  →",font=font("ExtraBold",40),fill=INK)
     return im
 
@@ -161,7 +161,7 @@ def cta(q1="너는 어떤 유형이야?",q2="댓글로 제출해 줘",head="",pa
     icon(im,"bell",86,H-238,26,HL["b"])
     dr.text((130,H-260),"저장해 두고 친구 태그하기",font=font("ExtraBold",40),fill=INK)
     dr.text((130,H-200),"매일 아침 8시, 새 세미나가 열려요",font=font("Regular",32),fill=SUB)
-    stamp(im,W-200,H-270,100,["심사","대기중"],36)
+    stamp(im,W-48-84,y+70,84,["심사","대기중"],36)   # 시험 안내 상자 오른쪽 위 모서리에 걸쳐
     return im
 
 def story_lines(title,lines,head):
@@ -185,7 +185,8 @@ def story_type(t,head):
     f=font("ExtraBold",64); w=dr.textlength(x["nick"],font=f)
     dr.rectangle((56,520+40,66+w,520+76),fill=GHL[g]); dr.text((60,520),x["nick"],font=f,fill=INK)
     char(im,t,W-300,400,240)
-    stamp(im,W-152,712,92,["이번 주","연구 대상"],34)   # 캐릭터 발밑 (큰 유형 글자 옆이 붐비지 않게)
+    tw=dr.textlength(t,font=font("ExtraBold",230))
+    stamp(im,min(52+tw+250,W-60)-80,262,80,["이번 주","연구 대상"],34)   # 큰 유형 이름 오른쪽 위에 걸쳐
     y=para(dr,(60,630),x["one"],font("Regular",38),W-390,SUB,gap=1.5)
     y=max(y+30,760); dr.rectangle((60,y,W-60,y+4),fill=INK); y+=30
     dr.text((60,y),f"{t} 공감 체크리스트",font=font("ExtraBold",44),fill=INK)
@@ -239,7 +240,8 @@ def type_pages(t,head):
     para(dr,(130,810),d["one"],font("Regular",40),W-260,SUB,align="center",gap=1.5)
     center(dr,H-290,"넘겨서 연구 결과 보기  →",font("ExtraBold",36),INK)
     char(im,t,96,196,150)
-    stamp(im,W-180,H-184,84,["이번 주","연구 대상"],28)   # 표지 틀 오른쪽 아래 테두리에 걸쳐 (가운데 글자와 안 겹치게)
+    tw=dr.textlength(t,font=font("ExtraBold",220)); sw=int(84*.42*9)
+    stamp(im,min(W/2+tw/2+sw-60,W-90)-84,396,84,["이번 주","연구 대상"],28)   # 큰 유형 이름 오른쪽 위에 걸쳐
     out.append(im)
     def listpage(head2,items,no,quote=False):
         im,dr=frame(W,H,SITE["name"],head,f"— {no} —")

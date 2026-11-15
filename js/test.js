@@ -18,9 +18,8 @@ let started=ans.some(a=>a);
 
 function intro(){
   app.innerHTML=`<div class="exam-cover">
-    <div class="stamp">응시<br>가능</div>
     <div class="eyebrow">${ic("cap")} MBTI 석사과정 ${quick?"빠른 검사":"입학 자격시험"}</div>
-    <h1 style="margin:8px 0 14px"><mark class="c hl-y">${quick?"20":"60"}문항</mark>, ${quick?"약 3분":"약 7분"}</h1>
+    <h1 style="margin:8px 0 14px"><mark class="c hl-y">${quick?"20":"60"}문항</mark>, ${quick?"약 3분":"약 7분"} <span class="stamp">응시<br>가능</span></h1>
     <table class="tbl exam-info">
       <tr><th>시험 방식</th><td>문장을 읽고 나와 얼마나 비슷한지 7단계로 표시</td></tr>
       <tr><th>구성</th><td>${[0,1,2,3].map(k=>`<span class="chip hl-${HLC[k]}" style="background:var(--hl)">${k+1}교시</span>`).join(" ")} 각 ${PER}문항</td></tr>

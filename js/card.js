@@ -47,7 +47,11 @@ export async function drawCard(d,story=false){
       x.beginPath(); x.moveTo(p>=50?x0+w:x0,y+16); x.lineTo(p>=50?x0+w:x0,y+36); x.stroke(); y+=78;
     });
   }
-  if(d.stamp) drawSticker(x,bx+bw-170,by+6,d.stamp.join(" "),{size:40,rot:-.06});   // 라벨 스티커: 표지 상자 오른쪽 위 테두리에 붙임 (2026-11-15)
+  if(d.stamp){   // 라벨 스티커: 인증하는 대상(큰 유형 이름)의 오른쪽 위에 걸쳐 (2026-11-15)
+    const bs=d.big.length>6?120:190; x.font=F(900,bs); const tw=x.measureText(d.big).width, base=by+(d.big.length>6?230:260);
+    const t=d.stamp.join(" "); x.font=F(900,40); const sw=x.measureText(t).width+110;
+    drawSticker(x,Math.min(W/2+tw/2+sw/2-24,bx+bw-sw/2-8),base-bs*.8-14,t,{size:40,rot:-.07});
+  }
   // 아래
   const fy=by+bh+50;
   x.textAlign="left"; x.fillStyle=C.ink; x.font=F(800,40); x.fillText(d.foot||"너도 심사받아 볼래?",60,fy+20);
