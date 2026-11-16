@@ -29,13 +29,22 @@ export async function drawCard(d,story=false){
   // 표지 상자
   const bx=60,by=top+110,bw=W-120;
   x.fillStyle=C.card; x.fillRect(bx,by,bw,bh); x.strokeStyle=C.ink; x.lineWidth=3; x.strokeRect(bx,by,bw,bh); x.lineWidth=1.5; x.strokeRect(bx+14,by+14,bw-28,bh-28);
-  const ch=await charImg(d.char); if(ch) x.drawImage(ch,bx+34,by+30,206,234);
-  x.textAlign="center"; x.fillStyle=C.ink; x.font=F(900,d.big.length>6?120:190); x.fillText(d.big,W/2,by+(d.big.length>6?230:260));
-  if(d.nick) marked(x,d.nick,W/2,by+300,62,d.hl);
+  const ch=await charImg(d.char); let oneY=by+440, barY=by+580;
+  if(ch){   // 캐릭터를 왼쪽 위에 크게, 유형 이름·별명은 그 오른쪽에 조금 아래로 (2026-11-16 운영자 작업판 답 '키우기')
+    const cw=300; x.drawImage(ch,bx+34,by+24,cw,cw*680/600);
+    const rx=bx+34+cw+12, rw=bx+bw-36-rx, cx2=rx+rw/2;
+    let fs=190; x.font=F(900,fs); while(x.measureText(d.big).width>rw-16&&fs>110){fs-=10; x.font=F(900,fs);}
+    x.textAlign="center"; x.fillStyle=C.ink; x.fillText(d.big,cx2,by+238);
+    if(d.nick){ let ns=60; x.font=F(800,ns); while(x.measureText(d.nick).width>rw-24&&ns>40){ns-=4; x.font=F(800,ns);} marked(x,d.nick,cx2,by+268,ns,d.hl); }
+    oneY=by+432; barY=by+566;
+  } else {
+    x.textAlign="center"; x.fillStyle=C.ink; x.font=F(900,d.big.length>6?120:190); x.fillText(d.big,W/2,by+(d.big.length>6?230:260));
+    if(d.nick) marked(x,d.nick,W/2,by+300,62,d.hl);
+  }
   x.fillStyle=C.sub; x.font=F(400,36); x.textAlign="center";
-  wrapText(x,d.one||"",bw-140).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,by+440+i*52));
+  wrapText(x,d.one||"",bw-140).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,oneY+i*52));
   if(d.bars){
-    let y=by+580;
+    let y=barY;
     const AXC=["#FFE45A","#A6E8CC","#FFB8CC","#AFD6FF"];   // 축별 형광펜 색 (사이트와 같음)
     d.bars.forEach(([l,r,p],k)=>{
       x.font=F(700,30); x.fillStyle=C.ink; x.textAlign="left"; x.fillText(`${l} ${p}%`,bx+60,y);
