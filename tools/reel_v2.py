@@ -50,6 +50,17 @@ def progress(dr,k,n,dark=False):
     x0,x1,y=60,W-60,70; seg=(x1-x0-(n-1)*8)/n
     for i in range(n):
         a=x0+i*(seg+8); dr.rounded_rectangle((a,y,a+seg,y+12),6,fill=INK if i<=k else ((255,255,255) if dark else (255,255,255)))
+_CH={}
+def char_sticker(t,w=300):
+    """낙서 캐릭터 + 흰 스티커 테두리 + 검은 그림자 (2026-11-16 운영자 작업판 답 '릴스에도 16유형 컷마다 캐릭터'). 바탕이 그룹 색이라 몸 색과 겹치지 않게 흰 테두리"""
+    if (t,w) in _CH: return _CH[(t,w)]
+    c=Image.open(os.path.join(B.CHARDIR,f"{t}.webp")).convert("RGBA"); c=c.resize((w,int(c.height*w/c.width)),Image.LANCZOS)
+    pad=22; base=Image.new("RGBA",(c.width+pad*2,c.height+pad*2),(0,0,0,0)); base.alpha_composite(c,(pad,pad))
+    a=base.getchannel("A").point(lambda v:255 if v>24 else 0).filter(ImageFilter.MaxFilter(19)).filter(ImageFilter.GaussianBlur(1.4))
+    wh=Image.new("RGBA",base.size,WHITE+(255,)); wh.putalpha(a)
+    sh=Image.new("RGBA",base.size,INK+(255,)); sh.putalpha(a)
+    out=Image.new("RGBA",(base.width+12,base.height+12),(0,0,0,0)); out.alpha_composite(sh,(12,12)); out.alpha_composite(wh,(0,0)); out.alpha_composite(base,(0,0))
+    _CH[(t,w)]=out; return out
 def big_word(dr,text,cx,cy,size,fill,stroke=0,sc=INK):
     dr.text((cx,cy),text,font=font("ExtraBold",size),fill=fill,anchor="mm",stroke_width=stroke,stroke_fill=sc)
 
@@ -96,11 +107,12 @@ def type_scene(t,line,k,n):
         im=Image.new("RGBA",(W,SH),BG[g]+(255,)); dr=ImageDraw.Draw(im)
         progress(dr,k,n)
         c=chip(f"{k+1:02d}/16  {GROUPS[g]}",WHITE,size=36); im.alpha_composite(c,(60,120))
-        y=700-int(60*max(0,1-s/0.18))                                         # 유형 글자는 위에서 툭
+        paste_pop(im,char_sticker(t,340),W/2+[-30,30][k%2],418,(s-0.02)/0.24)            # 캐릭터가 톡 (컷마다 좌우 살짝 번갈아)
+        y=760-int(60*max(0,1-s/0.18))                                         # 유형 글자는 위에서 툭
         big_word(dr,t,W/2+12,y+12,280,INK)                                     # 그림자
         big_word(dr,t,W/2,y,280,WHITE,stroke=10)
         dr.text((W/2,y+195),T[t]["nick"],font=font("ExtraBold",46),fill=DEEP[g],anchor="mm")
-        paste_pop(im,st,W/2,1290,(s-0.08)/0.28)
+        paste_pop(im,st,W/2,1310,(s-0.08)/0.28)
         return im
     return draw
 def fact_scene(t,f,k,n):
@@ -109,11 +121,12 @@ def fact_scene(t,f,k,n):
         im=Image.new("RGBA",(W,SH),BG[g]+(255,)); dr=ImageDraw.Draw(im)
         progress(dr,k,n)
         c=chip(f"공감 포인트 {k+1}/{n}",WHITE,size=38); im.alpha_composite(c,(60,120))
-        big_word(dr,t,W/2+12,672,260,INK); big_word(dr,t,W/2,660,260,WHITE,stroke=10)
-        paste_pop(im,st,W/2,1160,(s-0.05)/0.3)
+        paste_pop(im,char_sticker(t,340),W/2+[-30,30][k%2],418,1 if k else (s-0.02)/0.24)   # 같은 유형이라 첫 컷만 톡
+        big_word(dr,t,W/2+12,742,260,INK); big_word(dr,t,W/2,730,260,WHITE,stroke=10)
+        paste_pop(im,st,W/2,1215,(s-0.05)/0.3)
         if s>0.55:                                                             # 체크 표시가 '톡'
             p=min(1,(s-0.55)/0.2); r=int(70*ease_back(p)) if p<1 else 70
-            cx,cy=W/2,1500; dr.ellipse((cx-r,cy-r,cx+r,cy+r),fill=HL["y"],outline=INK,width=6)
+            cx,cy=W/2,1530; dr.ellipse((cx-r,cy-r,cx+r,cy+r),fill=HL["y"],outline=INK,width=6)
             if p>0.5: dr.line([(cx-32,cy+2),(cx-8,cy+28),(cx+36,cy-26)],fill=INK,width=14,joint="curve")
         return im
     return draw
