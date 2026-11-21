@@ -100,7 +100,7 @@ def pair_page(p):
 
 def index_page(ps):
     chips = '<a class="nchip on" data-s="">전체 <small>' + str(len(ps)) + '</small></a>' + "".join(f'<a class="nchip" data-s="{k}">{v[0]} <small>{sum(1 for p in ps if p["s"] == k)}</small></a>' for k, v in SER.items())
-    cards = "".join(f'''<a class="ncard" data-s="{p["s"]}" href="{p["u"]}">{f'<img src="{p["img"]}" alt="" loading="lazy">' if p["img"] else f'<div class="nph hl-{SER[p["s"]][1]}"><span>오늘의<br>세미나</span></div>'}
+    cards = "".join(f'''<a class="ncard" data-s="{p["s"]}" href="{p["u"]}">{f'<img src="{p["img"]}" alt="" loading="lazy">' if p["img"] else f'<div class="nph sem hl-{"ypmbvo"[p["d"].toordinal()%6]}"><span class="k">오늘의 세미나</span><span class="bar"></span><span class="tt">{esc(p["t"])}</span><span class="dt">{p["d"].month}.{p["d"].day}</span></div>'}
       <div><span class="nser hl-{SER[p["s"]][1]}">{SER[p["s"]][0]}</span><b>{esc(p["t"])}</b><small>{esc(p["desc"])}</small><time>{dstr(p["d"])}</time></div></a>''' for p in ps)
     body = f'''<body><main class="wrap" style="max-width:820px">
   <div class="eyebrow" style="margin-top:34px">MBTI 석사과정 · 학술지 편집실</div>

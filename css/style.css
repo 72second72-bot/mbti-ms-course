@@ -1058,3 +1058,29 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 .icard ol.top3.ilist li{grid-template-columns:24px 1fr;padding:5px 10px 5px 6px}
 .icard ol.top3.ilist li::before{width:24px;height:24px;font-size:13px}
 .icard .says li::before{content:"O ";color:var(--ok);font-weight:900}.icard .nots li::before{content:"X ";color:var(--bad);font-weight:900}
+/* 2026-11-21 운영자 작업판 답: ① 게임 선택지를 연애 연구실처럼(검은 테두리·색 그림자·A·B 딱지) */
+.bal button{border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--hl-y);transition:transform .15s}
+.bal button[data-s="b"]{box-shadow:4px 4px 0 var(--hl-p)}
+.bal button b{display:grid;place-items:center;width:32px;height:32px;margin:0 0 10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--hl-y);color:#191917;font-size:15px;letter-spacing:0}
+.bal button[data-s="b"] b{background:var(--hl-p)}
+@media (hover:hover){.bal button:hover:not(:disabled){transform:translate(-2px,-2px)}}
+.opt{border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--hl-y);transition:transform .15s}
+.grid2 .opt:nth-child(4n+2),.opts .opt:nth-child(4n+2){box-shadow:4px 4px 0 var(--hl-p)}
+.grid2 .opt:nth-child(4n+3),.opts .opt:nth-child(4n+3){box-shadow:4px 4px 0 var(--hl-m)}
+.grid2 .opt:nth-child(4n+4),.opts .opt:nth-child(4n+4){box-shadow:4px 4px 0 var(--hl-b)}
+@media (hover:hover){.opt:hover:not(:disabled){transform:translate(-2px,-2px)}}
+.opt[class*="hl-"]{box-shadow:4px 4px 0 var(--hl)}
+.grid2 .opt.right,.opt.right{border-color:var(--ok);box-shadow:inset 6px 0 0 var(--ok),4px 4px 0 var(--ok)}
+.grid2 .opt.wrong,.opt.wrong{border-color:var(--bad);box-shadow:inset 6px 0 0 var(--bad),4px 4px 0 var(--bad)}
+.opt:disabled{cursor:default;transform:none}
+/* ② 글자 고르기 칸 = 축별 색 (E·I 노랑, S·N 민트, T·F 분홍, J·P 하늘 — 궁합·모임·검사 막대와 같음) */
+.mypick .mp-ax .seg:nth-child(2) button.on{background:var(--hl-m)}
+.mypick .mp-ax .seg:nth-child(3) button.on{background:var(--hl-p)}
+.mypick .mp-ax .seg:nth-child(4) button.on{background:var(--hl-b)}
+/* ③ 학술지 오늘의 세미나 칸 = 작은 논문 표지 (날짜·제목, 색은 날마다) */
+.ncard .nph.sem{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;padding:9px 7px 8px;background:#FFFEF9;color:#191917;text-align:left;font-weight:800}
+.nph.sem .k{font-size:9.5px;font-weight:800;letter-spacing:.03em;color:#625D51;white-space:nowrap}
+.nph.sem .bar{display:block;width:28px;height:5px;background:var(--hl);border:1px solid #191917}
+.nph.sem .tt{font-size:12.5px;line-height:1.32;font-weight:900;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.nph.sem .dt{margin-top:auto;font-size:10.5px;font-weight:800;color:#625D51}
+
