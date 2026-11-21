@@ -26,8 +26,10 @@ else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light
   <div class="eyebrow" style="margin-top:34px">MBTI 석사과정 · 학술지 편집실</div>
   <h1 style="margin:4px 0 6px">MBTI <mark class="c hl-y">학술지</mark></h1>
   <p class="muted">인스타그램 @mbti_ms.course에 올린 세미나·발표·생활 연구·관찰 기록을 글로 모았어요.</p>
-  <nav class="nchips" id="nchips"><a class="nchip on" data-s="">전체 <small>73</small></a><a class="nchip" data-s="seminar">오늘의 세미나 <small>32</small></a><a class="nchip" data-s="rank">순위·이유 발표 <small>30</small></a><a class="nchip" data-s="life">생활 연구 <small>9</small></a><a class="nchip" data-s="pair">궁합 관찰 기록 <small>2</small></a></nav>
-  <div class="nlist" id="nlist"><a class="ncard" data-s="seminar" href="/today/2026-11-21.html"><div class="nph sem hl-b"><span class="k">오늘의 세미나</span><span class="bar"></span><span class="tt">MBTI별 일요일 저녁 기분</span><span class="dt">11.21</span></div>
+  <nav class="nchips" id="nchips"><a class="nchip on" data-s="">전체 <small>75</small></a><a class="nchip" data-s="seminar">오늘의 세미나 <small>33</small></a><a class="nchip" data-s="rank">순위·이유 발표 <small>30</small></a><a class="nchip" data-s="life">생활 연구 <small>9</small></a><a class="nchip" data-s="pair">궁합 관찰 기록 <small>3</small></a></nav>
+  <div class="nlist" id="nlist"><a class="ncard" data-s="seminar" href="/today/2026-11-22.html"><div class="nph sem hl-v"><span class="k">오늘의 세미나</span><span class="bar"></span><span class="tt">이번 주 유형 탐구: INFP 꿈꾸는 감성 시인</span><span class="dt">11.22</span></div>
+      <div><span class="nser hl-y">오늘의 세미나</span><b>이번 주 유형 탐구: INFP 꿈꾸는 감성 시인</b><small></small><time>2026.11.22 (일)</time></div></a><a class="ncard" data-s="pair" href="/notes/pair-INFP-ENTJ.html"><img src="/share/pair/INFP-ENTJ/1.jpg" alt="" loading="lazy">
+      <div><span class="nser hl-b">궁합 관찰 기록</span><b>INFP가 ENTJ에게 기대게 되는 5단계</b><small>무서웠던 사람이 제일 든든한 사람이 되기까지</small><time>2026.11.22 (일)</time></div></a><a class="ncard" data-s="seminar" href="/today/2026-11-21.html"><div class="nph sem hl-b"><span class="k">오늘의 세미나</span><span class="bar"></span><span class="tt">MBTI별 일요일 저녁 기분</span><span class="dt">11.21</span></div>
       <div><span class="nser hl-y">오늘의 세미나</span><b>MBTI별 일요일 저녁 기분</b><small>내일이 월요일이라니 믿을 수 없어</small><time>2026.11.21 (토)</time></div></a><a class="ncard" data-s="pair" href="/notes/pair-ISTJ-ESFP.html"><img src="/share/pair/ISTJ-ESFP/1.jpg" alt="" loading="lazy">
       <div><span class="nser hl-b">궁합 관찰 기록</span><b>ISTJ가 ESFP에게 길들여지는 5단계</b><small>계획표에 &#x27;그냥 놀기&#x27;를 처음 적기까지</small><time>2026.11.18 (수)</time></div></a><a class="ncard" data-s="life" href="/notes/life-recharge.html"><img src="/share/life/recharge/1.jpg" alt="" loading="lazy">
       <div><span class="nser hl-m">생활 연구</span><b>MBTI별 주말 충전법 혼자 vs 사람</b><small>쉬었는데도 피곤하다면 충전법이 안 맞는 거예요</small><time>2026.11.17 (화)</time></div></a><a class="ncard" data-s="pair" href="/notes/pair-INTJ-ENFP.html"><img src="/share/pair/INTJ-ENFP/1.jpg" alt="" loading="lazy">
@@ -104,7 +106,7 @@ else document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light
 </main>
 <script type="module">import "/js/common.js";</script><script>
 (()=>{const q=new URLSearchParams(location.search).get("s")||"";const set=s=>{document.querySelectorAll("#nchips .nchip").forEach(c=>c.classList.toggle("on",c.dataset.s===s));document.querySelectorAll("#nlist .ncard").forEach(c=>c.hidden=!!s&&c.dataset.s!==s);document.querySelectorAll(".subnav a").forEach(a=>{const m=(a.getAttribute("href").split("?s=")[1]||"");a.toggleAttribute("aria-current",m===s);if(m===s)a.setAttribute("aria-current","page");});};
-document.querySelectorAll("#nchips .nchip").forEach(c=>c.onclick=e=>{e.preventDefault();const s=c.dataset.s;history.replaceState(null,"",s?"?s="+s:location.pathname);set(s);});set(q);document.addEventListener("DOMContentLoaded",()=>set(q));})();
+document.querySelectorAll("#nchips .nchip").forEach(c=>c.onclick=e=>{e.preventDefault();const s=c.dataset.s;history.replaceState(null,"",s?"?s="+s:location.pathname);document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches?document.startViewTransition(()=>set(s)):set(s);});set(q);document.addEventListener("DOMContentLoaded",()=>set(q));})();
 </script>
 </body>
 </html>
