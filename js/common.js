@@ -66,6 +66,19 @@ function prefetchLinks(){
     document.head.appendChild(s);
   }catch(e){}
 }
+// 휴대폰 작은 탭 줄 자리 지키기 (2026-11-21 운영자 '우리 모임 연구·연애 연구실·스피드 감별… 누르면 화면이 옆으로 밀린다'):
+// 옆으로 밀어서 누른 탭이 새 페이지에서 맨 앞으로 되돌아가며 줄이 휙 밀리고, 지금 탭은 화면 밖에 숨었음.
+// 같은 건물 안에서 옮기면 보던 자리 그대로, 처음 들어오면 지금 탭이 보이게 가운데로. 첫 화면 그리기 전에 정해서 움직임 없음
+function keepSubnav(top,gi){
+  const sw=top.querySelector(".subnav .wrap"); if(!sw) return;
+  let x=null; try{ const s=JSON.parse(sessionStorage.getItem("mbti_snx")||"null"); if(s&&s.g===gi) x=s.x; }catch(e){}
+  if(x!=null) sw.scrollLeft=x;
+  const on=sw.querySelector('a[aria-current="page"]');
+  if(on){ const r=on.getBoundingClientRect(), c=sw.getBoundingClientRect();
+    if(r.left<c.left||r.right>c.right) sw.scrollLeft+=r.left-c.left-(c.width-r.width)/2; }
+  const save=()=>{ try{ sessionStorage.setItem("mbti_snx",JSON.stringify({g:gi,x:Math.round(sw.scrollLeft)})); }catch(e){} };
+  addEventListener("pagehide",save); sw.addEventListener("click",save);
+}
 export function chrome(){
   const path=location.pathname.replace(/index\.html$/,"");
   const top=document.createElement("header"); top.className="top";
@@ -75,6 +88,7 @@ export function chrome(){
     gi>=0?`<nav class="subnav"><div class="wrap"><span class="sn-dept">${DEPT[gi]}</span>${NAV[gi][3].map(([h,t],k)=>`<a href="${h}"${k===si?' aria-current="page"':""}>${t}</a>`).join("")}</div></nav>`:""}`;
   document.body.prepend(top);
   if(gi>=0) document.body.dataset.sec=SEC[gi];
+  keepSubnav(top,gi);
   if(document.querySelector(".debate")) import("/js/debate.js");
   // 오늘의 세미나/토론: 위 작은 탭으로 바꿈 (페이지 안 탭 버튼은 숨김, #debate면 토론)
   const tt=document.querySelector(".ttabs");
