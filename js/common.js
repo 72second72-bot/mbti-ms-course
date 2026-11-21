@@ -55,6 +55,17 @@ function navNow(path){
   const sub=NAV[g][3]; let s=sub.findIndex(([h])=>h===full); if(s<0) s=sub.findIndex(([h])=>h.split("?")[0]===path&&!h.includes("?")); if(s<0&&g===3) s=sub.findIndex(([h])=>path.startsWith(h));
   return [g,s];
 }
+// 화면 바꿈을 부드럽게 (2026-11-21 운영자 '화면(탭) 전환 더 자연스럽게'): 페이지 사이는 css @view-transition(머리 메뉴는 제자리, 본문만 살짝 페이드),
+// 링크에 손가락·마우스를 올리면 다음 페이지를 미리 받아 둠(prefetch는 HTML만 받고 실행 안 해서 통계에 안 잡힘), 같은 페이지 안 탭은 vt()·.vt-ready 애니메이션
+export const vt=fn=>{ if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(fn); else fn(); };
+function prefetchLinks(){
+  try{
+    if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules"))||document.querySelector('script[type="speculationrules"]')) return;
+    const s=document.createElement("script"); s.type="speculationrules";
+    s.textContent=JSON.stringify({prefetch:[{where:{and:[{href_matches:"/*"},{not:{href_matches:"/manage.html"}},{not:{href_matches:"/blogkit/*"}}]},eagerness:"moderate"}]});
+    document.head.appendChild(s);
+  }catch(e){}
+}
 export function chrome(){
   const path=location.pathname.replace(/index\.html$/,"");
   const top=document.createElement("header"); top.className="top";
@@ -115,7 +126,7 @@ export async function copy(url){
   catch(e){prompt("아래 링크를 복사하세요",url);}
 }
 
-chrome();
+chrome(); prefetchLinks(); setTimeout(()=>document.documentElement.classList.add("vt-ready"),400);
 // 방문 세 가지 (2026-10-16): 모든 열람 / 같은 기기 하루 첫 방문(new_today, 한국 날짜) / 처음 온 기기(revisit=false)
 let firstToday=true;
 try{ const d=new Date(Date.now()+9*3600000).toISOString().slice(0,10); firstToday=localStorage.getItem("mbti_lastVisit")!==d; localStorage.setItem("mbti_lastVisit",d); }catch(e){}

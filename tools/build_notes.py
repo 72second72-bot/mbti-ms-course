@@ -111,7 +111,7 @@ def index_page(ps):
 </main>'''
     script = '''<script>
 (()=>{const q=new URLSearchParams(location.search).get("s")||"";const set=s=>{document.querySelectorAll("#nchips .nchip").forEach(c=>c.classList.toggle("on",c.dataset.s===s));document.querySelectorAll("#nlist .ncard").forEach(c=>c.hidden=!!s&&c.dataset.s!==s);document.querySelectorAll(".subnav a").forEach(a=>{const m=(a.getAttribute("href").split("?s=")[1]||"");a.toggleAttribute("aria-current",m===s);if(m===s)a.setAttribute("aria-current","page");});};
-document.querySelectorAll("#nchips .nchip").forEach(c=>c.onclick=e=>{e.preventDefault();const s=c.dataset.s;history.replaceState(null,"",s?"?s="+s:location.pathname);set(s);});set(q);document.addEventListener("DOMContentLoaded",()=>set(q));})();
+document.querySelectorAll("#nchips .nchip").forEach(c=>c.onclick=e=>{e.preventDefault();const s=c.dataset.s;history.replaceState(null,"",s?"?s="+s:location.pathname);document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches?document.startViewTransition(()=>set(s)):set(s);});set(q);document.addEventListener("DOMContentLoaded",()=>set(q));})();
 </script>'''
     return page(f'MBTI 학술지 - 세미나·순위 발표·생활 연구·궁합 관찰 기록 | {SITE["name"]}', "MBTI 석사과정 인스타그램에 올린 오늘의 세미나, 순위·이유 발표, 생활 연구, 궁합 관찰 기록을 글로 모아 봤어요.", "notes/index.html", body, script)
 
