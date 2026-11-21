@@ -10,7 +10,7 @@ function draw(){
     <div class="segbar" style="grid-template-columns:repeat(${D.scenes.length},1fr)">${D.scenes.map((_,j)=>`<div class="seg hl-${HLC[j%6]}"><i style="width:${j<k?100:0}%"></i></div>`).join("")}</div>
     <div class="qcard hl-${c}"><div class="qlabel">${bub("cap",c)}<span>장면 ${k+1}</span></div>
       <h2 style="border:0;margin:14px 0 6px;padding:0">${esc(s.title)}</h2><p style="margin:0 0 16px">${esc(s.text)}</p>
-      ${s.choices.map((ch,j)=>`<button class="opt" data-j="${j}"><span class="chip hl-${HLC[(k+j+1)%6]}" style="background:var(--hl);margin-right:8px">${"ABC"[j]}</span>${esc(ch.t)}</button>`).join("")}</div>`;
+      ${s.choices.map((ch,j)=>`<button class="opt hl-${HLC[(k+j+1)%6]}" data-j="${j}"><span class="chip" style="background:var(--hl);margin-right:8px">${"ABC"[j]}</span>${esc(ch.t)}</button>`).join("")}</div>`;
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const p=s.choices[+b.dataset.j].p; for(const l in p) cnt[l]=(cnt[l]||0)+p[l];
     b.classList.add("right"); setTimeout(()=>{k++; k<D.scenes.length?draw():end();},260);
