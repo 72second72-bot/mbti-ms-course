@@ -1083,4 +1083,16 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 .nph.sem .bar{display:block;width:28px;height:5px;background:var(--hl);border:1px solid #191917}
 .nph.sem .tt{font-size:12.5px;line-height:1.32;font-weight:900;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
 .nph.sem .dt{margin-top:auto;font-size:10.5px;font-weight:800;color:#625D51}
-
+/* 화면 바꿈 부드럽게 (2026-11-21 운영자 '화면(탭) 전환 더 자연스럽게'): 페이지를 옮길 때 머리 메뉴는 제자리, 본문은 살짝 사라졌다가 아래에서 떠오름.
+   크롬·엣지·사파리 18.2+만 (다른 브라우저는 예전처럼). 움직임 줄이기 설정이면 안 함. common.js가 <head>에서 render-blocking으로 먼저 불려 머리 메뉴가 첫 화면부터 있음 */
+@view-transition{navigation:auto}
+.top{view-transition-name:site-top}
+::view-transition-group(site-top){animation-duration:.24s}
+::view-transition-old(root){animation:vtOut .14s ease-in both}
+::view-transition-new(root){animation:vtIn .28s cubic-bezier(.2,.8,.3,1) .04s both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+/* 같은 페이지 안 탭(오늘의 세미나·토론, 관리자 탭): 새로 보이는 칸이 살짝 떠오름 (처음 열 때는 안 함: .vt-ready는 0.4초 뒤에 붙음) */
+.vt-ready .tpane:not([hidden]),.vt-ready .ssec:not([hidden]){animation:paneIn .26s cubic-bezier(.2,.8,.3,1) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.vt-ready .tpane:not([hidden]),.vt-ready .ssec:not([hidden]){animation:none}}
