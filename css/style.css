@@ -351,9 +351,15 @@ input[type=date]{font:inherit;padding:6px 8px;border:1.5px solid var(--ink);bord
 .matrix th{font-weight:800;padding:2px 4px;white-space:nowrap}
 .matrix td{width:28px;height:24px;text-align:center;border-radius:3px;font-weight:700}
 .matrix td.me,.matrix th.me{outline:2px solid var(--ink)}
-.relpick{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
-.relpick button{font:inherit;font-weight:800;font-size:14.5px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
-.relpick button.on{background:var(--hl-p)}
+/* 궁합 관계 고르기 = 연구 신청서 체크칸 한 줄 (2026-11-21 운영자 A안: 둥근 알약 버튼이 사이트와 안 어울림) */
+.relpick{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;margin:14px 0 4px;padding:9px 14px;border:1.5px solid var(--ink);background:var(--paper)}
+.relpick .lab{font-size:12.5px;font-weight:900;letter-spacing:.06em;color:var(--sub);margin-right:4px}
+.relpick button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:15px;color:var(--sub);padding:3px 0}
+.relpick button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.relpick button i{width:17px;height:17px;border:1.8px solid var(--ink);position:relative;flex:none;background:var(--paper)}
+.relpick button.on{color:var(--ink);font-weight:900}
+.relpick button.on i{background:var(--hl-p)}
+.relpick button.on i::after{content:"";position:absolute;left:4px;top:-1px;width:6px;height:11px;border:solid #191917;border-width:0 2.6px 2.6px 0;transform:rotate(40deg)}
 .pairname{text-align:center;font-size:22px;font-weight:900;margin:4px 0 2px}
 .tags3{display:flex;flex-wrap:wrap;gap:6px}
 .tags3 span{border:1.5px solid var(--ink);border-radius:4px;padding:3px 10px;font-weight:700;font-size:14.5px;background:var(--hl)}
@@ -423,7 +429,7 @@ h2[id]{scroll-margin-top:70px}
 .mypick .mp-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 
 /* 어두운 화면 형광펜 (2026-10-10): 선명한 색 + 칠한 칸 위 글자는 진하게, 글자 밑줄형은 아래쪽만 */
-:root[data-theme="dark"] .bub,:root[data-theme="dark"] h2 .n,:root[data-theme="dark"] .chip,:root[data-theme="dark"] .pick button.on,:root[data-theme="dark"] .tabs button.on,:root[data-theme="dark"] .relpick button.on,:root[data-theme="dark"] .tags3 span,:root[data-theme="dark"] .axcount span,:root[data-theme="dark"] .fstack .f .code,:root[data-theme="dark"] .opt2.right,:root[data-theme="dark"] .opt2.wrong,:root[data-theme="dark"] .scalelab .no,:root[data-theme="dark"] .scalelab .yes,:root[data-theme="dark"] .igbtn,:root[data-theme="dark"] .igcard .igi,:root[data-theme="dark"] .debate button,:root[data-theme="dark"] .mypick .seg button.on,:root[data-theme="dark"] .btn.play{color:#191917}
+:root[data-theme="dark"] .bub,:root[data-theme="dark"] h2 .n,:root[data-theme="dark"] .chip,:root[data-theme="dark"] .pick button.on,:root[data-theme="dark"] .tabs button.on,:root[data-theme="dark"] .tags3 span,:root[data-theme="dark"] .axcount span,:root[data-theme="dark"] .fstack .f .code,:root[data-theme="dark"] .opt2.right,:root[data-theme="dark"] .opt2.wrong,:root[data-theme="dark"] .scalelab .no,:root[data-theme="dark"] .scalelab .yes,:root[data-theme="dark"] .igbtn,:root[data-theme="dark"] .igcard .igi,:root[data-theme="dark"] .debate button,:root[data-theme="dark"] .mypick .seg button.on,:root[data-theme="dark"] .btn.play{color:#191917}
 :root[data-theme="dark"] ol.top3 li::before{color:#191917}
 :root[data-theme="dark"] .debate button.on.dA{background:var(--hl-y)} :root[data-theme="dark"] .debate button.on.dB{background:var(--hl-p)}
 :root[data-theme="dark"] .debate .lt{background:#191917;color:#F6F3EA} :root[data-theme="dark"] .debate .dA{background:color-mix(in srgb,var(--hl-y) 78%,var(--paper))} :root[data-theme="dark"] .debate .dB{background:color-mix(in srgb,var(--hl-p) 78%,var(--paper))} :root[data-theme="dark"] .debate button{border-color:#ECE8DD;box-shadow:4px 4px 0 #ECE8DD}
@@ -433,7 +439,7 @@ h2[id]{scroll-margin-top:70px}
 :root[data-theme="dark"] .hero p.knowme a{background:linear-gradient(transparent 70%,color-mix(in srgb,var(--hl-m) 75%,transparent) 70%)}
 :root[data-theme="dark"] .tile .ty span{background:linear-gradient(transparent 68%,color-mix(in srgb,var(--hl) 80%,transparent) 68%)} :root[data-theme="dark"] .mypick .mp-now b{background:linear-gradient(transparent 68%,color-mix(in srgb,var(--hl-m) 80%,transparent) 68%)}
 @media (prefers-color-scheme: dark){
-:root:not([data-theme="light"]) .bub,:root:not([data-theme="light"]) h2 .n,:root:not([data-theme="light"]) .chip,:root:not([data-theme="light"]) .pick button.on,:root:not([data-theme="light"]) .tabs button.on,:root:not([data-theme="light"]) .relpick button.on,:root:not([data-theme="light"]) .tags3 span,:root:not([data-theme="light"]) .axcount span,:root:not([data-theme="light"]) .fstack .f .code,:root:not([data-theme="light"]) .opt2.right,:root:not([data-theme="light"]) .opt2.wrong,:root:not([data-theme="light"]) .scalelab .no,:root:not([data-theme="light"]) .scalelab .yes,:root:not([data-theme="light"]) .igbtn,:root:not([data-theme="light"]) .igcard .igi,:root:not([data-theme="light"]) .debate button,:root:not([data-theme="light"]) .mypick .seg button.on,:root:not([data-theme="light"]) .btn.play{color:#191917}
+:root:not([data-theme="light"]) .bub,:root:not([data-theme="light"]) h2 .n,:root:not([data-theme="light"]) .chip,:root:not([data-theme="light"]) .pick button.on,:root:not([data-theme="light"]) .tabs button.on,:root:not([data-theme="light"]) .tags3 span,:root:not([data-theme="light"]) .axcount span,:root:not([data-theme="light"]) .fstack .f .code,:root:not([data-theme="light"]) .opt2.right,:root:not([data-theme="light"]) .opt2.wrong,:root:not([data-theme="light"]) .scalelab .no,:root:not([data-theme="light"]) .scalelab .yes,:root:not([data-theme="light"]) .igbtn,:root:not([data-theme="light"]) .igcard .igi,:root:not([data-theme="light"]) .debate button,:root:not([data-theme="light"]) .mypick .seg button.on,:root:not([data-theme="light"]) .btn.play{color:#191917}
 :root:not([data-theme="light"]) ol.top3 li::before{color:#191917}
 :root:not([data-theme="light"]) .debate button.on.dA{background:var(--hl-y)} :root:not([data-theme="light"]) .debate button.on.dB{background:var(--hl-p)}
 :root:not([data-theme="light"]) .debate .lt{background:#191917;color:#F6F3EA} :root:not([data-theme="light"]) .debate .dA{background:color-mix(in srgb,var(--hl-y) 78%,var(--paper))} :root:not([data-theme="light"]) .debate .dB{background:color-mix(in srgb,var(--hl-p) 78%,var(--paper))} :root:not([data-theme="light"]) .debate button{border-color:#ECE8DD;box-shadow:4px 4px 0 #ECE8DD}
