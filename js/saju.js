@@ -27,7 +27,7 @@ function report(r){
   const R=mix(dayStem(r.sol.y,r.sol.m,r.sol.d),cur), s=R.stem, g=group(cur), code=encode(r.v);
   history.replaceState(null,"","#m="+code);
   const ax=R.axes.map(a=>`<tr class="sj-${a.st}"><td>${a.name}</td><td class="sj-c">${a.saju||"·"}</td><td class="sj-c">${a.mbti}</td><td><mark class="c hl-${a.st==="same"?"y":a.st==="diff"?"p":"b"}">${a.st==="same"?"일치":a.st==="diff"?"불일치":"자유"}</mark></td></tr>`).join("");
-  $("#out").innerHTML=`<section class="cover sj-cover g-${g}"><span class="stamp">${R.pct>=68?"일치 판정":R.pct>=52?"반반 판정":"반전 판정"} · ${R.pct}%</span>
+  $("#out").innerHTML=`<section class="cover sj-cover g-${g}"><span class="stamp">${R.pct>=60?"일치 판정":R.pct>=40?"반반 판정":"반전 판정"} · ${R.pct}%</span>
       <div class="eyebrow">공동 연구 보고서 · MBTI × 사주</div>
       <div class="sj-pair"><span class="sj-h hl-${ELC[s.el]}">${s.h}<small>${s.kr}</small></span><span class="sj-x">×</span><span class="sj-t hl-${HL[g]}">${cur}<small>${R.tempName}</small></span></div>
       <div class="nk">${esc(R.name)}</div>
@@ -35,8 +35,8 @@ function report(r){
       <div class="sj-sync"><span>운명 싱크로율</span><b>${R.pct}%</b><div class="sj-bar"><i style="width:${R.pct}%"></i></div><p>${R.level}</p></div></section>
     <h2><span class="n hl-y">1</span>네 글자 대조표</h2>
     <table class="tbl sj-tbl"><tr><th>축</th><th>사주 기운</th><th>내 유형</th><th>판정</th></tr>${ax}</table>
-    <p class="small muted">사주로 본 기운은 <b>${R.sajuType.replace(/\?/g,"·")}</b> 쪽이에요. (·은 어느 쪽도 괜찮은 자유 칸)</p>
-    <h2><span class="n hl-m">2</span>둘이 같은 말을 하는 곳: ${esc(R.mixTitle)}</h2><p>${esc(R.mixText)}</p>
+    <p class="small muted">사주로 본 기운은 <b>${R.sajuType.replace(/\?/g,"·")}</b> 쪽이에요.${R.sajuType.includes("?")?" (·은 어느 쪽도 괜찮은 자유 칸)":""}</p>
+    <h2><span class="n hl-m">2</span>${R.same.length?"둘이 같은 말을 하는 곳":"두 기운이 만나는 곳"}: ${esc(R.mixTitle)}</h2><p>${esc(R.mixText)}</p>
     ${R.same.length?`<div class="chips">${R.same.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}
     <h2><span class="n hl-p">3</span>숨은 모습</h2>
     ${R.hidden.length?`<ol class="refs">${R.hidden.map(h=>`<li>${esc(h)}</li>`).join("")}</ol>`:`<p>네 글자 모두 같은 쪽을 가리켜요. 겉과 속이 같은 보기 드문 '그대로형'이에요.</p>`}
