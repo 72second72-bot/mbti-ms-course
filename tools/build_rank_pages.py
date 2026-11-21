@@ -25,7 +25,8 @@ def one(k,i,tp):
         cap=f"표 1. {esc(t)}"
         tbl=f'<table class="tbl"><tr><th>순위</th><th>유형과 관찰 기록</th></tr>{rows}</table>'
     else:
-        rows="".join(f'<tr class="g-{group(ty)}"><td class="ty">{ty}</td><td>{f'<mark class="c hl-p"><b>{esc(tp["rows"][ty])}</b></mark>' if ty==tp["pick"] else esc(tp["rows"][ty])}<span><a href="/types/{ty}.html">{esc(T[ty]["nick"])}</a></span></td></tr>' for ty in TYPES)
+        cell=lambda ty:'<mark class="c hl-p"><b>'+esc(tp["rows"][ty])+'</b></mark>' if ty==tp["pick"] else esc(tp["rows"][ty])   # 파이썬 3.11 호환 (2026-11-21)
+        rows="".join(f'<tr class="g-{group(ty)}"><td class="ty">{ty}</td><td>{cell(ty)}<span><a href="/types/{ty}.html">{esc(T[ty]["nick"])}</a></span></td></tr>' for ty in TYPES)
         desc=f"{t}: {tp['pick']}는 '{tp['rows'][tp['pick']]}'. 16유형 전부의 {tp['title']}를 한눈에."
         lead=f"같은 상황, 16가지 다른 이유. MBTI 석사과정 연구진의 현장 관찰 기록이에요."
         cap=f"표 1. 16유형의 {esc(tp['title'])} (분홍 칸: 연구진 최다 득표)"

@@ -56,7 +56,8 @@ def day_chart(t,day):
     grid="".join(f'<line x1="{X(h)}" y1="{TOP}" x2="{X(h)}" y2="{H-BOT}" class="dc-g"/><text x="{X(h)}" y="{H-BOT+18}" class="dc-t">{h}시</text>' for h in (6,9,12,15,18,21,24))
     dots="".join(f'<g class="dc-p"><circle cx="{x:.1f}" cy="{y:.1f}" r="13"/><text x="{x:.1f}" y="{y+4.5:.1f}">{i+1}</text></g>' for i,(x,y) in enumerate(pts))
     bands="".join(f'<rect x="{X(a)}" y="{TOP}" width="{X(b)-X(a)}" height="{H-TOP-BOT}" class="dc-b {c}"/><text x="{(X(a)+X(b))/2}" y="{TOP+14}" class="dc-bt">{n}</text>' for a,b,c,n in ((6,12,"m","아침"),(12,18,"d","낮"),(18,21,"e","저녁"),(21,24,"n","밤")))
-    sun=f'<g class="dc-sun" transform="translate({X(12)},{TOP-2})"><circle r="9"/>{"".join(f'<line x1="0" y1="-13" x2="0" y2="-17" transform="rotate({a})"/>' for a in range(0,360,45))}</g>'
+    rays="".join(f'<line x1="0" y1="-13" x2="0" y2="-17" transform="rotate({a})"/>' for a in range(0,360,45))   # 따옴표 겹친 f-string은 파이썬 3.11(GitHub 자동 작업)에서 문법 오류라 따로 (2026-11-21)
+    sun=f'<g class="dc-sun" transform="translate({X(12)},{TOP-2})"><circle r="9"/>{rays}</g>'
     moon=f'<path class="dc-moon" d="M{X(23)} {TOP-12}a10 10 0 1 0 9 14a8 8 0 1 1 -9 -14z"/>'
     pk=max(range(len(pts)),key=lambda i:-pts[i][1]); px,py=pts[pk]; px=min(max(px,L+40),W-R-40)
     peak=f'<g class="dc-pk"><rect x="{px-38}" y="{py+18}" width="76" height="20" rx="3"/><text x="{px}" y="{py+32}">에너지 최고</text></g>'
