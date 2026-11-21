@@ -66,7 +66,7 @@ function show(){
   const row=TYPES.map(t=>[t,score(a,t)]);
   const url=`${SITE.url}/match.html#${a}-${b}${rel==="lover"?"":"-"+rel}`;
   document.getElementById("out").innerHTML=`
-    <div class="relpick">${Object.entries(REL).map(([k,[l]])=>`<button data-r="${k}" class="${k===rel?"on":""}">${l} 궁합</button>`).join("")}</div>
+    <div class="relpick" role="radiogroup" aria-label="공동 연구 유형"><span class="lab">공동 연구 유형</span>${Object.entries(REL).map(([k,[l]])=>`<button type="button" role="radio" aria-checked="${k===rel}" data-r="${k}" class="${k===rel?"on":""}"><i aria-hidden="true"></i>${l}</button>`).join("")}</div>
     <div class="vs-ch"><a href="/types/${a}.html"><img src="/img/char/${a}.webp" alt="${a} 캐릭터" width="300" height="340"></a><span class="vs-h">${s>=70?`<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C8 24 2 17 2 10.5 2 5.6 5.9 2 10.6 2c3.9 0 6.9 2.2 9.4 5.6C22.5 4.2 25.5 2 29.4 2 34.1 2 38 5.6 38 10.5 38 17 32 24 20 33Z" fill="${s>=85?"var(--stamp)":"none"}" stroke="var(--stamp)" stroke-width="3.2" stroke-linejoin="round"/></svg>`:"?"}</span><a href="/types/${b}.html"><img class="flip" src="/img/char/${b}.webp" alt="${b} 캐릭터" width="300" height="340"></a>${s>=85?'<span class="stamp" data-c="p" data-side="c">찰떡 인증</span>':""}</div>
     <div class="vs"><a href="/types/${a}.html">${a}</a><span>×</span><a href="/types/${b}.html">${b}</a></div>
     <div class="muted" style="text-align:center">${esc(T[a].nick)} × ${esc(T[b].nick)}</div>
