@@ -1,0 +1,112 @@
+<!--
+  MBTI 석사과정 연구 노트(티스토리) 배너 (2026-11-21 운영자 '내팔내본처럼 배너 + 바로가기 버튼')
+  · 내팔내본은 커버 '그림'(Odyssey .area-promotion 배경)이라 눌리는 버튼이 없음 → 여기는 진짜 HTML 배너(글자·버튼이 다 눌림)
+  · 넣는 곳: 꾸미기 → 스킨 편집 → html 편집
+      ① <style id="msb-css"> … </style> 안의 CSS → CSS 탭이 아니라 HTML 탭의 ms-skin 블록 끝(</style> 바로 앞)에 붙임
+      ② <div class="msb-wrap"> … </div> 한 덩어리 → HTML 탭에서 머리줄(header) 끝나는 곳 바로 다음, 글 목록·본문 상자보다 앞
+  · 첫 화면·카테고리·태그 목록 = 큰 배너(.msb-full), 글 화면(body id tt-body-page) = 한 줄 띠(.msb-mini)
+  · 그림·아이콘은 사이트 주소(https://mbti-ms-course.vercel.app/img/…)를 그대로 씀 → 사이트 그림이 바뀌면 같이 바뀜
+  · 링크는 새 탭(블로그는 그대로 남음). 글자는 Pretendard(ms-skin에서 이미 불러옴)
+-->
+<style id="msb-css">
+/* ===== MBTI 석사과정 블로그 배너 (msb) 2026-11-21 ===== */
+.msb-wrap{max-width:1020px;margin:30px auto 6px;padding:0;box-sizing:border-box;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#191917;word-break:keep-all}
+.msb-wrap *{box-sizing:border-box}
+.msb-wrap a{text-decoration:none!important}
+.msb-mini{display:none}
+#tt-body-page .msb-full{display:none}
+#tt-body-page .msb-mini{display:flex}
+/* 큰 배너 */
+.msb-full{position:relative;display:grid;grid-template-columns:1fr 330px;gap:10px;padding:30px 34px 28px;background:#FFFEF9;border:1.5px solid #191917;border-radius:8px;box-shadow:6px 6px 0 #191917;
+  background-image:linear-gradient(#EFEADD 1px,transparent 1px),linear-gradient(90deg,#EFEADD 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px}
+.msb-tape{position:absolute;top:-1px;left:30px;padding:6px 16px 5px;background:#FFE45A;font-size:13px;font-weight:800;letter-spacing:.02em;transform:rotate(-2deg);box-shadow:0 2px 4px rgba(0,0,0,.12);
+  clip-path:polygon(0 0,100% 0,97% 20%,100% 40%,97% 60%,100% 80%,97% 100%,0 100%,3% 80%,0 60%,3% 40%,0 20%)}
+.msb-txt{position:relative;z-index:1;padding-top:16px}
+.msb-ttl{margin:0 0 10px;font-size:34px;line-height:1.22;font-weight:900;letter-spacing:-.02em;color:#191917}
+.msb-ttl mark{background:linear-gradient(transparent 52%,#FFE45A 52%,#FFE45A 92%,transparent 92%);color:inherit;padding:0 2px}
+.msb-sub{margin:0 0 18px;font-size:16px;line-height:1.55;color:#625D51;font-weight:600}
+.msb-btns{display:flex;flex-wrap:wrap;gap:10px 10px}
+.msb-br{flex-basis:100%;height:0}   /* PC: 큰 버튼 한 줄, 나머지 넷 한 줄 */
+.msb-b{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 15px;border:1.5px solid #191917;border-radius:6px;background:#FFFEF9;color:#191917!important;font-size:14.5px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:3px 3px 0 var(--c,#FFE45A);transition:transform .15s,box-shadow .15s}
+.msb-b img{width:17px;height:17px;display:block}
+.msb-b:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--c,#FFE45A)}
+.msb-b.go{background:#191917;color:#FFFEF9!important;--c:#FFE45A;padding:0 18px}
+.msb-b.go img{filter:invert(1)}
+.msb-b.go b{color:#FFE45A;font-weight:900}
+.msb-foot{margin-top:16px;font-size:13px;color:#625D51;font-weight:700}
+.msb-foot a{color:#191917!important;border-bottom:1.5px solid #FFE45A}
+.msb-foot i{font-style:normal;margin:0 6px;color:#B9B1A0}
+/* 오른쪽 캐릭터 넷 (기질마다 하나) */
+.msb-chars{position:relative;align-self:end;height:210px;margin:0 -10px -36px 0}   /* 발끝이 아래 테두리를 살짝 밟고 나옴 */
+.msb-chars img{position:absolute;bottom:0;height:auto;filter:drop-shadow(2px 3px 0 rgba(25,25,23,.10))}
+.msb-chars .c1{left:0;width:118px;bottom:8px;transform:rotate(-4deg)}
+.msb-chars .c2{left:76px;width:132px;z-index:2}
+.msb-chars .c3{left:166px;width:120px;bottom:6px;z-index:1;transform:rotate(3deg)}
+.msb-chars .c4{left:238px;width:104px;bottom:14px;transform:rotate(6deg)}
+.msb-chars .sp{position:absolute;font-size:22px;color:#FFB8CC;font-weight:900}
+/* 글 화면: 한 줄 띠 */
+.msb-mini{align-items:center;gap:12px;flex-wrap:wrap;padding:11px 14px 11px 12px;background:#FFFEF9;border:1.5px solid #191917;border-radius:8px;box-shadow:4px 4px 0 #191917}
+.msb-mini .face{width:44px;height:44px;flex:none;border-radius:50%;background:#FFE45A;border:1.5px solid #191917;overflow:hidden}
+.msb-mini .face img{width:100%;height:100%;display:block}
+.msb-mini .t{flex:1 1 220px;font-size:15px;font-weight:800;line-height:1.35}
+.msb-mini .t small{display:block;font-size:12.5px;font-weight:600;color:#625D51;margin-top:2px}
+.msb-mini .msb-btns{gap:8px}
+.msb-mini .msb-b{height:36px;padding:0 12px;font-size:13.5px}
+/* 휴대폰 */
+@media (max-width:767px){
+  .msb-wrap{margin:18px 16px 4px}
+  .msb-full{grid-template-columns:1fr;padding:30px 18px 20px;box-shadow:4px 4px 0 #191917}
+  .msb-tape{left:16px;font-size:12px}
+  .msb-txt{padding-top:12px}
+  .msb-ttl{font-size:26px;padding-right:92px}
+  .msb-sub{font-size:14.5px;margin-bottom:14px}
+  .msb-chars{position:absolute;right:8px;top:30px;width:96px;height:90px;margin:0}
+  .msb-chars .c1,.msb-chars .c4{display:none}
+  .msb-chars .c2{left:0;width:58px;bottom:0}
+  .msb-chars .c3{left:40px;width:54px;bottom:2px}
+  .msb-br{display:none}
+  .msb-chars .sp{display:none}
+  .msb-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .msb-b{justify-content:center;height:44px;padding:0 8px;font-size:14px}
+  .msb-b.go{grid-column:1/-1;height:48px;font-size:15.5px}
+  .msb-foot{margin-top:14px;font-size:12px;line-height:1.7}
+  .msb-mini{padding:10px 12px}
+  .msb-mini .t{flex-basis:calc(100% - 60px)}
+  .msb-mini .msb-btns{display:grid;grid-template-columns:1.5fr 1fr 1fr;width:100%;gap:8px}
+  .msb-mini .msb-b,.msb-mini .msb-b.go{grid-column:auto;height:40px;padding:0 6px;font-size:14px;justify-content:center}
+}
+</style>
+
+<div class="msb-wrap">
+  <div class="msb-full">
+    <span class="msb-tape">MBTI 석사과정 · 무료 MBTI 연구소</span>
+    <div class="msb-txt">
+      <p class="msb-ttl">당신의 유형을 <mark>연구</mark>해 드립니다</p>
+      <p class="msb-sub">무료 MBTI 검사부터 16유형 학위논문·궁합·매일 세미나까지.<br>앱도 가입도 없이, 사이트에서 바로 해 보세요.</p>
+      <div class="msb-btns">
+        <a class="msb-b go" href="https://mbti-ms-course.vercel.app/test.html" target="_blank" rel="noopener"><img src="https://mbti-ms-course.vercel.app/img/i/pencil.svg" alt="">무료 MBTI 검사 받기 <b>→</b></a><span class="msb-br"></span>
+        <a class="msb-b" style="--c:#D3C2FF" href="https://mbti-ms-course.vercel.app/types/" target="_blank" rel="noopener"><img src="https://mbti-ms-course.vercel.app/img/i/book.svg" alt="">16유형 학위논문</a>
+        <a class="msb-b" style="--c:#FFB8CC" href="https://mbti-ms-course.vercel.app/match.html" target="_blank" rel="noopener"><img src="https://mbti-ms-course.vercel.app/img/i/heart.svg" alt="">MBTI 궁합</a>
+        <a class="msb-b" style="--c:#AFD6FF" href="https://mbti-ms-course.vercel.app/today/" target="_blank" rel="noopener"><img src="https://mbti-ms-course.vercel.app/img/i/calendar.svg" alt="">오늘의 세미나</a>
+        <a class="msb-b" style="--c:#A6E8CC" href="https://mbti-ms-course.vercel.app/games.html" target="_blank" rel="noopener"><img src="https://mbti-ms-course.vercel.app/img/i/spark.svg" alt="">MBTI 게임</a>
+      </div>
+      <div class="msb-foot"><a href="https://mbti-ms-course.vercel.app/" target="_blank" rel="noopener">mbti-ms-course.vercel.app</a><i>·</i>인스타 <a href="https://www.instagram.com/mbti_ms.course/" target="_blank" rel="noopener">@mbti_ms.course</a></div>
+    </div>
+    <div class="msb-chars" aria-hidden="true">
+      <img class="c1" src="https://mbti-ms-course.vercel.app/img/char/INTJ.webp" alt="">
+      <img class="c2" src="https://mbti-ms-course.vercel.app/img/char/ENFP.webp" alt="">
+      <img class="c3" src="https://mbti-ms-course.vercel.app/img/char/ISTJ.webp" alt="">
+      <img class="c4" src="https://mbti-ms-course.vercel.app/img/char/ESFP.webp" alt="">
+      <span class="sp" style="left:58px;top:2px">✦</span><span class="sp" style="right:22px;top:30px;color:#AFD6FF">✦</span>
+    </div>
+  </div>
+  <div class="msb-mini">
+    <span class="face"><img src="https://mbti-ms-course.vercel.app/img/char/face/ENFP.webp" alt=""></span>
+    <span class="t">내 유형도 궁금하다면? 무료로 연구해 드려요<small>MBTI 석사과정 · 검사 · 16유형 · 궁합 · 매일 세미나</small></span>
+    <div class="msb-btns">
+      <a class="msb-b go" href="https://mbti-ms-course.vercel.app/test.html" target="_blank" rel="noopener"><img src="https://mbti-ms-course.vercel.app/img/i/pencil.svg" alt="">무료 검사 <b>→</b></a>
+      <a class="msb-b" style="--c:#D3C2FF" href="https://mbti-ms-course.vercel.app/types/" target="_blank" rel="noopener">16유형</a>
+      <a class="msb-b" style="--c:#FFB8CC" href="https://mbti-ms-course.vercel.app/match.html" target="_blank" rel="noopener">궁합</a>
+    </div>
+  </div>
+</div>
