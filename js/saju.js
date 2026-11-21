@@ -23,6 +23,22 @@ function read(){
   else if(new Date(Date.UTC(y,m-1,d)).getUTCMonth()!==m-1) return {err:"없는 날짜예요."};
   return {v:[getNick()||"",y,m,d,c,lp,cur,""],sol};
 }
+// 싱크로율 계산 노트 (2026-11-21 민수님 '왜 이 점수인지 마우스 올리거나 누르면', 내팔내본 mbti.html과 같은 내용): 글자마다 무게(뚜렷 2점·약함 1점·자유 칸 0점) → 일치한 글자 점수 ÷ 전체 점수
+const DOTS=["","●","●●"];
+function whyHTML(R){
+  const s=R.stem, tot=R.axes.reduce((a,x)=>a+x.w,0), got=R.axes.reduce((a,x)=>a+(x.st==="same"?x.w:0),0), free=R.axes.some(a=>a.st==="free");
+  const rows=R.axes.map(a=>a.st==="free"
+    ?`<tr class="sj-free"><td>${a.name}</td><td class="c">· / ${a.mbti}</td><td>자유 칸</td><td class="r">–</td></tr>`
+    :`<tr class="sj-${a.st}"><td>${a.name}</td><td class="c">${a.saju} / ${a.mbti}</td><td><span class="dt">${DOTS[a.w]}</span> ${a.w}점</td><td class="r">${a.st==="same"?`<mark class="c hl-y">+${a.w}</mark>`:"0"}</td></tr>`).join("");
+  return `<div class="sj-why" id="sjWhy" role="tooltip"><p class="eyebrow">계산 노트</p><p class="sj-wt">왜 ${R.pct}%일까?</p>
+    <p class="sj-wd">${s.kr}(${s.h}${EL_HANJA[s.el]})의 기운은 글자마다 무게가 달라요. 뚜렷한 성향은 <b>2점</b>, 약한 성향은 <b>1점</b>이에요.${free?" 어느 쪽도 괜찮은 자유 칸은 점수에 넣지 않아요.":""} 사주와 MBTI가 일치한 글자의 점수만 더해요.</p>
+    <table class="sj-wl"><tr><th>축</th><th class="c">사주 / MBTI</th><th>무게</th><th class="r">점수</th></tr>${rows}</table>
+    <p class="sj-wf">일치 <b>${got}점</b> ÷ 전체 <b>${tot}점</b> = <b>${R.pct}%</b></p></div>`;
+}
+const whyOpen=on=>{ const w=document.querySelector(".sj-qw"); if(!w) return; w.classList.toggle("open",on); w.querySelector(".sj-q")?.setAttribute("aria-expanded",on?"true":"false"); };
+document.addEventListener("click",e=>{ const b=e.target.closest?.(".sj-q"), w=document.querySelector(".sj-qw");
+  if(b){ whyOpen(!w.classList.contains("open")); return; } if(w&&!w.contains(e.target)) whyOpen(false); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") whyOpen(false); });
 function report(r){
   const R=mix(dayStem(r.sol.y,r.sol.m,r.sol.d),cur), s=R.stem, g=group(cur), code=encode(r.v);
   history.replaceState(null,"","#m="+code);
@@ -32,7 +48,7 @@ function report(r){
       <div class="sj-pair"><span class="sj-h hl-${ELC[s.el]}">${s.h}<small>${s.kr}</small></span><span class="sj-x">×</span><span class="sj-t hl-${HL[g]}">${cur}<small>${R.tempName}</small></span></div>
       <div class="nk">${esc(R.name)}</div>
       <p class="one">타고난 <b>${s.img}(${s.h}${EL_HANJA[s.el]})</b>의 기운에 <b>${cur}</b>의 방식으로 살고 있어요.</p>
-      <div class="sj-sync"><span>운명 싱크로율</span><b>${R.pct}%</b><div class="sj-bar"><i style="width:${R.pct}%"></i></div><p>${R.level}</p></div></section>
+      <div class="sj-sync"><span class="sj-lab">운명 싱크로율<span class="sj-qw"><button type="button" class="sj-q" aria-expanded="false" aria-controls="sjWhy">왜 ${R.pct}%?</button>${whyHTML(R)}</span></span><b>${R.pct}%</b><div class="sj-bar"><i style="width:${R.pct}%"></i></div><p>${R.level}</p></div></section>
     <h2><span class="n hl-y">1</span>네 글자 대조표</h2>
     <table class="tbl sj-tbl"><tr><th>축</th><th>사주 기운</th><th>내 유형</th><th>판정</th></tr>${ax}</table>
     <p class="small muted">사주로 본 기운은 <b>${R.sajuType.replace(/\?/g,"·")}</b> 쪽이에요.${R.sajuType.includes("?")?" (·은 어느 쪽도 괜찮은 자유 칸)":""}</p>
