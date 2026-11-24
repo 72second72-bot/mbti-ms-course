@@ -33,7 +33,8 @@ const DIFF=[["E","I","노는 방식(에너지 충전법)"],["S","N","대화 주�
 let rows=[];
 function init(){
   const h=location.hash.match(/g=([^&]+)/);
-  if(h){ rows=decodeURIComponent(h[1]).split("~").map(x=>{const [n,t]=x.split("."); return {n:n||"",t:TYPES.includes(t)?t:"ENFP"};}).slice(0,10); }
+  if(h){ let raw=""; try{ raw=decodeURIComponent(h[1]); }catch(e){}   // 깨진 링크면 빈 칸으로 (2026-11-24)
+    rows=raw.split("~").filter(Boolean).map(x=>{const [n,t]=x.split("."); return {n:(n||"").slice(0,8),t:TYPES.includes(t)?t:"ENFP"};}).slice(0,10); }
   if(rows.length<2) rows=[{n:"나",t:myType()||"ENFP"},{n:"",t:"INFJ"},{n:"",t:"ESTJ"}];
   draw(); if(h) analyze();
 }

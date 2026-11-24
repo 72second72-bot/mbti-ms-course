@@ -20,7 +20,8 @@ jobs:
           PYTHONUNBUFFERED: "1"
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: python tools/engage.py ${{ inputs.mode || 'build' }}
+          MODE: ${{ inputs.mode || 'build' }}   # 입력값은 명령에 바로 넣지 않고 환경 변수로 (2026-11-24 보안 점검)
+        run: python tools/engage.py "$MODE"
       - if: ${{ github.event_name == 'schedule' || inputs.commit == 'true' }}
         run: |
           git config user.name "황민수"; git config user.email "72second72@gmail.com"

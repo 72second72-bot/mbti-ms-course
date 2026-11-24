@@ -14,11 +14,15 @@ const kst=t=>new Date(t).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"nu
 
 async function call(fn,body){
   const r=await rpc(fn,body); const j=await r.json().catch(()=>null);
-  if(!r.ok) throw new Error(j?.message||("오류 "+r.status)); return j;
+  if(!r.ok) throw new Error(j?.message||("오류 "+r.status));
+  // 보안 보강 4차(supabase/mbti_update_3.sql, 2026-11-24): 틀리면 에러 대신 {error:"pw"|"locked"} (purge_before는 -1/-2)
+  if(j&&j.error==="locked"||j===-2) throw new Error("비밀번호를 여러 번 틀려서 10분 동안 잠겼어요. 잠시 뒤에 다시 해 주세요.");
+  if(j&&j.error==="pw"||j===-1) throw new Error("비밀번호가 맞지 않아요");
+  return j;
 }
 $("#login").onsubmit=async e=>{
   e.preventDefault(); pw=$("#pw").value; $("#lmsg").textContent="확인 중…";
-  try{ await load(); try{sessionStorage.setItem("mbti_admin",pw); localStorage.setItem("mbti_admin_dev","1");}catch(e){} }catch(err){ $("#lmsg").textContent=/비밀번호/.test(err.message)?"비밀번호가 맞지 않아요.":"연결 실패: "+err.message; }
+  try{ await load(); try{sessionStorage.setItem("mbti_admin",pw); localStorage.setItem("mbti_admin_dev","1");}catch(e){} }catch(err){ $("#lmsg").textContent=/잠겼/.test(err.message)?err.message:/비밀번호/.test(err.message)?"비밀번호가 맞지 않아요.":"연결 실패: "+err.message; }
 };
 if(pw) load().catch(()=>{});
 
@@ -182,13 +186,14 @@ function render(S,P,E,A,V){
     const rows=await call("get_records",{pw,d_from:$("#d1").value,d_to:$("#d2").value});
     if(!rows.length) return alert("그 기간에 기록이 없어요.");
     const cols=["created_at","kind","page","type","pct","quick","game","score","result","target","device","os","browser","screen","src","referrer","revisit","via_share","detail"];
-    const cell=v=>{if(v==null)return""; if(typeof v==="object")v=JSON.stringify(v); v=String(v); return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;};
+    // 엑셀 수식 막기(2026-11-24): =·+·-·@로 시작하는 글자(숫자 제외)는 앞에 ' 를 붙여 글자로만 보이게 — 누구나 통계 기록을 보낼 수 있어서
+    const cell=v=>{if(v==null)return""; if(typeof v==="object")v=JSON.stringify(v); v=String(v); if(/^[=+\-@\t\r]/.test(v)&&!/^-?\d+(\.\d+)?$/.test(v))v="'"+v; return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;};
     const csv="﻿"+[cols.join(","),...rows.map(r=>cols.map(c=>cell(c==="created_at"?new Date(r[c]).toLocaleString("sv-SE",{timeZone:"Asia/Seoul"}):r[c])).join(","))].join("\n");
     const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=`mbti_기록_${$("#d1").value}_${$("#d2").value}.csv`; a.click();
   };
   $("#purge").onclick=async()=>{
     const d=$("#d3").value; if(!d) return alert("날짜를 골라 주세요.");
     if(!confirm(`${d} 이전 기록을 모두 지울까요? 되돌릴 수 없어요.`)) return;
-    const k=await call("purge_before",{pw,d}); $("#pmsg").textContent=`${n(k)}줄을 지웠어요.`; load();
+    try{ const k=await call("purge_before",{pw,d}); $("#pmsg").textContent=`${n(k)}줄을 지웠어요.`; load(); }catch(err){ alert(err.message); }
   };
 }

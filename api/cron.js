@@ -15,7 +15,8 @@ const JOBS = {
   pair:       { wf: "pair_post.yml" },                                        // 수·일 21:00 궁합 관찰 기록
 };
 module.exports = async (req, res) => {
-  if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) return res.status(401).send("unauthorized");
+  const want = Buffer.from(`Bearer ${process.env.CRON_SECRET || ""}`), got = Buffer.from(String(req.headers.authorization || ""));
+  if (!process.env.CRON_SECRET || got.length !== want.length || !require("crypto").timingSafeEqual(got, want)) return res.status(401).send("unauthorized");
   const j = JOBS[(req.query || {}).job];
   if (!j) return res.status(400).send("unknown job");
   const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${j.wf}/dispatches`, {

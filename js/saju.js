@@ -73,6 +73,6 @@ $("#sjBirth").addEventListener("keydown",e=>{if(e.key==="Enter") $("#sjGo").clic
 const h=location.hash.match(/m=([\w-]+)/), q=(new URLSearchParams(location.search).get("t")||"").toUpperCase(), v=h&&decode(h[1]);
 if(/^[EI][SN][TF][JP]$/.test(q)) cur=q;
 if(Array.isArray(v)&&v.length>=7){ const [,y,m,d,c,lp,t]=v; if(/^[EI][SN][TF][JP]$/.test(t)) cur=t;
-  $("#sjBirth").value=`${y}${String(m).padStart(2,"0")}${String(d).padStart(2,"0")}`; const r=document.querySelector(`input[name=sjCal][value="${c||"s"}"]`); if(r) r.checked=true; $("#sjLeap").checked=!!+lp; $("#sjLeapW").hidden=c!=="l";
+  $("#sjBirth").value=`${y}${String(m).padStart(2,"0")}${String(d).padStart(2,"0")}`; const r=document.querySelector(`input[name=sjCal][value="${c==="l"?"l":"s"}"]`); if(r) r.checked=true; $("#sjLeap").checked=!!+lp; $("#sjLeapW").hidden=c!=="l";
   picker(); const rr=read(); if(!rr.err) report(rr); }
 else picker();
