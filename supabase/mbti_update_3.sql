@@ -184,7 +184,6 @@ declare
 begin
   if k is null or k not in ('visit','test','game','share','insta','ad') then return; end if;
   if length(p::text) > 3000 then return; end if;
-  -- 폭주 막기 (2026-11-24): 1분 300건·1시간 6,000건이 넘으면 버림
   if (select count(*) from mbti.events where created_at > now() - interval '1 minute') >= 300
      or (select count(*) from mbti.events where created_at > now() - interval '1 hour') >= 6000 then return; end if;
   if t !~ '^[EI][SN][TF][JP]$' then t := null; end if;
