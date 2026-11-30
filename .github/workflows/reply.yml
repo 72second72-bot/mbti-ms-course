@@ -2,7 +2,7 @@
 name: 인스타 댓글 답글
 on:
   schedule:
-    - cron: "23 * * * *"     # 매시 23분 (GitHub 예약은 늦거나 빠질 수 있음. 비공개 저장소 무료 실행 시간 고려해 1시간 간격)
+    - cron: "23 */6 * * *"   # 6시간마다 (2026-11-30 무료 실행 시간 초과로 정리, 실시간 답글은 api/ig-webhook.js가 함)
   workflow_dispatch: {}
 jobs:
   reply:
