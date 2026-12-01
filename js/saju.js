@@ -1,7 +1,7 @@
 // ===== 연구실 05: MBTI × 사주 (2026-11-11 운영자 승인, 내팔내본 mbti.html과 연결) =====
 // 생년월일 → 태어난 날의 천간(일간), 내 유형과 겹쳐 보기. 계산·문장은 js/mbti_saju.js(내팔내본과 같은 파일, 고치면 양쪽 다 복사)
 // 생년월일은 서버로 보내지 않음(방문 기록만 common.js가 남김). 공유 #m=코드 [이름, 년, 월, 일, 양음, 윤달, 유형, 성별]
-import {group,esc,myType,SITE,getNick} from "/js/common.js";
+import {group,esc,myType,SITE,getNick,log} from "/js/common.js";
 import {shareBox} from "/js/card.js";
 import {STEMS,EL_HANJA,NOUN,mix,dayStem,lunarToSolar,encode,decode,SITES} from "/js/mbti_saju.js";
 const $=s=>document.querySelector(s), AX=[["E","I"],["S","N"],["T","F"],["J","P"]];
@@ -42,6 +42,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") whyOpen(false); })
 function report(r){
   const R=mix(dayStem(r.sol.y,r.sol.m,r.sol.d),cur), s=R.stem, g=group(cur), code=encode(r.v);
   history.replaceState(null,"","#m="+code);
+  log("game",{game:"saju",type:cur,score:R.pct,result:R.name,detail:{stem:s.h,kr:s.kr}});   // 관리자 '이용 기록': 유형·일간·싱크로율만 (생년월일은 보내지 않음)
   const ax=R.axes.map(a=>`<tr class="sj-${a.st}"><td>${a.name}</td><td class="sj-c">${a.saju||"·"}</td><td class="sj-c">${a.mbti}</td><td><mark class="c hl-${a.st==="same"?"y":a.st==="diff"?"p":"b"}">${a.st==="same"?"일치":a.st==="diff"?"불일치":"자유"}</mark></td></tr>`).join("");
   $("#out").innerHTML=`<section class="cover sj-cover g-${g}"><span class="stamp">${R.pct>=60?"일치 판정":R.pct>=40?"반반 판정":"반전 판정"} · ${R.pct}%</span>
       <div class="eyebrow">공동 연구 보고서 · MBTI × 사주</div>

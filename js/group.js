@@ -108,7 +108,7 @@ function analyze(){
     card:{hl:"#FFE45A",eyebrow:"우리 모임 연구",big:avg+"점",nick:team,one:R.map(r=>r.t).join(" · "),
       bars:AX.map(([a,b],k)=>[a,b,Math.round(cnt[k]/n*100)]),stamp:["공동","연구"],foot:"우리 모임 MBTI 케미"},
     extra:[["heart","궁합 보기","/match.html","p"],["refresh","나도 검사","/test.html","o"]]});
-  log("game",{game:"group",score:avg,result:team});
+  log("game",{game:"group",score:avg,result:team,detail:{types:R.map(r=>r.t)}});   // 이름은 빼고 유형만
   $("#out").scrollIntoView({behavior:"smooth"});
 }
 init();

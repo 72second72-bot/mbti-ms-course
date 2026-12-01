@@ -3,7 +3,7 @@
 // 이름·생년월일·IP는 보내지 않는다. 검사 답 하나하나도 보내지 않고 결과(유형·비율)만.
 export const SUPABASE_URL="https://novxbimaerfjszsxejlt.supabase.co";
 export const SUPABASE_KEY="sb_publishable_p82EsZl6VDU7vrWJe6o97g_GET-soPr";
-export const statsOn=()=>!!(SUPABASE_URL&&SUPABASE_KEY)&&!/^\/manage/.test(location.pathname)&&location.hostname!=="localhost";
+export const statsOn=()=>!!(SUPABASE_URL&&SUPABASE_KEY)&&!/^\/manage/.test(location.pathname)&&location.hostname!=="localhost"&&!/[?&]adm=1/.test(location.search);   // ?adm=1 = 관리자 '결과 보기'로 연 페이지(통계 제외)
 
 export function rpc(fn,body,{keepalive=false}={}){
   const h={"Content-Type":"application/json","apikey":SUPABASE_KEY,"Content-Profile":"mbti","Accept-Profile":"mbti"};
@@ -31,7 +31,8 @@ function context(){
     screen:w<400?"~399":w<768?"400~767":w<1280?"768~1279":"1280~",src,referrer:ref||null,via_share:/#p=|#[EI][SN][TF][JP]-/.test(location.hash),revisit};
   return ctx;
 }
-// kind: visit / test / game / share,  data: {type, pct, quick, game, score, result, target}
+// kind: visit / test / game / share,  data: {type, pct, quick, game, score, result, target, detail}
+// detail(2026-12-01, 관리자 '이용 기록'): 결과만 담은 작은 객체(400자 이하) — 궁합 관계·사주 일간·모임 유형 목록. 이름·생년월일은 넣지 않음
 export function log(kind,data={}){
   if(!statsOn()) return;
   try{ rpc("log_event",{p:{kind,page:location.pathname.replace(/index\.html$/,""),...context(),...data}},{keepalive:true}).catch(()=>{}); }catch(e){}

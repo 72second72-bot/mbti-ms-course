@@ -6,6 +6,9 @@
 --    예전 _check는 틀리면 에러를 내서 요청 전체가 취소돼 '틀린 횟수'를 남길 수 없었음 →
 --    관리자 함수들이 에러 대신 {"error":"pw"|"locked"}(purge_before는 -1/-2)를 돌려줌. 관리자 페이지(js/admin.js)는 두 방식 모두 처리
 --    새 비밀번호를 정할 때 암호화 강도 bf 10 (지금 비밀번호는 그대로 쓰임)
+-- ③ 이용 기록 자세히 (2026-12-01 운영자 '검사·궁합·MBTI×사주 기록을 내팔내본처럼, 개인정보 없이 결과만'):
+--    log_event가 게임 이름 saju를 받고, test·game의 detail(작은 jsonb, 400자 이하: 궁합 관계·사주 일간·모임 유형 목록 등)을 남김
+--    get_log(pw, period): 기간 안의 test·game 기록(최신순, 최대 3,000건) → 관리자 '이용 기록' 탭
 -- 실행: Supabase SQL Editor에서 이 파일 전체를 한 번 실행 (mbti 스키마만 바꿈, public·saju·HMS는 건드리지 않음)
 -- 순서: 사이트(admin.js)를 먼저 배포한 뒤 실행
 -- =====================================================================
@@ -199,11 +202,12 @@ begin
     left(p->>'src', 20), left(p->>'referrer', 60),
     (p->>'revisit')::boolean, (p->>'via_share')::boolean,
     t, pc, (p->>'quick')::boolean,
-    case when p->>'game' in ('guess','dayquest','speed','balance','match','group','love','career','diploma') then p->>'game' end,
+    case when p->>'game' in ('guess','dayquest','speed','balance','match','group','love','career','diploma','saju') then p->>'game' end,
     (p->>'score')::int, left(p->>'result', 40),
     case when k = 'ad' then left(p->>'target', 30)
          when p->>'target' in ('share','copy','image','story') then p->>'target' end,
-    case when k = 'insta' and jsonb_typeof(p->'detail') = 'object' then p->'detail' end,
+    case when k = 'insta' and jsonb_typeof(p->'detail') = 'object' then p->'detail'
+         when k in ('test','game') and jsonb_typeof(p->'detail') = 'object' and length((p->'detail')::text) <= 400 then p->'detail' end,
     case when k = 'visit' then (p->>'new_today')::boolean end
   );
 exception when others then
@@ -214,3 +218,25 @@ revoke all on function mbti.log_event(jsonb), mbti.get_stats(text, text), mbti.g
   mbti.purge_before(text, date), mbti.get_ads(text, text), mbti.get_visits(text, text) from public;
 grant execute on function mbti.log_event(jsonb), mbti.get_stats(text, text), mbti.get_records(text, date, date),
   mbti.purge_before(text, date), mbti.get_ads(text, text), mbti.get_visits(text, text) to anon, authenticated;
+
+-- ③ 이용 기록 (검사·게임 한 건씩, 개인정보 없음)
+create or replace function mbti.get_log(pw text, period text default '7d') returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  today date := (now() at time zone 'Asia/Seoul')::date;
+  d0 date; r jsonb;
+begin
+  declare e text := mbti._ok(pw); begin if e is not null then return jsonb_build_object('error', e); end if; end;
+  d0 := case period when 'today' then today when '7d' then today-6 when '30d' then today-29 when '365d' then today-364
+        else coalesce((select (min(created_at) at time zone 'Asia/Seoul')::date from mbti.events), today) end;
+  select jsonb_build_object('from', d0, 'to', today, 'rows', coalesce(jsonb_agg(jsonb_build_object(
+      'at', s.created_at, 'kind', s.kind, 'game', s.game, 'type', s.type, 'pct', s.pct, 'quick', s.quick,
+      'score', s.score, 'result', s.result, 'detail', s.detail, 'page', s.page, 'device', s.device, 'src', s.src, 'via', s.via_share)
+      order by s.created_at desc), '[]'))
+  into r from (
+    select * from mbti.events where kind in ('test','game') and created_at >= (d0::timestamp at time zone 'Asia/Seoul')
+    order by created_at desc limit 3000) s;
+  return r;
+end $$;
+revoke all on function mbti.get_log(text, text) from public;
+grant execute on function mbti.get_log(text, text) to anon, authenticated;

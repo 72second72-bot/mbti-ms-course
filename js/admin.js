@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s), dash=$("#dash");
 let pw=""; try{pw=sessionStorage.getItem("mbti_admin")||"";}catch(e){}
 let period="7d";
 const PERIODS=[["today","오늘"],["7d","7일"],["30d","한 달"],["365d","1년"],["all","전체"]];
-const GAME={guess:"상황 퀴즈",dayquest:"하루 생존기",speed:"스피드 감별",balance:"밸런스 게임",match:"궁합",group:"우리 모임 연구",love:"연애 연구실",career:"진로 연구실",diploma:"학위 수여식"};
+const GAME={guess:"상황 퀴즈",dayquest:"하루 생존기",speed:"스피드 감별",balance:"밸런스 게임",match:"궁합",group:"우리 모임 연구",love:"연애 연구실",career:"진로 연구실",diploma:"학위 수여식",saju:"MBTI × 사주"};
 const KIND={visit:"방문",test:"검사",game:"게임",share:"공유"};
 const TARGET={share:"공유하기",copy:"링크 복사",image:"이미지 저장",story:"스토리 저장"};
 const GC={NT:"var(--nt)",NF:"var(--nf)",SJ:"var(--sj)",SP:"var(--sp)"};
@@ -33,7 +33,8 @@ async function load(){
   let E=null; try{E=await (await fetch("/engage/today.json?"+Date.now())).json();}catch(e){}
   let A=null; try{A=await call("get_ads",{pw,period});}catch(e){A={err:e.message};}   // 광고 클릭 (supabase/mbti_update_1.sql 실행 뒤부터)
   let V=null; try{V=await call("get_visits",{pw,period});}catch(e){}   // 방문 세 가지 (supabase/mbti_update_2.sql 실행 뒤부터)
-  render(S,P,E,A,V);
+  let L=null; try{L=await call("get_log",{pw,period});}catch(e){L={err:e.message};}   // 이용 기록 (supabase/mbti_update_3.sql 실행 뒤부터)
+  render(S,P,E,A,V,L);
 }
 
 // 오늘 들러 볼 게시물: 링크 열어 직접 댓글·팔로우 (자동으로 하지 않음 — 인스타 규칙)
@@ -116,7 +117,60 @@ function testRate(S,T){
   return `정밀 ${n(fd)}/${n(fv)} 열람 (${pc(fd,fv)}) · 빠른 ${n(T.quick)}/${n(qv)} (${pc(T.quick,qv)})`;
 }
 
-function render(S,P,E,A,V){
+// ===== 이용 기록 (2026-12-01 운영자 '검사·궁합·MBTI×사주 기록을 내팔내본처럼'): 개인정보 없이 결과만 한 건씩 + '결과 보기' =====
+// '결과 보기'는 ?adm=1을 붙여 열어서 통계에 안 잡힘(stats.js statsOn). 링크에 넣는 값은 모두 형식 확인(유형 4글자·숫자)
+const LCAT=[["all","전체"],["test","검사"],["match","궁합"],["saju","MBTI × 사주"],["group","모임"],["love","연애"],["career","진로"],["diploma","학위증"],["play","게임"]];
+const REL={lover:"연인",friend:"친구",coworker:"동료"};
+const SRC={direct:"직접",instagram:"인스타",kakao:"카톡",naver:"네이버",google:"구글",daum:"다음",facebook:"페이스북",youtube:"유튜브"};
+const isT=t=>/^[EI][SN][TF][JP]$/.test(t||"");
+const lcat=r=>r.kind==="test"?"test":["match","saju","group","love","career","diploma"].includes(r.game)?r.game:"play";
+function logRow(r){
+  const d=r.detail||{}, c=lcat(r); let what="", href="";
+  if(c==="test"){ const p=Array.isArray(r.pct)&&r.pct.length===4&&r.pct.every(x=>Number.isInteger(x))?r.pct:null;
+    what=`<b>${esc(r.type||"?")}</b> ${r.quick?"수시 20문항":"정규 60문항"}${p?` <span class="muted">E${p[0]}·S${p[1]}·T${p[2]}·J${p[3]}</span>`:""}`;
+    if(isT(r.type)) href=`/types/${r.type}.html?adm=1${p?"#p="+p.join("-"):""}`; }
+  else if(c==="match"){ const rel=REL[d.rel]?d.rel:"";
+    what=`<b>${esc(r.type||"?")} × ${esc(r.result||"?")}</b>${rel?" · "+REL[rel]:""}${r.score!=null?` · <b>${n(r.score)}점</b>`:""}`;
+    if(isT(r.type)&&isT(r.result)) href=`/match.html?adm=1#${r.type}-${r.result}${rel&&rel!=="lover"?"-"+rel:""}`; }
+  else if(c==="saju"){ what=`<b>${esc(r.type||"?")} × ${esc(d.stem||"")}${d.kr?"("+esc(d.kr)+")":""}</b> · 싱크로율 ${r.score!=null?n(r.score)+"%":"?"} <span class="muted">${esc(r.result||"")}</span>`; }
+  else if(c==="group"){ const ts=(Array.isArray(d.types)?d.types:[]).filter(isT).slice(0,10);
+    what=`${ts.length?ts.length+"명 · ":""}<b>${esc(r.result||"")}</b>${r.score!=null?` · ${n(r.score)}점`:""}${ts.length?` <span class="muted">${ts.join("·")}</span>`:""}`;
+    if(ts.length>=2) href=`/group.html?adm=1#g=${encodeURIComponent(ts.map(t=>"."+t).join("~"))}`; }
+  else if(c==="love"){ what=`연애 유형 <b>${esc(r.result||"?")}</b>`; if(/^[A-Za-z0-9_-]{1,12}$/.test(r.result||"")) href=`/love.html?adm=1#${r.result}`; }
+  else if(c==="career"||c==="diploma"){ what=`<b>${esc(r.type||"?")}</b>`; if(isT(r.type)) href=`/${c}.html?adm=1#${r.type}`; }
+  else what=`${esc(GAME[r.game]||r.game||"게임")} ${r.type?"<b>"+esc(r.type)+"</b> ":""}${r.score!=null?n(r.score)+"점 ":""}<span class="muted">${esc(r.result||"")}</span>`;
+  const lab=LCAT.find(x=>x[0]===c)?.[1]||"";
+  return `<tr data-c="${c}"><td class="num">${kst(r.at)}</td><td>${lab}${r.via?' <span class="muted small">(공유 링크)</span>':""}</td><td>${what}</td>
+    <td class="small">${r.device==="mobile"?"휴대폰":r.device==="pc"?"PC":""}${r.src?" · "+esc(SRC[r.src]||r.src):""}</td>
+    <td>${href?`<a class="small" href="${href}" target="_blank" rel="noopener">결과 보기</a>`:""}</td></tr>`;
+}
+function logSection(L){
+  const head=`<h2><span class="n hl-b">✎</span>이용 기록 <span class="muted small">(검사·궁합·사주·모임… 한 건씩, 이름·생년월일 없음)</span></h2>`;
+  if(!L||L.err||!Array.isArray(L.rows)) return head+`<p class="muted small">아직 볼 수 없어요. Supabase에 <b>supabase/mbti_update_3.sql</b>을 실행하면 그때부터 쌓여요.${L&&L.err?`<br><span class="bad">${esc(L.err)}</span>`:""}</p>`;
+  const R=L.rows, cnt={}; R.forEach(r=>{const c=lcat(r); cnt[c]=(cnt[c]||0)+1;});
+  const top=(rows,key,k=5)=>{const m={}; rows.forEach(r=>{const x=key(r); if(x) m[x]=(m[x]||0)+1;}); return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,k);};
+  const tm=top(R.filter(r=>lcat(r)==="match"),r=>isT(r.type)&&isT(r.result)?[r.type,r.result].sort().join(" × "):"");
+  const ts=top(R.filter(r=>lcat(r)==="saju"),r=>isT(r.type)?r.type+" × "+((r.detail||{}).stem||"?"):"");
+  const lst=(a,emp)=>a.length?`<ol class="small" style="margin:6px 0 0;padding-left:20px">${a.map(([k,v])=>`<li>${esc(k)} <span class="muted">${n(v)}번</span></li>`).join("")}</ol>`:`<p class="muted small">${emp}</p>`;
+  return head+`<div class="kpis">${LCAT.slice(1).map(([c,l],i)=>`<div class="kpi hl-${"ypmbvoyp"[i]}"><span>${l}</span><b>${n(cnt[c]||0)}</b></div>`).join("")}</div>
+  <div class="grid2" style="margin-top:12px"><div class="card"><p class="caption">많이 본 궁합 조합</p>${lst(tm,"아직 없어요")}</div>
+    <div class="card"><p class="caption">많이 본 MBTI × 사주 조합</p>${lst(ts,"아직 없어요")}</div></div>
+  <div class="lchips" style="display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px">${LCAT.map(([c,l],i)=>`<button class="btn sm ${i?"ghost":""}" data-lf="${c}">${l}${c==="all"?" "+n(R.length):cnt[c]?" "+n(cnt[c]):""}</button>`).join("")}</div>
+  <div style="overflow-x:auto"><table class="tbl small" id="ltbl"><tr><th>시각</th><th>종류</th><th>결과</th><th>기기·유입</th><th></th></tr></table></div>
+  <p style="margin-top:8px"><button class="btn sm ghost" id="lmore" style="display:none">더 보기</button> <span class="muted small">${R.length>=3000?"최근 3,000건까지만 보여요. 기간을 줄여 보세요.":""}</span></p>`;
+}
+function wireLog(L){
+  const tb=$("#ltbl"); if(!tb||!L||!Array.isArray(L.rows)) return;
+  let f="all", shown=100;
+  const draw=()=>{ const rows=L.rows.filter(r=>f==="all"||lcat(r)===f);
+    tb.innerHTML=`<tr><th>시각</th><th>종류</th><th>결과</th><th>기기·유입</th><th></th></tr>`+(rows.length?rows.slice(0,shown).map(logRow).join(""):`<tr><td colspan="5" class="muted">이 기간에는 기록이 없어요.</td></tr>`);
+    $("#lmore").style.display=rows.length>shown?"":"none"; };
+  dash.querySelectorAll("[data-lf]").forEach(b=>b.onclick=()=>{ f=b.dataset.lf; shown=100; dash.querySelectorAll("[data-lf]").forEach(x=>x.classList.toggle("ghost",x!==b)); draw(); });
+  $("#lmore").onclick=()=>{ shown+=100; draw(); };
+  draw();
+}
+
+function render(S,P,E,A,V,L){
   const T=S.totals, unitLab=S.unit==="hour"?r=>r.t.slice(11)+"시":S.unit==="month"?r=>r.t.slice(0,7):r=>r.t.slice(5,10).replace("-","/");
   const ser=k=>S.series.map(r=>({t:r.t,v:r[k]}));
   const rate=T.visit?Math.round(T.test/T.visit*100):0;
@@ -133,6 +187,8 @@ function render(S,P,E,A,V){
 
   <h2><span class="n hl-y">1</span>방문 추이</h2>${visitCards(V,T)}
   ${V?`<p class="caption">하루 1번 기준 방문자</p>${bars(V.series.map(r=>({t:r.t,v:r.daily})),{label:unitLab,h:110})}<p class="caption">페이지 본 횟수 (새로고침·재접속 모두)</p>`:""}${bars(ser("visit"),{label:unitLab})}
+  ${logSection(L)}
+
   <h2><span class="n hl-p">2</span>자격시험 완료 추이</h2>${bars(ser("test"),{label:unitLab,color:"var(--stamp)",h:110})}
 
   <h2><span class="n hl-m">3</span>결과 유형 분포 <span class="muted small">(자격시험 ${n(ttot)}건)</span></h2>
@@ -179,6 +235,7 @@ function render(S,P,E,A,V){
   <p style="margin-top:24px"><button class="linkbtn" id="logout">로그아웃</button> · <button class="linkbtn" id="undev">이 기기 등록 해제</button> <span class="small muted">(등록된 기기는 사이트 맨 아래에 “관리” 글자가 보여요)</span></p>`;
 
   dash.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{period=b.dataset.p; load();});
+  wireLog(L);
   sectionTabs();
   $("#logout").onclick=()=>{try{sessionStorage.removeItem("mbti_admin");}catch(e){} location.reload();};
   $("#undev").onclick=()=>{try{localStorage.removeItem("mbti_admin_dev");}catch(e){} toast("이 기기 등록을 해제했어요"); $("#undev").disabled=true;};

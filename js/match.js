@@ -57,7 +57,7 @@ function show(){
   const [a,b]=pick, s=score(a,b), g=M.grade[grade(s)][hash(a+b)%M.grade[grade(s)].length];
   const G=MP.groups[gkey(a,b)], C=chemFit(a,b), [rl,ri,rc]=REL[rel];
   history.replaceState(null,"","#"+a+"-"+b+(rel==="lover"?"":"-"+rel));
-  if(lastLogged!==a+b){ lastLogged=a+b; setTimeout(()=>{ if(lastLogged===a+b) log("game",{game:"match",type:a,score:s,result:b}); },4000); }   // 4초 이상 본 조합만
+  const lk=a+b+rel; if(lastLogged!==lk){ lastLogged=lk; setTimeout(()=>{ if(lastLogged===lk) log("game",{game:"match",type:a,score:s,result:b,detail:{rel}}); },4000); }   // 4초 이상 본 조합만, 관계(연인·친구·동료)도 남김
   const ax=AXES.map(([x,y,xn,yn],i)=>{
     const same=a[i]===b[i], L=M.axis[x+y][same?"same":"diff"];
     return `<div class="card" style="margin-top:10px"><p class="caption" style="margin:0 0 4px">${xn}·${yn} — ${a[i]} / ${b[i]} · ${same?"같음":"다름"}</p><p style="margin:0">${esc(L[hash(a+b+i)%L.length])}</p>${same?"":`<p class="muted small" style="margin:6px 0 0">※ ${esc(M.tips[x+y])}</p>`}</div>`;
