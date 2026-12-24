@@ -1,6 +1,6 @@
 {
- "date": "2026-12-24",
- "title": "MBTI별 퇴근 직후 모습",
+ "date": "2026-12-25",
+ "title": "생일 맞았을 때 유형별 반응",
  "images": [
   "p1.jpg",
   "p2.jpg",
@@ -13,18 +13,13 @@
   "story1.jpg",
   "story2.jpg"
  ],
- "caption": "📅 오늘의 세미나 | MBTI별 퇴근 직후 모습\n퇴근은 했는데 집에 가면 뭐 하지\n\nISTJ 정해진 루틴 시작\nISFJ 저녁 장 보고 귀가\nINFJ 이어폰 끼고 충전\nINTJ 자기계발 시간\nISTP 소파와 한 몸\nISFP 침대가 날 부른다\nINFP 오늘 하루 곱씹기\nINTP 드디어 내 시간\nESTP 오늘 운동 가자\nESFP 퇴근길 번개 콜\nENFP 오늘 뭐 재밌는 거?\nENTP 퇴근 후 사이드잡\nESTJ 내일 할 일 정리\nESFJ 가족 안부 전화\nENFJ 동료 고민 상담\nENTJ 퇴근이 뭐죠?\n\n💬 너는 어떤 유형이야? 댓글에 유형이나 '링크'를 남기면 DM으로 연구 자료를 보내 드려요 📩\n👯 찰떡같이 맞는 친구 태그하기\n🎓 무료 MBTI 검사 60문항은 프로필 링크에서\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #퇴근직후모습 #MBTI짤 #엠비티아이 #공감글 #성격테스트 #INTP #ENFJ #ISFP",
+ "caption": "📅 오늘의 세미나 | 생일 맞았을 때 유형별 반응\n축하받는 날인데 왜 이렇게 어색해\n\nISTJ 평소처럼 보냄\nISFJ 축하 감사해요ㅠㅠ\nINFJ 조용히 의미 있게\nINTJ 한 해 돌아보기\nISTP 생일이었네\nISFP 나를 위한 케이크\nINFP 축하 메시지 저장\nINTP 나이 계산 중\nESTP 오늘 밤 파티다\nESFP 생일 주간 선포\nENFP 오늘 주인공은 나!\nENTP 선물 뭐 받았게?\nESTJ 감사 인사 정리\nESFJ 오히려 내가 대접\nENFJ 모두에게 고마워\nENTJ 생일에도 계획대로\n\n💬 너는 어떤 유형이야? 댓글에 유형이나 '링크'를 남기면 DM으로 연구 자료를 보내 드려요 📩\n👯 찰떡같이 맞는 친구 태그하기\n🎓 무료 MBTI 검사 60문항은 프로필 링크에서\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #생일맞았을때유형별반응 #성격테스트 #MBTI특징 #유형별반응 #MBTI테스트 #ENFP #ISFJ #ESTP",
  "balance": {
-  "no": 35,
-  "a": "한 번에 한 가지씩 끝내기",
-  "b": "여러 일을 동시에 벌여 놓기"
+  "no": 36,
+  "a": "평생 집에서 재택근무",
+  "b": "매일 사람 많은 사무실로 출근"
  },
  "schedule": [
-  {
-   "date": "2026-12-25",
-   "week": "금",
-   "title": "생일 맞았을 때 유형별 반응"
-  },
   {
    "date": "2026-12-26",
    "week": "토",
@@ -54,6 +49,11 @@
    "date": "2026-12-31",
    "week": "목",
    "title": "MBTI별 첫 데이트 준비"
+  },
+  {
+   "date": "2027-01-01",
+   "week": "금",
+   "title": "MBTI별 회의 시간 모습"
   }
  ]
 }
