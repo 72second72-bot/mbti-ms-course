@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26",
- "title": "MBTI별 연휴 보내는 법",
+ "date": "2026-12-31",
+ "title": "MBTI별 첫 데이트 준비",
  "images": [
   "p1.jpg",
   "p2.jpg",
@@ -13,38 +13,13 @@
   "story1.jpg",
   "story2.jpg"
  ],
- "caption": "📅 오늘의 세미나 | MBTI별 연휴 보내는 법\n기다리고 기다리던 연휴가 시작됐다\n\nISTJ 미뤄둔 정리 정돈\nISFJ 가족과 함께 보냄\nINFJ 혼자 여행 떠남\nINTJ 공부 계획 실행\nISTP 집에서 꼼짝 안 함\nISFP 늦잠 또 늦잠\nINFP 정주행 시작\nINTP 위키 탐험 3일째\nESTP 당일치기 여행\nESFP 매일 약속 있음\nENFP 계획은 많았는데\nENTP 새 취미 도전\nESTJ 연휴 일정표 작성\nESFJ 친척 모임 총무\nENFJ 오랜 친구 연락\nENTJ 다음 분기 구상\n\n💬 너는 어떤 유형이야? 댓글에 유형이나 '링크'를 남기면 DM으로 연구 자료를 보내 드려요 📩\n👯 찰떡같이 맞는 친구 태그하기\n🎓 무료 MBTI 검사 60문항은 프로필 링크에서\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #연휴보내는법 #성격테스트 #MBTI특징 #유형별반응 #MBTI테스트 #INFP #ESFJ #ISTP",
+ "caption": "📅 오늘의 세미나 | MBTI별 첫 데이트 준비\n설렘 반 긴장 반 첫 만남 전날\n\nISTJ 동선 미리 답사함\nISFJ 상대 취향 메모 중\nINFJ 대화 주제 생각 중\nINTJ 플랜 B까지 준비\nISTP 가서 정하면 되지\nISFP 옷 세 번 갈아입음\nINFP 잠이 안 와요\nINTP 무슨 말 하지?\nESTP 핫플 바로 감\nESFP 인생샷 명소 찾기\nENFP 할 거 열 개 준비\nENTP 어디 갈지 맞혀봐\nESTJ 시간표 짜서 공유\nESFJ 작은 선물 챙김\nENFJ 상대가 편하게\nENTJ 최고의 코스 설계\n\n💬 너는 어떤 유형이야? 댓글에 유형이나 '링크'를 남기면 DM으로 연구 자료를 보내 드려요 📩\n👯 찰떡같이 맞는 친구 태그하기\n🎓 무료 MBTI 검사 60문항은 프로필 링크에서\n\n#MBTI #MBTI공감 #MBTI유형 #MBTI밈 #성격유형 #MBTI검사 #MBTI석사과정 #첫데이트준비 #MBTI짤 #엠비티아이 #공감글 #성격테스트 #INTJ #ENFP #ISFJ",
  "balance": {
-  "no": 37,
-  "a": "해석이 분분한 추상화 전시회",
-  "b": "사진처럼 생생한 풍경화 전시회"
+  "no": 2,
+  "a": "맞는 말을 차갑게 해 주는 친구",
+  "b": "틀린 말이라도 따뜻하게 해 주는 친구"
  },
  "schedule": [
-  {
-   "date": "2026-12-27",
-   "week": "일",
-   "title": "이번 주 유형 탐구: ENTP 재치만점 발명가"
-  },
-  {
-   "date": "2026-12-28",
-   "week": "월",
-   "title": "이별했을 때 유형별 반응"
-  },
-  {
-   "date": "2026-12-29",
-   "week": "화",
-   "title": "MBTI별 썸 탈 때 카톡"
-  },
-  {
-   "date": "2026-12-30",
-   "week": "수",
-   "title": "MBTI별 고백하는 방법"
-  },
-  {
-   "date": "2026-12-31",
-   "week": "목",
-   "title": "MBTI별 첫 데이트 준비"
-  },
   {
    "date": "2027-01-01",
    "week": "금",
@@ -54,6 +29,31 @@
    "date": "2027-01-02",
    "week": "토",
    "title": "MBTI별 점심 메뉴 고르기"
+  },
+  {
+   "date": "2027-01-03",
+   "week": "일",
+   "title": "이번 주 유형 탐구: ESTJ 똑 부러지는 리더"
+  },
+  {
+   "date": "2027-01-04",
+   "week": "월",
+   "title": "MBTI별 새해 계획"
+  },
+  {
+   "date": "2027-01-05",
+   "week": "화",
+   "title": "MBTI별 카톡 답장 속도"
+  },
+  {
+   "date": "2027-01-06",
+   "week": "수",
+   "title": "MBTI별 화났을 때 신호"
+  },
+  {
+   "date": "2027-01-07",
+   "week": "목",
+   "title": "MBTI별 친구 위로하는 법"
   }
  ]
 }
