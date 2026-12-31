@@ -1,7 +1,7 @@
 // ===== 모든 페이지 공통: 사이트 이름, 위쪽 메뉴, 아래쪽 안내·테마, 데이터 읽기 =====
 import {log} from "/js/stats.js";
 import "/js/outlink.js";
-import {initPwa} from "/js/pwa.js";   // 홈 화면 앱(PWA): 서비스 워커 + 바닥글 '앱으로 설치' 카드 (2026-12-31)
+import {initPwa} from "/js/pwa.js";   // 홈 화면 앱(PWA): 서비스 워커 + 바닥글 '앱으로 설치' 링크 + 화면 아래 설치 띠(pwa_ui.js) (2026-12-31)
 import {watchStamps} from "/js/stamp.js";
 export {log};
 // 사이트 이름·주소를 바꾸려면 여기 SITE와 tools/site.json 두 곳만 고치면 됨
@@ -103,11 +103,11 @@ export function chrome(){
     <div class="snscards"><a class="igcard" href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener"><span class="igi">${ic("insta")}</span><span><b>@${SITE.insta}</b><small>매일 세미나 · 밸런스 토론 · 릴스</small></span><span class="igf">팔로우</span></a>
     <a class="igcard blogcard" href="${SITE.blog}/" target="_blank" rel="noopener"><span class="igi">${ic("blog")}</span><span><b>연구 노트 블로그</b><small>순위 · 16유형 · 궁합 · 생활 연구</small></span><span class="igf">구독</span></a></div>
     <div>${SITE.name}은 재미로 보는 성격 유형 검사 사이트예요. 공식 MBTI® 검사가 아니며, 결과는 참고용입니다. MBTI는 The Myers-Briggs Company의 등록상표입니다.</div>
-    <div style="margin-top:6px">답 하나하나는 서버로 보내지 않고, 결과 유형 같은 익명 통계만 남아요. <a href="/notes/">학술지</a> · <a href="/privacy.html">개인정보처리방침</a> · 인스타그램 <a href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener">@${SITE.insta}</a> · <a href="${SITE.blog}/" target="_blank" rel="noopener">블로그</a></div>
+    <div class="foot-links" style="margin-top:6px">답 하나하나는 서버로 보내지 않고, 결과 유형 같은 익명 통계만 남아요. <a href="/notes/">학술지</a> · <a href="/privacy.html">개인정보처리방침</a> · 인스타그램 <a href="https://www.instagram.com/${SITE.insta}/" target="_blank" rel="noopener">@${SITE.insta}</a> · <a href="${SITE.blog}/" target="_blank" rel="noopener">블로그</a></div>
     <div class="foot-theme"><span class="small">화면</span><div class="theme-seg" role="radiogroup" aria-label="화면 테마">${[["light","밝게"],["dark","어둡게"],["system","시스템"]].map(([v,t])=>`<label><input type="radio" name="theme" value="${v}"><span>${t}</span></label>`).join("")}</div></div>
   </div>`;
   document.body.append(f);
-  initPwa(ic("phone"));
+  initPwa();
   adminDoor(f.querySelector(".foot-theme > .small"),f.querySelector(".wrap"));
   let saved; try{saved=localStorage.getItem("theme");}catch(e){}
   const cur=saved==="dark"||saved==="system"?saved:"light";

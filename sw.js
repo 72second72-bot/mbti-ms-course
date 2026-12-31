@@ -4,10 +4,10 @@
 //       캐릭터·아이콘 그림·글꼴은 '저장본 먼저 + 뒤에서 새로 받기'(빠름)
 // 손대지 않는 것: 통계(Supabase)·관리자(manage.html)·api·blogkit, GET이 아닌 요청
 // 이 파일을 고치면 V를 올리기(예전 저장본을 지움)
-const V = "mbti-v1";
-const CORE = ["/", "/offline.html", "/css/style.css", "/js/common.js", "/js/stats.js", "/js/stamp.js", "/js/outlink.js", "/js/pwa.js",
+const V = "mbti-v2";
+const CORE = ["/", "/offline.html", "/css/style.css", "/js/common.js", "/js/stats.js", "/js/stamp.js", "/js/outlink.js", "/js/pwa.js", "/js/pwa_ui.js",
   "/manifest.webmanifest", "/icon-192.png", "/img/i/cap.svg"];
-const SKIP = /^\/(manage\.html|api\/|blogkit\/)/;
+const SKIP = /^\/(manage\.html|api\/|blogkit\/|sw\.js)/;
 const MAX = 160;   // 저장해 둘 파일 수 (넘으면 오래된 것부터 지움)
 
 self.addEventListener("install", e => {

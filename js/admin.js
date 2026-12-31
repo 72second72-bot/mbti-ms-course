@@ -170,6 +170,16 @@ function wireLog(L){
   draw();
 }
 
+// 홈 화면 앱 (2026-12-31): 앱으로 연 방문 = 유입 src 'app'. 설치 띠 버튼·설치 완료 기록(visit page 'pwa·…')은 페이지 목록에서 빼고 여기 모음
+// (통계 서버가 페이지를 상위 20개만 돌려줘서, 'pwa·…' 기록은 그 안에 들 때만 숫자가 보임)
+const isPwa=p=>/^pwa·/.test(p||"");
+function appCard(S){
+  const pw=(S.pages||[]).filter(p=>isPwa(p.page)), sum=re=>pw.filter(p=>re.test(p.page)).reduce((a,p)=>a+p.n,0);
+  const cell=(t,v,c)=>`<div class="kpi ${c}"><span>${t}</span><b>${n(v)}</b></div>`;
+  return `<div class="card" style="margin-top:12px"><p class="caption">홈 화면 앱</p><div class="kpis" style="margin:0">
+    ${cell("앱으로 연 방문",(S.src||{}).app||0,"hl-m")}${cell("설치 버튼 누름",sum(/^pwa·버튼/),"hl-y")}${cell("설치 완료(안드로이드·PC)",sum(/^pwa·설치$/),"hl-b")}${cell("띠 닫기",sum(/^pwa·닫기/),"hl-p")}</div>
+    <p class="muted small" style="margin:8px 0 0">아이폰은 설치 완료 신호가 없어 '앱으로 연 방문'으로 확인해요.</p></div>`;
+}
 function render(S,P,E,A,V,L){
   const T=S.totals, unitLab=S.unit==="hour"?r=>r.t.slice(11)+"시":S.unit==="month"?r=>r.t.slice(0,7):r=>r.t.slice(5,10).replace("-","/");
   const ser=k=>S.series.map(r=>({t:r.t,v:r[k]}));
@@ -202,7 +212,8 @@ function render(S,P,E,A,V,L){
   <h2><span class="n hl-v">5</span>어디서 왔나</h2>
   <div class="grid2"><div class="card"><p class="caption">유입 경로</p>${hbars(S.src,{direct:"직접·북마크",app:"홈 화면 앱",instagram:"인스타그램",kakao:"카카오톡",naver:"네이버",google:"구글",other:"기타"})}</div>
   <div class="card"><p class="caption">기기 · 브라우저</p>${hbars(S.device,{mobile:"휴대폰",pc:"PC"})}<div style="height:10px"></div>${hbars(S.browser)}</div></div>
-  <div class="card" style="margin-top:12px"><p class="caption">많이 본 페이지</p>${hbars(Object.fromEntries((S.pages||[]).map(p=>[p.page||"?",p.n])))}</div>
+  ${appCard(S)}
+  <div class="card" style="margin-top:12px"><p class="caption">많이 본 페이지</p>${hbars(Object.fromEntries((S.pages||[]).filter(p=>!isPwa(p.page)).map(p=>[p.page||"?",p.n])))}</div>
 
   ${adSection(A,T,unitLab)}
 

@@ -1,10 +1,20 @@
 {
+ "id": "/",
  "name": "MBTI 석사과정",
  "short_name": "MBTI 석사과정",
+ "description": "무료 MBTI 검사·16유형 학위논문·궁합·매일 세미나 — MBTI를 연구하는 가상의 대학원",
+ "lang": "ko",
+ "dir": "ltr",
  "start_url": "/",
+ "scope": "/",
  "display": "standalone",
+ "orientation": "portrait",
  "background_color": "#F6F3EA",
  "theme_color": "#191917",
+ "categories": [
+  "entertainment",
+  "lifestyle"
+ ],
  "icons": [
   {
    "src": "/icon-192.png",
@@ -30,15 +40,6 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ],
- "id": "/",
- "description": "무료 MBTI 검사·16유형 학위논문·궁합·매일 세미나 — MBTI를 연구하는 가상의 대학원",
- "lang": "ko",
- "dir": "ltr",
- "scope": "/",
- "categories": [
-  "entertainment",
-  "lifestyle"
  ],
  "shortcuts": [
   {
@@ -73,6 +74,29 @@
      "sizes": "192x192"
     }
    ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "/img/app/home.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "정규 시험·16유형 주기율표"
+  },
+  {
+   "src": "/img/app/type.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "16유형 학위논문"
+  },
+  {
+   "src": "/img/app/match.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "1:1 궁합 연구"
   }
  ]
 }
