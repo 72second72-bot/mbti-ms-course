@@ -25,6 +25,7 @@ function context(){
   if(utm) src=pick(utm.toLowerCase())==="other"?utm.toLowerCase().slice(0,20):pick(utm.toLowerCase());
   else if(ref) src=pick(ref);
   else if(browser==="인스타그램") src="instagram"; else if(browser==="카카오톡") src="kakao"; else if(browser==="네이버앱") src="naver";
+  if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true) src="app";   // 홈 화면 앱으로 연 방문 (2026-12-31)
   const w=screen.width||innerWidth;
   let revisit=false; try{ revisit=!!localStorage.getItem("firstSeen"); if(!revisit) localStorage.setItem("firstSeen",new Date().toISOString().slice(0,10)); }catch(e){}
   ctx={device:matchMedia("(pointer:coarse)").matches||/Mobi|Android/i.test(UA)?"mobile":"pc",os,browser,

@@ -1,6 +1,7 @@
 // ===== 모든 페이지 공통: 사이트 이름, 위쪽 메뉴, 아래쪽 안내·테마, 데이터 읽기 =====
 import {log} from "/js/stats.js";
 import "/js/outlink.js";
+import {initPwa} from "/js/pwa.js";   // 홈 화면 앱(PWA): 서비스 워커 + 바닥글 '앱으로 설치' 카드 (2026-12-31)
 import {watchStamps} from "/js/stamp.js";
 export {log};
 // 사이트 이름·주소를 바꾸려면 여기 SITE와 tools/site.json 두 곳만 고치면 됨
@@ -106,6 +107,7 @@ export function chrome(){
     <div class="foot-theme"><span class="small">화면</span><div class="theme-seg" role="radiogroup" aria-label="화면 테마">${[["light","밝게"],["dark","어둡게"],["system","시스템"]].map(([v,t])=>`<label><input type="radio" name="theme" value="${v}"><span>${t}</span></label>`).join("")}</div></div>
   </div>`;
   document.body.append(f);
+  initPwa(ic("phone"));
   adminDoor(f.querySelector(".foot-theme > .small"),f.querySelector(".wrap"));
   let saved; try{saved=localStorage.getItem("theme");}catch(e){}
   const cur=saved==="dark"||saved==="system"?saved:"light";

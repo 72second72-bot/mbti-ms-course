@@ -105,7 +105,7 @@ function adSection(A,T,unitLab){
   <div class="grid2"><div class="card"><p class="caption">어느 자리에서 눌렀나</p>${hbars(A.place)}</div>
   <div class="card"><p class="caption">어떤 물건을 눌렀나</p>${hbars(A.item)}</div></div>
   <div class="grid2" style="margin-top:12px"><div class="card"><p class="caption">누른 페이지</p>${hbars(A.page)}</div>
-  <div class="card"><p class="caption">어디서 온 사람이 눌렀나</p>${hbars(A.src,{direct:"직접·북마크",instagram:"인스타그램",kakao:"카카오톡",naver:"네이버",google:"구글",other:"기타"})}</div></div>
+  <div class="card"><p class="caption">어디서 온 사람이 눌렀나</p>${hbars(A.src,{direct:"직접·북마크",app:"홈 화면 앱",instagram:"인스타그램",kakao:"카카오톡",naver:"네이버",google:"구글",other:"기타"})}</div></div>
   <p class="caption" style="margin-top:14px">최근 클릭</p><table class="tbl"><tr><th>시각</th><th>자리</th><th>물건</th><th>기기</th></tr>${A.recent.map(x=>`<tr><td class="num">${kst(x.at)}</td><td>${esc(x.place||"")}</td><td>${esc(x.item||"")}</td><td>${x.device==="mobile"?"휴대폰":x.device==="pc"?"PC":""}</td></tr>`).join("")}</table>`
   :`<p class="muted small">이 기간에는 아직 광고 클릭이 없어요.</p>`}
   <p class="muted small">실제 주문·수익은 쿠팡 파트너스 → 리포트에서 확인해요. 여기 숫자는 '버튼을 누른 횟수'예요.</p>`;
@@ -121,7 +121,7 @@ function testRate(S,T){
 // '결과 보기'는 ?adm=1을 붙여 열어서 통계에 안 잡힘(stats.js statsOn). 링크에 넣는 값은 모두 형식 확인(유형 4글자·숫자)
 const LCAT=[["all","전체"],["test","검사"],["match","궁합"],["saju","MBTI × 사주"],["group","모임"],["love","연애"],["career","진로"],["diploma","학위증"],["play","게임"]];
 const REL={lover:"연인",friend:"친구",coworker:"동료"};
-const SRC={direct:"직접",instagram:"인스타",kakao:"카톡",naver:"네이버",google:"구글",daum:"다음",facebook:"페이스북",youtube:"유튜브"};
+const SRC={direct:"직접",app:"앱",instagram:"인스타",kakao:"카톡",naver:"네이버",google:"구글",daum:"다음",facebook:"페이스북",youtube:"유튜브"};
 const isT=t=>/^[EI][SN][TF][JP]$/.test(t||"");
 const lcat=r=>r.kind==="test"?"test":["match","saju","group","love","career","diploma"].includes(r.game)?r.game:"play";
 function logRow(r){
@@ -200,7 +200,7 @@ function render(S,P,E,A,V,L){
   <table class="tbl"><tr><th>게임</th><th>플레이</th><th>평균 점수</th></tr>${Object.entries(GAME).map(([g,l])=>{const v=S.games[g]||{};return `<tr><td>${l}</td><td class="num">${n(v.plays)}</td><td class="num">${g==="dayquest"||g==="balance"?"-":v.avg??"-"}</td></tr>`}).join("")}</table>
 
   <h2><span class="n hl-v">5</span>어디서 왔나</h2>
-  <div class="grid2"><div class="card"><p class="caption">유입 경로</p>${hbars(S.src,{direct:"직접·북마크",instagram:"인스타그램",kakao:"카카오톡",naver:"네이버",google:"구글",other:"기타"})}</div>
+  <div class="grid2"><div class="card"><p class="caption">유입 경로</p>${hbars(S.src,{direct:"직접·북마크",app:"홈 화면 앱",instagram:"인스타그램",kakao:"카카오톡",naver:"네이버",google:"구글",other:"기타"})}</div>
   <div class="card"><p class="caption">기기 · 브라우저</p>${hbars(S.device,{mobile:"휴대폰",pc:"PC"})}<div style="height:10px"></div>${hbars(S.browser)}</div></div>
   <div class="card" style="margin-top:12px"><p class="caption">많이 본 페이지</p>${hbars(Object.fromEntries((S.pages||[]).map(p=>[p.page||"?",p.n])))}</div>
 

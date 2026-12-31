@@ -997,6 +997,9 @@ main .card,main .icard,main .jobc,main .bldg{transition:transform .18s,box-shado
 .snscards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
 .snscards .igcard{margin:0}
 .blogcard{box-shadow:3px 3px 0 var(--hl-y)}.blogcard .igi{background:var(--hl-y)}
+/* 홈 화면 앱(PWA) 설치 카드 (2026-12-31): 바닥글 인스타·블로그 카드 아래 한 줄 전체 */
+.snscards .appcard{grid-column:1/-1;background:none;font:inherit;text-align:left;cursor:pointer;width:100%;box-shadow:3px 3px 0 var(--hl-m)}.appcard .igi{background:var(--hl-m)}
+.appguide .sg-ic{display:inline-block;padding:0 5px;border:1.5px solid var(--ink);border-radius:4px;font-size:12px;font-weight:800;line-height:1.5}
 @media (max-width:600px){.sns{position:absolute;right:16px;top:9px}.sns .igbtn{position:static}.snscards{grid-template-columns:1fr}}
 @media (max-width:380px){.logo small{display:none}}
 :root[data-theme="dark"] .blogcard .igi{color:#191917}
